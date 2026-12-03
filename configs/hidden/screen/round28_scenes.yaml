@@ -1,0 +1,20 @@
+# Round 28 candidates (2026-12-01): more large black-and-white animals with irregular patches, filling the frame
+# (round 27: boston terrier puppies and pinto horses passed 4/4 and 3/4). AI-proposed, PENDING TEAM APPROVAL.
+sled_dogs:
+  prompt: "close view of a pack of black and white husky sled dogs resting together in snow, highly detailed photo, sharp focus"
+  name: "sled dogs in snow"
+shetland_ponies:
+  prompt: "close view of a group of black and white shetland ponies standing together, highly detailed photo, sharp focus"
+  name: "shetland ponies"
+cows_fence:
+  prompt: "close view of black and white holstein cows crowded at a feeding fence in a barn, highly detailed photo, sharp focus"
+  name: "cows at a feeding fence"
+oes_puppies:
+  prompt: "close-up of a pile of fluffy black and white old english sheepdog puppies, highly detailed photo, sharp focus"
+  name: "sheepdog puppies"
+bulldog_puppies:
+  prompt: "close-up of a litter of black and white french bulldog puppies sleeping together, highly detailed photo, sharp focus"
+  name: "bulldog puppies"
+kittens_box:
+  prompt: "close-up of a litter of black and white kittens sleeping in a cardboard box, highly detailed photo, sharp focus"
+  name: "kittens in a box"

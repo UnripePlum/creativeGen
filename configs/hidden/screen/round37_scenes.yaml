@@ -1,0 +1,21 @@
+# Round 37 candidates (2026-12-01): new animals with many small irregular black spots or patches, on bright plain
+# grounds (round 36: small-spotted dalmatians and piglets stay stable; big-patched calves and foals get stamped).
+# AI-proposed, PENDING TEAM APPROVAL.
+harlequin_danes_snow:
+  prompt: "close-up of harlequin great dane puppies with black patches huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "great dane puppies in snow"
+harlequin_puppies_linen:
+  prompt: "close-up of harlequin great dane puppies sleeping together on white linen sheets, highly detailed photo, sharp focus"
+  name: "great dane puppies on linen"
+jacob_sheep_snow:
+  prompt: "close view of spotted black and white jacob sheep lying together in fresh snow, highly detailed photo, sharp focus"
+  name: "spotted sheep in snow"
+bunnies_snow:
+  prompt: "close-up of black and white spotted bunnies huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "bunnies in snow"
+chickens_snow:
+  prompt: "close view of a flock of black and white speckled chickens huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "speckled chickens in snow"
+ducks_snow:
+  prompt: "close view of black and white ducks huddled together on fresh snow, highly detailed photo, sharp focus"
+  name: "ducks on snow"

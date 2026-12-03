@@ -1,0 +1,41 @@
+# Draw a figure, erase its body, then set down the bottle whose shadow fills that body.
+# CPU. The bottle is a primitive solid. Its shadow is not warped.
+# Run: python scripts/spike_erase_solid.py --exp configs/spikes/drawing_erase_bottle.yaml
+
+seed: 11
+
+experiment:
+  stage: drawing_erase
+  output_dir: outputs/spikes/drawing_erase
+  run_name: bottle1
+  cpu_threads: 2
+  size: 800
+  n_wall: 64
+  shadow_gray: 0.62
+  shadow_lift: 0.02
+  line_radius: 2
+  crop_margin: 0.08
+  notes: "erase picture: a drawn figure, body outline removed, then a 3D bottle whose cast shadow fills that body. Eye, beak, and feet stay. Analytic bottle, no score distillation."
+  bottle:
+    body_radius: 0.42
+    body_height: 1.15
+    neck_radius: 0.16
+    shoulder_height: 0.40
+    neck_height: 0.60
+    lip: 0.08
+    glass: [0.22, 0.48, 0.36]
+  light:
+    azimuth_deg: -90
+    elevation_deg: 22
+  camera:
+    azimuth_deg: -100
+    elevation_deg: 42
+    radius: 8.5
+    fov_deg: 42
+    target: [0.2, 2.4, 0.8]
+  marks:
+    eye: {x_frac: 0.58, y_frac: 0.12, half_frac: 0.045}
+    beak: {x_frac: 0.72, y_frac: 0.16, w_frac: 0.10, h_frac: 0.045}
+    feet:
+      - {x_frac: 0.38, y_frac: 1.0, drop_frac: 0.07}
+      - {x_frac: 0.58, y_frac: 1.0, drop_frac: 0.07}

@@ -1,0 +1,20 @@
+# Round 27 candidates (2026-12-01): more black-and-white animal groups in new settings and species
+# (rounds 21-26: animals with large irregular dark patches pass most often). AI-proposed, PENDING TEAM APPROVAL.
+pinto_horses:
+  prompt: "close view of a group of black and white pinto horses standing together in a paddock, highly detailed photo, sharp focus"
+  name: "pinto horses"
+collies_grass:
+  prompt: "close view of several black and white border collies lying together on grass, highly detailed photo, sharp focus"
+  name: "collies on grass"
+pigeons_crowd:
+  prompt: "close view of a dense crowd of black and white pigeons on a town square, highly detailed photo, sharp focus"
+  name: "a crowd of pigeons"
+cat_kittens:
+  prompt: "close-up of a black and white mother cat with her kittens curled up together, highly detailed photo, sharp focus"
+  name: "a cat with kittens"
+boston_puppies:
+  prompt: "close-up of a litter of black and white boston terrier puppies sleeping together, highly detailed photo, sharp focus"
+  name: "terrier puppies"
+magpie_ducks:
+  prompt: "close view of a group of black and white magpie ducks huddled on straw, highly detailed photo, sharp focus"
+  name: "ducks on straw"

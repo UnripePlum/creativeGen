@@ -1,0 +1,34 @@
+# Block pig assembled from boxes. Length runs along +y (snout at +y), thickness
+# along x, feet on z = 0. Thickness is 0.36. The checkpoint is this fill, not
+# score distillation. The prompt names the subject for the manifest.
+# Run (CPU): python scripts/bake_boxes.py --exp configs/spikes/object_boxes_pig.yaml
+
+seed: 7
+
+experiment:
+  stage: object_box_fill
+  output_subdir: spikes/object_boxes
+  run_name: block_pig
+  object:
+    prompt: "a pink pig built from cubes, standing on white paper"
+  fill:
+    spacing: 0.02
+    scale_frac: 0.40
+    opacity: 0.92
+  ground:
+    opacity_threshold: 0.5
+    quantile: 0.0
+  parts:
+    - {name: body,      origin: [-0.18, -0.55, 0.28], size: [0.36, 0.90, 0.42], color: [0.93, 0.56, 0.64]}
+    - {name: head,      origin: [-0.18,  0.32, 0.36], size: [0.36, 0.40, 0.40], color: [0.93, 0.56, 0.64]}
+    - {name: snout,     origin: [-0.126, 0.70, 0.40], size: [0.252, 0.22, 0.20], color: [0.72, 0.40, 0.50]}
+    - {name: ear,       origin: [-0.108, 0.40, 0.74], size: [0.216, 0.16, 0.18], color: [0.93, 0.56, 0.64]}
+    - {name: front_leg, origin: [-0.081, 0.12, 0.00], size: [0.162, 0.14, 0.30], color: [0.93, 0.56, 0.64]}
+    - {name: back_leg,  origin: [-0.081, -0.40, 0.00], size: [0.162, 0.14, 0.30], color: [0.93, 0.56, 0.64]}
+    - {name: tail,      origin: [-0.09, -0.68, 0.42], size: [0.18, 0.14, 0.14], color: [0.93, 0.56, 0.64]}
+  render:
+    raster: {near_plane: 0.01, far_plane: 100.0, eps2d: 0.3}
+  export:
+    shadow:
+      camera_height: 20.0
+      raster: {near_plane: 0.01, far_plane: 100.0, eps2d: 0.3}

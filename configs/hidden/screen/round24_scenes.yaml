@@ -1,0 +1,21 @@
+# Round 24 candidates (2026-12-01): non-animal scenes with frame-filling, irregular black-and-white patches
+# (rounds 21-23: animals with large irregular markings worked best; the list is now animal-heavy).
+# AI-proposed, PENDING TEAM APPROVAL.
+feathers_pile:
+  prompt: "close-up of a heap of black and white feathers, highly detailed photo, sharp focus"
+  name: "a heap of feathers"
+marble_rubble:
+  prompt: "close-up of a heap of broken black and white marble pieces, highly detailed photo, sharp focus"
+  name: "broken marble"
+cookies_heap:
+  prompt: "top-down photo of a heap of chocolate cookies and white vanilla cookies, highly detailed, sharp focus"
+  name: "a heap of cookies"
+snowmelt_soil:
+  prompt: "top-down photo of melting snow patches on dark soil and dead grass in early spring, highly detailed, sharp focus"
+  name: "melting snow on soil"
+koi_crowd:
+  prompt: "top-down photo of a dense crowd of black and white koi fish in a pond, highly detailed, sharp focus"
+  name: "a crowd of koi"
+yarn_basket:
+  prompt: "close-up of a basket full of black and white balls of wool yarn, highly detailed photo, sharp focus"
+  name: "balls of yarn"

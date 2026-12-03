@@ -1,0 +1,20 @@
+# Round 49 candidates (2026-12-02): spotted seal pups on more bright grounds (passed 4 of 5 so far), plus other
+# marine animals with large irregular blotches. AI-proposed, PENDING TEAM APPROVAL.
+seals_linen:
+  prompt: "close-up of spotted harbor seal pups sleeping together on white linen, highly detailed photo, sharp focus"
+  name: "seal pups on linen"
+seals_petals:
+  prompt: "close view of spotted harbor seal pups lying together on a shore covered with white cherry blossom petals, highly detailed photo, sharp focus"
+  name: "seal pups on petals"
+seals_daisies:
+  prompt: "close view of spotted harbor seal pups lying together among white daisies, highly detailed photo, sharp focus"
+  name: "seal pups among daisies"
+seals_cotton:
+  prompt: "close view of spotted harbor seal pups lying together among white cotton bolls, highly detailed photo, sharp focus"
+  name: "seal pups in cotton"
+leopard_seal_ice:
+  prompt: "close view of spotted grey seals lying together on white snow, highly detailed photo, sharp focus"
+  name: "grey seals on snow"
+seals_tulips:
+  prompt: "close view of spotted harbor seal pups lying together among white tulips, highly detailed photo, sharp focus"
+  name: "seal pups among tulips"

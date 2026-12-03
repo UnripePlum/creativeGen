@@ -1,0 +1,23 @@
+# Hidden-image illusion, feasibility spike (2026-11-30). Pass: shrunk to a thumbnail the pattern is
+# obvious; at full size the picture reads as the prompt. Run:
+#   python -m shadowgen.gpu_guard -- python scripts/hidden_image.py --exp configs/hidden/spike.yaml
+seed: 0
+
+experiment:
+  stage: hidden_spike
+  output_subdir: hidden/spike
+  seeds: [0]                                   # spike: one seed per combination (12 pictures, ~15 min)
+  negative: "text, watermark, signature, frame, border, blurry, low quality, deformed, cartoon"
+  # Prompts and patterns: AI-proposed, PENDING TEAM APPROVAL.
+  prompts:
+    village: "aerial view of a medieval european village with red tiled roofs, winding streets and trees, highly detailed, golden hour"
+    forest: "a dense autumn forest with a river and rocks, aerial photo, highly detailed"
+  patterns:
+    spiral: {kind: spiral, arms: 3, twist: 1.2}
+    checker: {kind: checker, cells: 4}
+    text: {kind: text, text: "KAIST", height_frac: 0.35}
+  guides:                                      # swept: blur size x pull strength
+    g_soft: {sigma_frac: 0.02, dark: 0.15, light: 0.85, strength: 0.7}
+    g_strong: {sigma_frac: 0.012, dark: 0.1, light: 0.9, strength: 1.0}
+  sample: {steps: 40, guidance_scale: 7.5, stop_frac: 0.7}
+  report: {thumb_px: 96, view_px: 384}         # how the sheet shows each picture: shrunk and full

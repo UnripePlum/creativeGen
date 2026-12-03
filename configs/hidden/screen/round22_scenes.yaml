@@ -1,0 +1,21 @@
+# Round 22 candidates (2026-12-01): frame-filling piles of black-and-white furred or feathered animals
+# (round 21: sleeping collie puppies passed best; sparse animals left the letters in the background).
+# AI-proposed, PENDING TEAM APPROVAL.
+kittens_pile:
+  prompt: "close-up of a pile of sleeping black and white kittens, highly detailed photo, sharp focus"
+  name: "sleeping kittens"
+rabbits_straw:
+  prompt: "close-up of a group of black and white rabbits huddled in straw, highly detailed photo, sharp focus"
+  name: "rabbits in straw"
+goats_resting:
+  prompt: "close view of a group of black and white goats lying together in a barn, highly detailed photo, sharp focus"
+  name: "goats resting"
+husky_puppies:
+  prompt: "close-up of a litter of black and white husky puppies sleeping together, highly detailed photo, sharp focus"
+  name: "husky puppies"
+dalmatian_puppies:
+  prompt: "close-up of a litter of dalmatian puppies sleeping together, highly detailed photo, sharp focus"
+  name: "dalmatian puppies"
+eider_ducks:
+  prompt: "close view of a dense raft of black and white eider ducks on water, highly detailed photo, sharp focus"
+  name: "eider ducks"

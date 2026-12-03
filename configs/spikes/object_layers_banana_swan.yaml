@@ -1,0 +1,29 @@
+# Banana turned so its cast reads as a swan: body, a narrowing neck, a thin beak.
+# Family yaw 210 (and 240) at elevation 15 has that profile, with the family's
+# light azimuth 180. Corner placement puts the light at azimuth -135, 45 degrees
+# on from 180, so the corner yaw is the family yaw plus 45.
+# Run: python -m shadowgen.gpu_guard -- python scripts/render_scene_layers.py --exp configs/spikes/object_layers_banana_swan.yaml
+
+seed: 0
+
+experiment:
+  stage: object_scene_layers
+  output_subdir: spikes/drawing_swan/layers_banana
+  sheet_name: sheet.png
+  sources:
+    - outputs/spikes/object_pool/banana
+  contact: {opacity_threshold: 0.5, band: 0.05}
+  framing:
+    image_px: 1024
+    placement: [-0.16, -0.16]
+    mode: shadow_fraction
+    target_shadow_frac: 0.10
+    yaw_degs: [255]
+  shadow_probe: {size_px: 512, extent: 16.0}
+  light_elevation_deg: 15
+  height_ratios: [1.15]
+  sheet:
+    paper_rgb: [1.0, 1.0, 1.0]
+    shadow_gray: 0.62
+    shadow_threshold: 0.5
+    tile_px: 420

@@ -1,0 +1,55 @@
+# Draw a bird, erase the outline, then put down the smooth bird whose shadow
+# fills that outline. CPU. No boxes.
+# Run: python scripts/spike_erase_picture.py --exp configs/spikes/drawing_erase_bird.yaml
+
+seed: 11
+
+experiment:
+  stage: drawing_erase
+  output_dir: outputs/spikes/drawing_erase
+  run_name: bird1
+  cpu_threads: 2
+  size: 900
+  thick: 0.36
+  shadow_gray: 0.62
+  shadow_lift: 0.02
+  pupil_lift: 0.05
+  line_radius: 1
+  crop_margin: 0.08
+  notes: "erase picture: smooth bird profile, outline removed, then the same profile casts the shadow. One square pupil. No boxes."
+  light:
+    azimuth_deg: -90
+    elevation_deg: 24
+  camera:
+    azimuth_deg: -96
+    elevation_deg: 48
+    radius: 28
+    fov_deg: 40
+    target: [4.6, 8.0, 3.2]
+  shade:
+    floor: 0.42
+    gain: 0.58
+  colors:
+    body: [0.86, 0.58, 0.40]
+    beak: [0.93, 0.72, 0.28]
+    pupil: [0.12, 0.10, 0.09]
+  shadow_pupil:
+    x: 7.35
+    z: 5.65
+    half: 0.28
+  object_pupil:
+    x: 7.35
+    z: 5.65
+    half_x: 0.22
+    half_z: 0.22
+    y: -0.02
+  parts:
+    - {kind: body, shape: ellipse, cx: 4.0, cz: 3.2, rx: 3.0, rz: 1.85, n: 36}
+    - {kind: body, shape: ellipse, cx: 3.5, cz: 4.35, rx: 1.7, rz: 0.72, rot_deg: -28, n: 24}
+    - {kind: body, shape: ellipse, cx: 6.85, cz: 5.25, rx: 1.35, rz: 1.22, n: 28}
+    - {kind: beak, shape: polygon, points: [[7.95, 5.15], [9.7, 4.82], [7.95, 4.55]]}
+    - {kind: body, shape: polygon, points: [[1.35, 4.15], [0.05, 5.55], [0.35, 2.85]]}
+    - {kind: body, shape: polygon, points: [[3.25, 1.45], [3.7, 1.45], [3.75, 0.15], [3.2, 0.15]]}
+    - {kind: body, shape: polygon, points: [[4.75, 1.45], [5.2, 1.45], [5.25, 0.15], [4.7, 0.15]]}
+    - {kind: body, shape: polygon, points: [[3.05, 0.22], [4.15, 0.22], [4.15, 0.0], [3.05, 0.0]]}
+    - {kind: body, shape: polygon, points: [[4.55, 0.22], [5.7, 0.22], [5.7, 0.0], [4.55, 0.0]]}

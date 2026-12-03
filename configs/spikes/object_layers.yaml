@@ -1,0 +1,32 @@
+# Corner-view preset: perspective top-down scene layers (scene.layers format) and a sheet.
+# This is the view every candidate sheet uses: strong perspective, the object pushed into a corner
+# (seen about 40-50 degrees off vertical, its top may leave the frame), the shadow running to the
+# window centre and covering about a sixth of the window. Probes (2026-11-20): elevation 35 / 22% and
+# 25 / 18% gave windows of 2.1-3.2 units, so a 1-unit cup filled the corner and could not be read.
+# Run: python scripts/render_scene_layers.py --exp configs/spikes/object_layers.yaml [experiment.sources=[...]]
+# (Round 3 used framing.mode=size_fraction, size_fraction 0.25, placement [-0.3, -0.3],
+#  height_ratios [3.0, 1.5, 0.75]; its exact config is in outputs/manifest.jsonl.)
+seed: 0
+
+experiment:
+  stage: object_scene_layers
+  output_subdir: spikes/object_layers/corner   # under paths.outputs; one directory per (object, height)
+  sheet_name: sheet.png
+  sources:                                     # trained objects (checkpoint.pt inside each)
+    - outputs/spikes/object_sds/teacup_sds_v3
+    - outputs/spikes/object_sds/vase_sds_v3
+  contact: {opacity_threshold: 0.5, band: 0.05}
+  framing:
+    image_px: 512
+    placement: [-0.38, -0.38]                  # contact point relative to the window centre, in window sides
+    mode: shadow_fraction                      # window side from the object's own visible shadow
+    target_shadow_frac: 0.17                   # visible shadow area / window area (paper-space estimate)
+  shadow_probe: {size_px: 512, extent: 16.0}   # orthographic canvas used to measure the shadow area
+  light_elevation_deg: 15                      # low sun: a long shadow lets the window grow so the object
+                                               # stays small; azimuth follows from placement (shadow to the centre)
+  height_ratios: [0.5, 0.4]                    # camera height / window side
+  sheet:
+    paper_rgb: [1.0, 1.0, 1.0]
+    shadow_gray: 0.6                           # flat grey value where the shadow is
+    shadow_threshold: 0.5
+    tile_px: 384

@@ -1,0 +1,32 @@
+# Stripe illusion, step 5 (2026-12-03): SDXL draws the picture; only what a shaking or nodding viewer sees is held
+# to the solved two-face layout (solve r1 L48, where shake = Trump and nod = Einstein separated). Fine lines and
+# texture come from SDXL and the prompt. Faces and prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  # Round 2: r1 kept the shake face only when the pull ran to 90 % of the steps; nod face weak. Pull longer,
+  # lower guidance so the layout outweighs the prompt.
+  stage: stripe_guided_r2
+  output_subdir: stripes/guided_r2
+  face_a: outputs/stripes/faces_r1/trump/s1.png
+  face_b: outputs/stripes/faces_r2/einstein/s1.png
+  tone: {lo_pct: 2, hi_pct: 98, gamma: 1.0}
+  align: {top_frac: 0.08, width_frac: 0.62, backdrop: 0.5}
+  solve: {length: 48, sigma: 5.0, still_weight: 0.0, still_target: 0.5}
+  seeds: [0, 1, 2]
+  negative: "color, text, watermark, frame, blurry, photo"
+  sample:
+    steps: 40
+    guidance_scale: 7.5
+    strength: 1.0
+    stop_frac: 0.7
+    length: 48
+    sigma: 5.0
+    prompt: "white fine parallel lines on a black background, line engraving, op art, high contrast"
+  settings:                      # overrides of sample
+    lines_s09: {stop_frac: 0.9}
+    lines_s10: {stop_frac: 1.0}
+    lines_s10_g5: {stop_frac: 1.0, guidance_scale: 5.0}
+    lines_s095_g5: {stop_frac: 0.95, guidance_scale: 5.0}
+  eval: {length: 48, sigma: 5.0}
+  view_px: 320

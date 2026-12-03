@@ -1,0 +1,20 @@
+# Round 53 candidates (2026-12-02): "a pile of <animal> filling the frame" (round 52 passed 4 of 4) on other bright
+# grounds. AI-proposed, PENDING TEAM APPROVAL.
+dalmatians_pile_snow:
+  prompt: "close-up of a pile of dalmatian puppies filling the frame in fresh snow, highly detailed photo, sharp focus"
+  name: "dalmatian puppy pile in snow"
+piglets_pile_straw:
+  prompt: "close-up of a pile of black and white spotted piglets filling the frame on pale straw, highly detailed photo, sharp focus"
+  name: "piglet pile on straw"
+seals_pile_sand:
+  prompt: "close-up of a pile of spotted harbor seal pups filling the frame on pale sand, highly detailed photo, sharp focus"
+  name: "seal pup pile on sand"
+harlequin_pile_straw:
+  prompt: "close-up of a pile of harlequin great dane puppies filling the frame on pale straw, highly detailed photo, sharp focus"
+  name: "great dane puppy pile on straw"
+dalmatians_pile_daisies:
+  prompt: "close-up of a pile of dalmatian puppies filling the frame among white daisies, highly detailed photo, sharp focus"
+  name: "dalmatian puppy pile in daisies"
+seals_pile_pebbles:
+  prompt: "close-up of a pile of spotted harbor seal pups filling the frame on pale white pebbles, highly detailed photo, sharp focus"
+  name: "seal pup pile on pebbles"

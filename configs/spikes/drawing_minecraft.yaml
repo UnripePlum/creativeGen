@@ -1,0 +1,19 @@
+# Minecraft picture. The cubes and the shadow are the same boxes. One square eye.
+# Run (CPU): python scripts/spike_cube_picture.py --exp configs/spikes/drawing_minecraft.yaml
+
+seed: 7
+
+experiment:
+  stage: drawing_minecraft
+  output_dir: outputs/spikes/drawing_pig
+  run_name: minecraft
+  boxes: configs/spikes/object_boxes_pig.yaml
+  layers: outputs/spikes/drawing_pig/layers/block_pig_h1.7_y-90
+  shadow_gray: 0.62
+  shadow_threshold: 0.5
+  alpha_threshold: 0.2
+  cpu_threads: 2
+  mark:
+    x_frac: 0.82
+    y_frac: 0.28
+    half_frac: 0.040

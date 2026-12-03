@@ -1,0 +1,25 @@
+# Hidden text, round 6 (2026-11-30). Round 5: the additive pull clamps the letters to flat black, which
+# the model keeps as a blurry smudge (forced at full size). Here the target brightness is reached by
+# scaling (multiply), so darkened parts keep their texture and can be redrawn as shaded trees/rocks. Run:
+#   python -m shadowgen.gpu_guard -- python scripts/hidden_image.py --exp configs/hidden/text6.yaml
+seed: 0
+
+experiment:
+  stage: hidden_text6
+  output_subdir: hidden/text6
+  seeds: [0, 1]
+  negative: "text, letters, watermark, signature, frame, border, blurry, low quality, deformed, cartoon, pattern, tiles, fog, haze"
+  # Prompts and patterns: AI-proposed, PENDING TEAM APPROVAL.
+  prompts:
+    snow_forest: "aerial view of a snowy pine forest with clearings and a frozen river, winter morning, highly detailed photo"
+    coast: "aerial view of a rocky coastline with turquoise waves, white foam and sandy beach, highly detailed photo"
+    farmland: "aerial view of patchwork farmland with dark ploughed fields, green crops and hedgerows, highly detailed photo"
+    dunes: "aerial view of desert sand dunes with long dark shadows at sunset, highly detailed photo"
+  patterns:
+    kaist: {kind: text, text: "KAIST", height_frac: 0.4, bold: 0.03}
+  guides:
+    m60_s55: {sigma_frac: 0.015, dark: 0.2, light: 0.8, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.55, ramp_frac: 0.0}
+    m60_s65r: {sigma_frac: 0.015, dark: 0.2, light: 0.8, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.65, ramp_frac: 0.3}
+    m80_s55: {sigma_frac: 0.015, dark: 0.1, light: 0.9, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.55, ramp_frac: 0.0}
+  sample: {steps: 40, guidance_scale: 7.5, stop_frac: 0.55, ramp_frac: 0.0}
+  report: {thumb_px: 96, view_px: 384}

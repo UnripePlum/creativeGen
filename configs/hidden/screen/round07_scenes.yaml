@@ -1,0 +1,20 @@
+# Round 7 candidates (2026-12-01): man-made 3-D masses with shadows (round 6: old-town roofs passed;
+# flat textures and water failed). AI-proposed, PENDING TEAM APPROVAL.
+container_port:
+  prompt: "aerial view of a container port with stacks of dark and pale shipping containers and long shadows, highly detailed photo, sharp focus"
+  name: "a container port"
+favela_roofs:
+  prompt: "aerial view of a dense hillside favela with dark and pale rooftops and narrow alleys, highly detailed photo, sharp focus"
+  name: "a hillside favela"
+snowy_village:
+  prompt: "aerial view of a snowy alpine village with dark timber houses and white snow-covered roofs, highly detailed photo, sharp focus"
+  name: "a snowy village"
+solar_farm:
+  prompt: "aerial view of rows of dark solar panels on a pale desert, highly detailed photo, sharp focus"
+  name: "a solar farm"
+medina_roofs:
+  prompt: "aerial view of a dense medina with pale flat rooftops and dark shaded courtyards and alleys, highly detailed photo, sharp focus"
+  name: "medina rooftops"
+stone_quarry:
+  prompt: "aerial view of a marble quarry with pale stone blocks and deep dark shadowed pits, highly detailed photo, sharp focus"
+  name: "a stone quarry"

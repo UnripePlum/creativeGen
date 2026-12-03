@@ -1,0 +1,20 @@
+# Round 14 candidates (2026-12-01): more interiors and close-ups (round 13: stone wall, library and
+# icy shore passed). AI-proposed, PENDING TEAM APPROVAL.
+frosty_bark:
+  prompt: "close-up of deeply furrowed dark tree bark covered with white frost, highly detailed photo, sharp focus"
+  name: "frosted tree bark"
+cathedral_interior:
+  prompt: "interior of a gothic cathedral with dark stone columns and arches against bright stained glass windows, highly detailed photo, sharp focus"
+  name: "a cathedral interior"
+barn_interior:
+  prompt: "interior of an old dark wooden barn with bright daylight streaming through gaps in the planks, highly detailed photo, sharp focus"
+  name: "a barn interior"
+forest_floor_snow:
+  prompt: "top-down photo of a forest floor with dark roots, rocks and moss partly covered in white snow, highly detailed, sharp focus"
+  name: "a snowy forest floor"
+train_station:
+  prompt: "interior of an old train station with dark iron arches and beams under a bright glass roof, highly detailed photo, sharp focus"
+  name: "an old train station"
+peeling_paint:
+  prompt: "close-up of an old dark wooden wall with flaking white paint, highly detailed photo, sharp focus"
+  name: "peeling paint on wood"

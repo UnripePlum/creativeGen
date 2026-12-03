@@ -1,0 +1,19 @@
+# Hidden text, round 8 (2026-11-30): reliability check of the round-7 winner (ice floes, m60_s55):
+# dark sea between ice floes spells the word. More seeds, same setting. Run:
+#   python -m shadowgen.gpu_guard -- python scripts/hidden_image.py --exp configs/hidden/text8_ice.yaml
+seed: 0
+
+experiment:
+  stage: hidden_text8_ice
+  output_subdir: hidden/text8_ice
+  seeds: [3, 4, 5, 6, 7, 8]
+  negative: "text, letters, watermark, signature, frame, border, blurry, smudge, low quality, deformed, cartoon, pattern, tiles, fog, haze"
+  # Prompts and patterns: AI-proposed, PENDING TEAM APPROVAL.
+  prompts:
+    ice_floes: "aerial view of white ice floes floating on a dark arctic sea, highly detailed photo, sharp focus"
+  patterns:
+    kaist: {kind: text, text: "KAIST", height_frac: 0.4, bold: 0.03}
+  guides:
+    m60_s55: {sigma_frac: 0.008, dark: 0.2, light: 0.8, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.55}
+  sample: {steps: 40, guidance_scale: 7.5, stop_frac: 0.55, ramp_frac: 0.0}
+  report: {thumb_px: 96, view_px: 384}

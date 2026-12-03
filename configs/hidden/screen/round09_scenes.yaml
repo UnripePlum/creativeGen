@@ -1,0 +1,20 @@
+# Round 9 candidates (2026-12-01): more of what passed (mist + pillars, clustered houses on dark rock,
+# rocky peaks through white) plus one reverse test (night city). AI-proposed, PENDING TEAM APPROVAL.
+hilltop_town:
+  prompt: "aerial view of a medieval hilltop town of pale stone houses with deep dark shadows on a rocky hill, highly detailed photo, sharp focus"
+  name: "a hilltop town"
+fjord_cliffs:
+  prompt: "aerial view of a narrow fjord with dark rocky cliffs and white snow fields, norway winter, highly detailed photo, sharp focus"
+  name: "a snowy fjord"
+huangshan_snow:
+  prompt: "granite peaks and pine-covered rock towers in snow rising above white clouds, huangshan, highly detailed photo, sharp focus"
+  name: "granite peaks above clouds"
+nunataks:
+  prompt: "aerial view of dark rocky nunataks poking through a white antarctic ice sheet, highly detailed photo, sharp focus"
+  name: "rock peaks through an ice sheet"
+night_city:
+  prompt: "aerial view of a city at night with bright lit streets and dark building blocks, highly detailed photo, sharp focus"
+  name: "a city at night"
+lofoten:
+  prompt: "aerial view of a fishing village with red cabins on dark rocky islets under snowy peaks, lofoten, highly detailed photo, sharp focus"
+  name: "a fishing village on rocky islets"

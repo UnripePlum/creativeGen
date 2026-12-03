@@ -1,0 +1,15 @@
+# Stripe illusion, Elon Musk portrait (2026-12-03, user request): a colour portrait from a prompt only (SDXL base),
+# source for the RGB bar layout (configs/stripes/bars_musk.yaml). No photo is used as input or reference.
+# Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_faces_musk_r1
+  output_subdir: stripes/faces_musk_r1
+  seeds: [0, 1, 2, 3]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "cartoon, painting, drawing, blurry, deformed, text, watermark, sunglasses, hat, hands, side view"
+  faces:
+    musk:
+      prompt: "close-up portrait photo of Elon Musk, front view, looking at the camera, head and shoulders, dark suit, plain grey background, studio lighting, highly detailed"
+  view_px: 256

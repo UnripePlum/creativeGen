@@ -1,0 +1,20 @@
+# Round 52 candidates (2026-12-02): "a pile of <animal> filling the frame" (round 51 harlequin pile passed 4/4 and 4/4)
+# for the other stable animals, plus grey seals on more grounds. AI-proposed, PENDING TEAM APPROVAL.
+dalmatians_pile:
+  prompt: "close-up of a pile of dalmatian puppies filling the frame on white linen, highly detailed photo, sharp focus"
+  name: "dalmatian puppy pile"
+piglets_pile:
+  prompt: "close-up of a pile of black and white spotted piglets filling the frame on white linen, highly detailed photo, sharp focus"
+  name: "piglet pile"
+seals_pile:
+  prompt: "close-up of a pile of spotted harbor seal pups filling the frame on white snow, highly detailed photo, sharp focus"
+  name: "seal pup pile"
+harlequin_pile_snow:
+  prompt: "close-up of a pile of harlequin great dane puppies filling the frame in fresh snow, highly detailed photo, sharp focus"
+  name: "great dane puppy pile in snow"
+grey_seals_sand:
+  prompt: "close view of spotted grey seals lying close together on pale sand, highly detailed photo, sharp focus"
+  name: "grey seals on sand"
+grey_seals_foam:
+  prompt: "close view of spotted grey seals lying close together in white sea foam on a beach, highly detailed photo, sharp focus"
+  name: "grey seals in sea foam"

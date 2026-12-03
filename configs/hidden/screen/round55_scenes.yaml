@@ -1,0 +1,20 @@
+# Round 55 candidates (2026-12-02): "a pile of <animal> filling the frame" on more bright grounds (rounds 52-54
+# passed 15 of 16). AI-proposed, PENDING TEAM APPROVAL.
+dalmatians_pile_petals:
+  prompt: "close-up of a pile of dalmatian puppies filling the frame on white cherry blossom petals, highly detailed photo, sharp focus"
+  name: "dalmatian puppy pile on petals"
+harlequin_pile_petals:
+  prompt: "close-up of a pile of harlequin great dane puppies filling the frame on white cherry blossom petals, highly detailed photo, sharp focus"
+  name: "great dane puppy pile on petals"
+piglets_pile_daisies:
+  prompt: "close-up of a pile of black and white spotted piglets filling the frame among white daisies, highly detailed photo, sharp focus"
+  name: "piglet pile in daisies"
+dalmatians_pile_frost:
+  prompt: "close-up of a pile of dalmatian puppies filling the frame on white frosty grass, highly detailed photo, sharp focus"
+  name: "dalmatian puppy pile on frost"
+harlequin_pile_frost:
+  prompt: "close-up of a pile of harlequin great dane puppies filling the frame on white frosty grass, highly detailed photo, sharp focus"
+  name: "great dane puppy pile on frost"
+piglets_pile_sand:
+  prompt: "close-up of a pile of black and white spotted piglets filling the frame on pale sand, highly detailed photo, sharp focus"
+  name: "piglet pile on sand"

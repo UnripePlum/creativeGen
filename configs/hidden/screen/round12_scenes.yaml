@@ -1,0 +1,21 @@
+# Round 12 candidates (2026-12-01): new kinds of scene under the learned rules (connected 3-D masses
+# with shadows, weather that lightens the ground), to avoid more snowy villages.
+# AI-proposed, PENDING TEAM APPROVAL.
+abbey_fog:
+  prompt: "ruined gothic abbey with dark stone arches and walls in thick white morning fog, highly detailed photo, sharp focus"
+  name: "a ruined abbey in fog"
+firewood_snow:
+  prompt: "close-up of a stack of dark firewood logs half covered with fresh white snow, highly detailed photo, sharp focus"
+  name: "firewood in snow"
+canyon_fog:
+  prompt: "grand canyon in winter with dark rock buttes and layers emerging from white fog and snow, highly detailed photo, sharp focus"
+  name: "a canyon in winter fog"
+bagan_mist:
+  prompt: "aerial view of many dark ancient temples and stupas scattered across a plain in white morning mist, bagan, highly detailed photo, sharp focus"
+  name: "temples in morning mist"
+harbor_fog:
+  prompt: "old harbor town with dark brick warehouses and wooden piers in thick white sea fog, highly detailed photo, sharp focus"
+  name: "a harbor town in fog"
+ice_cave:
+  prompt: "inside a glacier ice cave with pale blue ice walls and dark rocks and gravel, highly detailed photo, sharp focus"
+  name: "an ice cave"

@@ -1,0 +1,21 @@
+# Round 26 candidates (2026-12-01): mix of black-and-white animal groups (rounds 21-23 pass well) and
+# snowy landscapes with dark irregular masses (rounds 1-15). Round 25 showed regular patterns fail.
+# AI-proposed, PENDING TEAM APPROVAL.
+cows_meadow:
+  prompt: "close view of black and white holstein cows lying close together in a green meadow, highly detailed photo, sharp focus"
+  name: "cows in a meadow"
+dalmatians_sofa:
+  prompt: "close view of several dalmatian dogs lying together on a white sofa, highly detailed photo, sharp focus"
+  name: "dalmatians on a sofa"
+tuxedo_cats:
+  prompt: "close-up of a group of black and white tuxedo cats sleeping together in a basket, highly detailed photo, sharp focus"
+  name: "sleeping cats"
+snowy_pine_hills:
+  prompt: "aerial view of rolling hills with dark pine forests and patches of white snow, highly detailed photo, sharp focus"
+  name: "snowy pine hills"
+fog_islands:
+  prompt: "aerial view of dark forested islands in white morning sea fog, highly detailed photo, sharp focus"
+  name: "islands in fog"
+tundra_outcrops:
+  prompt: "aerial view of dark jagged rock outcrops in a snowy tundra, highly detailed photo, sharp focus"
+  name: "rocks in snowy tundra"

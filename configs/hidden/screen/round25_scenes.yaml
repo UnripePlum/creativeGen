@@ -1,0 +1,20 @@
+# Round 25 candidates (2026-12-01): non-animal piles of objects that carry their own black-and-white pattern
+# (round 24: striped yarn passed; plain pieces over a dark ground failed). AI-proposed, PENDING TEAM APPROVAL.
+fabric_heap:
+  prompt: "close-up of a heap of crumpled black and white patterned fabrics, highly detailed photo, sharp focus"
+  name: "crumpled fabrics"
+humbug_candies:
+  prompt: "top-down photo of a heap of black and white striped humbug candies, highly detailed, sharp focus"
+  name: "striped candies"
+nerite_shells:
+  prompt: "top-down photo of a heap of black and white zebra-striped sea snail shells, highly detailed, sharp focus"
+  name: "striped snail shells"
+dragonfruit_slices:
+  prompt: "top-down photo of a pile of sliced white dragon fruit with black seeds, highly detailed, sharp focus"
+  name: "sliced dragon fruit"
+birch_logs:
+  prompt: "close-up of a stack of white birch logs with black bark marks, highly detailed photo, sharp focus"
+  name: "a stack of birch logs"
+cushions_pile:
+  prompt: "close-up of a pile of black and white cow-print fur cushions on a sofa, highly detailed photo, sharp focus"
+  name: "cow-print cushions"

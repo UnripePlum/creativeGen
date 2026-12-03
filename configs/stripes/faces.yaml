@@ -1,0 +1,23 @@
+# Stripe illusion, step 1 (2026-12-02): can SDXL base draw the two people from prompts alone? No photo is
+# used as input or reference (course rule 4). Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_faces_r2
+  output_subdir: stripes/faces_r2
+  seeds: [0, 1]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "cartoon, painting, drawing, blurry, deformed, text, watermark, sunglasses, hat, hands, side view"
+  # Round 2: partners for Trump that SDXL knows well (Lee Jae-myung prompt gave a generic face in round 1).
+  faces:
+    einstein:
+      prompt: "close-up portrait photo of Albert Einstein, front view, looking at the camera, head and shoulders, plain grey background, studio lighting, highly detailed"
+    lincoln:
+      prompt: "close-up portrait photo of Abraham Lincoln, front view, looking at the camera, head and shoulders, plain grey background, studio lighting, highly detailed"
+    mona_lisa:
+      prompt: "close-up portrait photo of the Mona Lisa as a real woman, front view, looking at the camera, head and shoulders, plain grey background, studio lighting, highly detailed"
+    obama:
+      prompt: "close-up portrait photo of Barack Obama, front view, looking at the camera, head and shoulders, plain grey background, studio lighting, highly detailed"
+    monroe:
+      prompt: "close-up portrait photo of Marilyn Monroe, front view, looking at the camera, head and shoulders, plain grey background, studio lighting, highly detailed"
+  view_px: 256

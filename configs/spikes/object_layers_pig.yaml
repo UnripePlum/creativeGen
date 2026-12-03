@@ -1,0 +1,30 @@
+# Block pig in the lower left. Light azimuth -90 throws height straight up the
+# page, and yaw -90 turns the snout to the right, so the shadow is the pig in
+# profile: feet by the block, back above it. An explicit azimuth is required;
+# the placement alone would tilt the pig along the corner diagonal.
+# Run: python -m shadowgen.gpu_guard -- python scripts/render_scene_layers.py --exp configs/spikes/object_layers_pig.yaml
+
+seed: 7
+
+experiment:
+  stage: object_scene_layers
+  output_subdir: spikes/drawing_pig/layers
+  sheet_name: sheet.png
+  sources:
+    - outputs/spikes/object_boxes/block_pig
+  contact: {opacity_threshold: 0.5, band: 0.05}
+  framing:
+    image_px: 1024
+    placement: [-0.18, -0.32]
+    mode: shadow_fraction
+    target_shadow_frac: 0.11
+    yaw_degs: [-90]
+    light_azimuth_deg: -90
+  shadow_probe: {size_px: 512, extent: 16.0}
+  light_elevation_deg: 30
+  height_ratios: [1.7]
+  sheet:
+    paper_rgb: [1.0, 1.0, 1.0]
+    shadow_gray: 0.62
+    shadow_threshold: 0.5
+    tile_px: 512

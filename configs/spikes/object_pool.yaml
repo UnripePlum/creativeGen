@@ -1,0 +1,73 @@
+# Object pool: stage-1 objects with turntables, shadow families and the corner view.
+# Run (NOT inside gpu_guard; every step wraps itself, one GPU session per step):
+#   python scripts/run_object_pool.py --exp configs/spikes/object_pool.yaml
+# Resumable: a step is skipped when its output exists (checkpoint.pt, family.json, corner layers).
+seed: 0
+
+experiment:
+  stage: object_pool
+  output_subdir: spikes/object_pool          # under paths.outputs; one directory per object
+  train_config: configs/spikes/object_sds.yaml
+  family_config: configs/spikes/object_family.yaml
+  view_config: configs/spikes/object_layers.yaml
+  prompt_template: "a DSLR photo of {subject}, product photo, natural light"
+  max_attempts: 2                            # a step that crashes this many times drops the object
+
+  # Shape profiles: dotted overrides for the training config (stage-1 settings otherwise unchanged)
+  # and for the family config. Bounds, initial ellipsoid and camera targets follow the object's shape.
+  profiles:
+    cup: {train: {}, family: {}}
+    wide:                                    # spouts and handles reach sideways
+      train:
+        init.radii: [0.45, 0.4, 0.32]
+        bounds.radius: 0.9
+        bounds.z_max: 1.0
+      family: {}
+    long_low:                                # lies on the paper
+      train:
+        init.radii: [0.55, 0.2, 0.15]
+        bounds.radius: 0.9
+        bounds.z_max: 0.6
+        camera.target: [0.0, 0.0, 0.15]
+        export.turntable.target: [0.0, 0.0, 0.15]
+      family: {}
+    tall_medium:
+      train:
+        init.radii: [0.35, 0.35, 0.45]
+        bounds.radius: 0.8
+        bounds.z_max: 1.3
+        camera.target: [0.0, 0.0, 0.5]
+        camera.radius: [2.4, 3.0]
+        export.turntable.target: [0.0, 0.0, 0.5]
+        export.turntable.radius: 2.8
+        export.shadow.canvas.extent: 8.0
+      family: {family.extent: 10.0}
+    tall:
+      train:
+        init.radii: [0.25, 0.25, 0.65]
+        bounds.radius: 0.55
+        bounds.z_max: 1.7
+        camera.target: [0.0, 0.0, 0.7]
+        camera.radius: [2.8, 3.4]
+        export.turntable.target: [0.0, 0.0, 0.7]
+        export.turntable.radius: 3.2
+        export.shadow.canvas.extent: 10.0
+      family: {family.extent: 14.0}
+
+  objects:
+    - {name: teapot, subject: "a ceramic teapot", profile: wide}
+    - {name: rubber_duck, subject: "a rubber duck", profile: wide}
+    - {name: watering_can, subject: "a metal watering can", profile: wide}
+    - {name: pear, subject: "a pear", profile: tall_medium}
+    - {name: banana, subject: "a banana", profile: long_low}
+    - {name: wine_bottle, subject: "a wine bottle", profile: tall}
+    - {name: mushroom, subject: "a mushroom", profile: tall_medium}
+    - {name: cactus_pot, subject: "a cactus in a clay pot", profile: tall}
+    - {name: coffee_mug, subject: "a coffee mug", profile: cup}
+    - {name: leather_boot, subject: "a leather boot", profile: tall_medium}
+
+  sheets:
+    dirname: _sheets                         # under output_subdir
+    turntable_name: turntables.png
+    turntable_width: 1024                    # each object's 8-view grid scaled to this width
+    corner_name: corner_views.png

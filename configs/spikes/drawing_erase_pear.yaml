@@ -1,0 +1,42 @@
+# Draw a chick, erase its body, then set down the pear whose shadow fills that body.
+# CPU. The pear is two primitive spheres and a stem. Its shadow is not warped.
+# Run: python scripts/spike_erase_solid.py --exp configs/spikes/drawing_erase_pear.yaml
+
+seed: 11
+
+experiment:
+  stage: drawing_erase
+  output_dir: outputs/spikes/drawing_erase
+  run_name: pear1
+  cpu_threads: 2
+  size: 800
+  n_wall: 40
+  shadow_gray: 0.62
+  shadow_lift: 0.02
+  line_radius: 2
+  crop_margin: 0.12
+  notes: "erase picture: a drawn chick, body outline removed, then a 3D pear whose cast shadow fills that body. Eye, beak, and feet stay. Analytic pear, no score distillation."
+  pear:
+    body_radius: 0.50
+    body_center: [0.0, 0.0, 0.50]
+    head_radius: 0.30
+    head_center: [0.55, 0.0, 0.58]
+    stem_top: [-0.02, 0.0, 0.98]
+    stem_height: 0.16
+    stem_radius: 0.028
+    color: [0.79, 0.72, 0.20]
+  light:
+    azimuth_deg: -90
+    elevation_deg: 36
+  camera:
+    azimuth_deg: 24
+    elevation_deg: 52
+    radius: 7.4
+    fov_deg: 34
+    target: [0.15, 0.7, 0.35]
+  marks:
+    eye_frac: 0.045
+    inset_frac: 0.09
+    beak_frac: 0.13
+    foot_frac: 0.11
+    toe_frac: 0.035

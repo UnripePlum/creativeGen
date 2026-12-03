@@ -1,0 +1,145 @@
+# Stage-3 round 3b (Arm D, steered): minimal draft style chosen by numbers, body = opened silhouette,
+# fast prefiltered matching, SDS families included; Arm H = constrained resampling of the top composites.
+#   1. python -m shadowgen.gpu_guard -- python scripts/drafts_v3.py --exp configs/spikes/drawing_v3b.yaml --template-check
+#   2. python scripts/template_search_v3b.py --exp configs/spikes/drawing_v3b.yaml          (CPU; picks the template)
+#   3. python -m shadowgen.gpu_guard -- python scripts/drafts_v3.py --exp configs/spikes/drawing_v3b.yaml drafts.template=<winner>
+#   4. python scripts/match_v3.py --exp configs/spikes/drawing_v3b.yaml                      (CPU)
+#   5. python -m shadowgen.gpu_guard -- python scripts/arm_h_v3b.py --exp configs/spikes/drawing_v3b.yaml
+# The round-3 config (drawing_v3.yaml) is left as it was so its results stay reproducible.
+
+experiment:
+  output_dir: outputs/spikes/drawing_v3b
+
+  drafts:
+    stage: drawing_v3b_draft
+    steps: 30
+    guidance_scale: 7.5
+    templates:
+      icon: "single line icon of {subject}, minimal pictogram, thin black outline, white background, no fill"
+      kawaii: "kawaii doodle of {subject}, thin black pen outline, simple round body, two dot eyes, white paper, minimal"
+      oneline: "one continuous line drawing of {subject}, single black line, minimalist, white background"
+      howto: "how to draw {subject}, easy, first step, simple outline sketch, black pen on white paper"
+      contour: "simple side view outline of {subject}, clean black contour line, blank white background, minimalist"
+      emoji: "line art emoji of {subject}, minimal black outline, dot eyes, plain white background"
+      child: "a child's simple pen drawing of {subject}, few strokes, black ink, blank white paper"
+      margin: "tiny hand drawn doodle of {subject}, few black pen strokes, blank white page, minimal"
+    negative: "coloring book, detailed, intricate, pattern, texture, scenery, background, plants, clothes, hat, shading, hatching, gray, grey, color, colour, gradient, several animals, set, grid, sheet, multiple views, frame, border, text, letters, photo, realistic"
+    negative_extra: ""
+    template_check:
+      subjects: [an elephant, a fish, a bird, a dachshund dog]
+      seeds: [0, 1, 2]
+    template: kawaii                 # placeholder; the run passes drafts.template=<winner of the search>
+    subjects: [an elephant, a penguin, a fish, a bird, a dachshund dog, a seal, a whale, a cat,
+               a mouse, a turtle, a snail, a duck]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+
+  template_search:
+    stage: drawing_v3b_template_search
+    paper_quantile: 0.9              # paper tone = this luminance quantile; luminance is divided by it
+    whiteness_level: 0.9             # normalised luminance above this counts as clean paper
+    ink_band: [0.01, 0.06]           # target ink coverage of the canvas (outside: penalised)
+    interior_erode_frac: 0.06        # "away from the edge" = silhouette eroded by this x sqrt(area)
+    closes_min_ratio: 0.8            # outline closes if the 1-px-bridged fill holds this share of the silhouette
+
+  families:
+    out_subdir: families             # rebuilt here: round 3's families had periodic gaps in the footprint
+    reuse_dir: null
+    canvas_px: 512
+    point_spacing: 0.02
+    point_radius_frac: 1.5           # 0.75 and 1.0 left raster gaps when a pixel < the point spacing (tested)
+    shapes:
+      sphere: {spec: {kind: sphere, radius: 0.5}, px_per_world: 50,
+               elevations_deg: [15, 20, 25, 30, 40, 50], yaws_deg: [0]}
+      bottle: {spec: {kind: bottle, body_radius: 0.3, body_height: 0.9, shoulder_height: 0.25,
+                      neck_radius: 0.1, neck_height: 0.45}, px_per_world: 36,
+               elevations_deg: [15, 20, 25, 30, 40, 50], yaws_deg: [0]}
+      mug: {spec: {kind: mug, radius: 0.4, height: 0.9, handle_major_radius: 0.22,
+                   handle_minor_radius: 0.05, handle_height_frac: 0.5}, px_per_world: 56,
+            elevations_deg: [15, 20, 30, 45], yaws_deg: [0, 45, 90, 135, 180, 225, 270, 315]}
+    extra_glob: "outputs/spikes/object_sds/*/shadow_family"
+    only: null
+
+  match:
+    stage: drawing_v3b_match
+    out_subdir: match
+    match_px: 96
+    cpu_threads: 2                   # the shared server is oversubscribed; more threads made it ~15x slower
+    parse:
+      parse_px: 256
+      ink_threshold: 0.45            # on paper-normalised luminance
+      paper_quantile: 0.9
+      ink_share: 0.2
+      border_band_px: 3
+      closing_radii: [1, 2, 3, 4]    # gap radii for the silhouette (parse px)
+      region_grow_px: 1
+      min_region_share: 0.08
+      animal_min_share: 0.1
+      dedupe_iou: 0.9
+      boundary_band_px: 2
+      opening_fracs: [0.06, 0.10, 0.14]   # body = largest component of open(silhouette, frac x sqrt(area))
+      include_enclosed: false
+    prefilter_k: 6                   # family entries kept per region by elongation before any IoU search
+    fit:
+      keep_top: 3
+      rounds: 6
+      samples: 32
+      step_theta: 0.2
+      step_log_scale: 0.12
+      step_shift: 0.08
+      shrink: 0.7
+      seed: 0
+    score: {w_cover: 1.0, w_tail: 0.15, w_share: 0.1}
+    assemble_top_global: 24
+
+  # Drawing first, shadow fitted (2026-11-27): scripts/drawn_targets.py turns the best matches into
+  # targets for scripts/spike_reshape.py, which deforms the object until its shadow is the erased body.
+  fit_shadow:
+    stage: drawing_v3b_drawn_targets
+    out_subdir: fit_shadow                      # under output_dir: targets, jobs.txt
+    runs_subdir: spikes/drawing_v3b/fit_shadow_runs   # under paths.outputs: one reshape run per job
+    family_glob: outputs/spikes/object_pool/*/shadow_family   # prompt-made objects only
+    per_family: 1                               # best matches per object (distinct subjects)
+    light_azimuth_deg: 180                      # the families' light (configs/spikes/object_family.yaml)
+    canvas_px: 256                              # reshaping raster; the extent comes from the family
+    check_iterations: 1                         # frame check: reshape toward the entry's own shadow
+
+  crisp_ink: {strong: 0.3, weak: 0.55, min_area_px: 40}
+
+  assemble:
+    pad_frac: 0.8
+    margin_frac: 0.06
+    out_px: 1024
+    shadow_gray: 0.62
+    object_rgb: [0.80, 0.42, 0.30]
+    boundary_band_px: 9
+    footprint_guard_px: 4
+    outline_px: 5
+    region_rgb: [0.85, 0.1, 0.1]
+    shadow_rgb: [0.1, 0.3, 0.9]
+    region_tint: 0.35
+
+  report:
+    thumb_px: 300
+
+  # Arm H: start constrained sampling (round-2 V2 sampler) from each top composite.
+  arm_h:
+    stage: drawing_v3b_armH
+    out_subdir: armH
+    top_n: 12
+    steps: 30
+    guidance_scale: 7.5
+    prompt:
+      positive: "minimalist doodle of {subject}, the body is one flat solid light gray silhouette shape, small black dot eyes, a few thin black pen lines for legs, tail and face, lots of blank white paper, simple cartoon"
+      negative: "photo, realistic, 3d, shading, hatching, texture, gradient, colors, detailed, intricate, background, scenery, frame, border, text, signature, multiple animals, thick brush strokes"
+    palette: {paper: 1.0, shadow: 0.62, object_rgb: [0.80, 0.42, 0.30]}   # same as assemble
+    ink: {center: 0.3, softness_start: 0.4, softness_end: 0.1}
+    bases:
+      fill: {kind: fill, outline_px: 0, outline_value: 0.0}            # replaced by the composite
+    resample: {count: 0, until_frac: 0.5}
+    methods:
+      H40: {base: fill, init_strength: 0.4, projection: {start_frac: 0.0, stop_frac: 1.01, w_start: 0.0, w_end: 1.0},
+            blend: null, edge_band_px: 0}
+      H60: {base: fill, init_strength: 0.6, projection: {start_frac: 0.0, stop_frac: 1.01, w_start: 0.0, w_end: 1.0},
+            blend: null, edge_band_px: 0}
+    contour_px: 6
+    seed: 0

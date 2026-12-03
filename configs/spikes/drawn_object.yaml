@@ -1,0 +1,104 @@
+# Drawing first, object made for it (2026-11-27). The erased body of an SDXL drawing is the shadow;
+# a 3D object is generated so its cast shadow is that body. See scripts/drawn_object.py.
+# Run: python -m shadowgen.gpu_guard -- python scripts/drawn_object.py --exp configs/spikes/drawn_object.yaml
+seed: 0
+
+experiment:
+  stage: drawn_object
+  output_subdir: spikes/drawn_object          # under paths.outputs
+  object_config: configs/spikes/object_sds.yaml   # SDS settings of the prompt-to-object stage, reused
+
+  # Drawings made by scripts/drafts_v3.py --exp configs/spikes/drawing_v3b.yaml (SDXL, kawaii template).
+  # First test set: drawings whose erased body read well in match_pool_body (debug pick, not a result choice).
+  drafts:
+    - {draft: outputs/spikes/drawing_v3b/drafts/drafts/kawaii/a-penguin/s9.png, subject: a penguin}
+    - {draft: outputs/spikes/drawing_v3b/drafts/drafts/kawaii/a-mouse/s9.png, subject: a mouse}
+    - {draft: outputs/spikes/drawing_v3b/drafts/drafts/kawaii/a-turtle/s1.png, subject: a turtle}
+    - {draft: outputs/spikes/drawing_v3b/drafts/drafts/kawaii/a-seal/s6.png, subject: a seal}
+    - {draft: outputs/spikes/drawing_v3b/drafts/drafts/kawaii/a-cat/s1.png, subject: a cat}
+    - {draft: outputs/spikes/drawing_v3b/drafts/drafts/kawaii/a-penguin/s11.png, subject: a penguin}
+
+  parse:                                      # same as configs/spikes/drawing_v3b.yaml match.parse
+    parse_px: 256
+    ink_threshold: 0.45
+    paper_quantile: 0.9
+    ink_share: 0.2
+    border_band_px: 3
+    closing_radii: [1, 2, 3, 4]
+    region_grow_px: 1
+    min_region_share: 0.08
+    animal_min_share: 0.1
+    dedupe_iou: 0.9
+    opening_fracs: [0.06, 0.10, 0.14]
+    include_enclosed: false
+  region_index: 0                             # 0 = body with the lightest opening (legs, tail, ears cut off)
+
+  cutout:                                     # object3d/cutout.py
+    anchor: bottom                            # the object stands at the lower end of the body
+    width: 1.0                                # world units (the SDS cameras frame about 1.3 units)
+    max_height: 0.9
+    elevation_deg: 30
+    min_elevation_deg: 12
+    thickness_frac: 0.25
+    num_points: 4000
+    scale: 0.03
+    opacity: 0.1
+    color: [0.8, 0.8, 0.8]
+    color_jitter: 0.05
+    bounds_margin: 0.15
+
+  # Object prompts the code may choose from. AI-proposed, PENDING TEAM APPROVAL (CLAUDE.md: prompt pairs).
+  objects: [a vase, a teapot, a glass bottle, a table lamp, a coffee mug, a water jug, a watering can,
+            a ceramic bowl, a pear, a gourd, a pumpkin, a potted cactus, a candle, a mushroom, a kettle,
+            a pepper grinder]
+  object_prompt_template: "a DSLR photo of {object}, product photo, natural light"
+  clip:                                       # non-generative; scores only
+    model: ViT-L-14-quickgelu
+    pretrained: openai
+    template: "a silhouette of {object}"      # scored against the sheet's outline seen from the light
+    silhouette_px: 224
+    views: 8                                  # turntable views for the object's own CLIP score
+
+  object_overrides:                           # merged over object_config's experiment section
+    train: {iterations: 3000, max_minutes: 20}
+    strategy: {refine_stop_iter: 2400}
+    # 2026-11-28: with white backgrounds the shadow-casting sheet was painted near-white and hid on the
+    # paper (probe_shadow_caster.py: from the light the object is the body, seen obliquely only a mushroom).
+    # Coloured backgrounds only, so every part that casts shadow must also read as part of the object.
+    background: {white_probability: 0.0}
+
+  shadow_fit:
+    weight: 2.0e+4                            # x soft-IoU loss; the SDS loss runs in the thousands
+    canvas_px: 256
+    margin: 0.1
+    iou_threshold: 0.5
+
+  compose:
+    canvas_px: 512
+    margin: 0.5                               # window around the shadow, so the standing object fits in view
+    camera_height_frac: 1.0                   # pinhole height / window side; lower = stronger perspective; null = top-down
+    paper: 1.0                                # blank paper luminance
+    soft_shadow: {spread_deg: 1.5, samples: 16}   # lamp size: crisp at the base, softer further out (4.0 washed out long shadows)
+    contact: {elevation_deg: 70, samples: 12, blur_px: 6, strength: 0.35}   # darkening right under the base
+    oblique:                                  # object3d/oblique_view.py: the finished picture seen at an angle
+      elevation_deg: 40
+      azimuth_offset_deg: 0                   # 0: seen from the drawing's lower edge, so it reads upright
+      fov_deg: 35
+      fit: 1.0
+      size_px: 1024
+  compose_only: false                         # true: reuse checkpoint.pt, redo object choice record + composites
+  crisp_ink: {strong: 0.3, weak: 0.55, min_area_px: 40}
+  assemble:                                   # match.assemble_match
+    pad_frac: 0.8
+    margin_frac: 0.06
+    out_px: 1024
+    shadow_gray: 0.62
+    object_rgb: [0.80, 0.42, 0.30]
+    boundary_band_px: 12
+    footprint_guard_px: 4
+    outline_px: 5
+    region_rgb: [0.85, 0.1, 0.1]
+    shadow_rgb: [0.1, 0.3, 0.9]
+    erase: body
+    feature_max_frac: 0.02
+  report: {thumb_px: 256}

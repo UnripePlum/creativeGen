@@ -1,0 +1,20 @@
+# Round 48 candidates (2026-12-02): spotted harbor seal pups (passed in rounds 46-47) and the other large-blotch
+# animals on bright grounds not yet tried with them. AI-proposed, PENDING TEAM APPROVAL.
+seals_pebbles:
+  prompt: "close view of spotted harbor seal pups lying close together on a beach of pale white pebbles, highly detailed photo, sharp focus"
+  name: "seal pups on pebbles"
+seals_foam:
+  prompt: "close view of spotted harbor seal pups lying together in white sea foam on a beach, highly detailed photo, sharp focus"
+  name: "seal pups in sea foam"
+piglets_duvet:
+  prompt: "close-up of black and white spotted piglets sleeping together on a fluffy white duvet, highly detailed photo, sharp focus"
+  name: "piglets on a duvet"
+harlequin_straw:
+  prompt: "close-up of harlequin great dane puppies sleeping together on pale golden straw, highly detailed photo, sharp focus"
+  name: "great dane puppies on straw"
+piglets_foam:
+  prompt: "close view of black and white spotted piglets playing together in white sea foam on a beach, highly detailed photo, sharp focus"
+  name: "piglets in sea foam"
+seals_frost:
+  prompt: "close view of spotted harbor seal pups lying close together on white frosty ground, highly detailed photo, sharp focus"
+  name: "seal pups on frost"

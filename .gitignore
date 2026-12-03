@@ -1,0 +1,22 @@
+# local secrets / connection info
+.env
+
+# remote-side environment and caches (never committed, never uploaded)
+.venv/
+.tools/
+.cache/
+.locks/
+outputs/
+
+# python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# agent/editor state
+.omc/
+.DS_Store
+
+# training data (downloaded by scripts/shadowink_fetch.py)
+data/

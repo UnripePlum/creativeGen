@@ -1,0 +1,117 @@
+# Spike 2: score distillation from SD2 base into 3D Gaussians, starting from an ellipsoid.
+# Run: python scripts/spike_object.py --exp configs/spikes/object_sds.yaml [key=value ...]
+# World units: the object is about one unit wide; the paper is z = 0, z up.
+seed: 0
+
+experiment:
+  output_subdir: spikes/object_sds          # under paths.outputs
+  run_name: teacup_sds                      # one directory per run; override per run
+  stage: object_sds_spike                   # manifest stage name
+
+  object:
+    prompt: "a DSLR photo of a ceramic teacup, product photo, natural light"
+    # Bridge source prompt (McAllister et al. 2024): base prompt with the quality descriptors
+    # dropped, plus their fixed artifact description.
+    subject: "a ceramic teacup"
+    source_descriptors: ", oversaturated, smooth, pixelated, cartoon, foggy, hazy, blurry, bad structure, noisy, malformed"
+    negative_prompt: ""
+
+  views:
+    suffixes: {front: ", front view", side: ", side view", back: ", back view", overhead: ", overhead view"}
+    front_half_angle_deg: 45
+    back_half_angle_deg: 45
+    overhead_min_elevation_deg: 60
+
+  init:                                     # code-generated primitive: ellipsoid resting on z = 0
+    num_points: 4000
+    radii: [0.4, 0.4, 0.3]
+    center_xy: [0.0, 0.0]
+    scale: 0.03
+    opacity: 0.1
+    color: [0.8, 0.8, 0.8]
+    color_jitter: 0.05
+
+  bounds:                                   # Gaussians outside this cylinder are made transparent
+    center_xy: [0.0, 0.0]                   # (no backdrop / table painted around the object)
+    radius: 0.65
+    z_min: -0.02
+    z_max: 0.9
+    outside_opacity: 0.001                  # < strategy.min_opacity -> MCMC relocates them
+    max_scale: 0.05                         # cap on every Gaussian's std (world units)
+
+  camera:                                   # random training orbit
+    azimuth_deg: [-180, 180]
+    elevation_deg: [-5, 60]
+    radius: [2.2, 2.8]
+    fov_deg: [35, 45]
+    target: [0.0, 0.0, 0.3]
+
+  background:
+    white_probability: 0.5                  # else a uniform random solid colour
+
+  render:
+    train_size: 512
+    raster: {near_plane: 0.01, far_plane: 100.0, eps2d: 0.3}
+
+  guidance:
+    type: sds                               # sds | bridge
+    resolution: 512                         # SD2 base native resolution
+    guidance_scale: 100                     # DreamFusion CFG
+    weighting: sigma2                       # w(t) = 1 - alpha_bar(t) | uniform
+    timestep: {min_start: 0.02, min_end: 0.02, max_start: 0.98, max_end: 0.5}
+    bridge:
+      switch_progress: 0.6                  # SDS before, bridge after (paper: 20k SDS + 5k bridge)
+      weight: 100                           # paper 3D setting s=100, w=1; see guidance.py
+
+  train:
+    iterations: 6000
+    batch_size: 2
+    max_minutes: 38                         # hard stop inside the 40-minute budget
+    log_every: 50
+    means_lr: {start: 1.0e-3, end: 2.0e-5}
+    lr: {scales: 5.0e-3, quats: 5.0e-3, opacities: 5.0e-2, colors: 1.0e-2}
+
+  strategy:                                 # gsplat MCMCStrategy fields (see densify.py)
+    name: mcmc
+    cap_max: 40000
+    noise_lr: 1.0e+5
+    refine_start_iter: 300
+    refine_stop_iter: 4800
+    refine_every: 100
+    min_opacity: 0.005
+
+  regularizers:
+    start_progress: 0.3
+    opacity_entropy: 10.0
+    alpha_entropy: 100.0
+    scale_l1: 100.0
+
+  ground:
+    opacity_threshold: 0.5
+    quantile: 0.01
+
+  export:
+    turntable:
+      size: 512
+      elevation_deg: 15
+      radius: 2.5
+      fov_deg: 40
+      target: [0.0, 0.0, 0.3]
+      start_azimuth_deg: 0
+      background: [1.0, 1.0, 1.0]
+      grid_views: 8
+      grid_nrow: 4
+      video_frames: 72
+      video_fps: 24
+    shadow:
+      canvas: {size_px: 512, extent: 6.0, center_xy: [0.0, 0.0]}
+      camera_height: 20.0
+      raster: {near_plane: 0.01, far_plane: 100.0, eps2d: 0.3}
+      paper_rgb: [1.0, 1.0, 1.0]
+      darkness: 0.6
+      n_azimuths: 12
+      elevations_deg: [25, 45, 70]
+      fractal: {threshold: 0.5, box_sizes: [2, 4, 8, 16, 32, 64]}
+
+  determinism:
+    iterations: 50

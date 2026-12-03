@@ -1,0 +1,60 @@
+# Scene screening (2026-12-01): 10 new candidate scenes tried with KAIST (a word known to work), same
+# pipeline and scoring as hide_text.yaml. Scenes that pass go into hide_text.yaml. Was:
+#   python -m shadowgen.gpu_guard -- python scripts/hide_text.py --exp configs/hidden/hide_text.yaml experiment.text=HELLO
+# Every scene x seed is generated with the round-7/8 setting (multiply pull, contrast 0.2-0.8, stop 55%),
+# scored automatically, and written as a ranked list plus a preview of the top candidates. People choose.
+seed: 0
+
+experiment:
+  stage: hide_text_scene_screen
+  text: "KAIST"                               # English; the default font has no Hangul
+  output_subdir: hidden/scene_screen            # results go to <output_subdir>/<TEXT>/
+  seeds: [0, 1, 2, 3]
+  negative: "text, letters, watermark, signature, frame, border, blurry, smudge, low quality, deformed, cartoon, pattern, tiles, fog, haze"
+  # Scenes: light ground with separate textured dark masses (rounds 4-8). AI-proposed, PENDING TEAM APPROVAL.
+  # Candidate scenes. AI-proposed, PENDING TEAM APPROVAL.
+  scenes:
+    bird_flock:
+      prompt: "aerial photo of a huge flock of black starlings flying in a pale overcast sky, highly detailed photo, sharp focus"
+      name: "a flock of birds in the sky"
+    reindeer:
+      prompt: "aerial view of a large herd of dark reindeer walking across white snow, highly detailed photo, sharp focus"
+      name: "a herd of reindeer on snow"
+    pebble_beach:
+      prompt: "aerial view of a beach with dark pebbles and stones scattered on white sand, highly detailed photo, sharp focus"
+      name: "pebbles on a sandy beach"
+    cloud_sea:
+      prompt: "view from above a sea of white clouds with dark rocky mountain peaks poking through, highly detailed photo, sharp focus"
+      name: "mountain peaks above the clouds"
+    coral_lagoon:
+      prompt: "aerial view of dark coral reefs in a shallow turquoise lagoon with white sand, highly detailed photo, sharp focus"
+      name: "coral reefs in a lagoon"
+    lava_snow:
+      prompt: "aerial view of black lava rocks partly covered with fresh snow in iceland, highly detailed photo, sharp focus"
+      name: "black lava rocks in snow"
+    salt_flats:
+      prompt: "aerial view of white salt flats with dark water pools and cracks, highly detailed photo, sharp focus"
+      name: "salt flats with pools"
+    leaves_snow:
+      prompt: "top-down photo of dark brown autumn leaves scattered on fresh white snow, highly detailed photo, sharp focus"
+      name: "autumn leaves on snow"
+    coffee_beans:
+      prompt: "top-down photo of dark roasted coffee beans scattered on a white marble table, highly detailed photo, sharp focus"
+      name: "coffee beans on a marble table"
+    beach_crowd:
+      prompt: "aerial view of a crowded white sand beach with people, towels and colorful umbrellas, highly detailed photo, sharp focus"
+      name: "a crowded beach"
+  pattern: {kind: text, height_frac: 0.4, bold: 0.03, max_line_chars: 8}
+  guide: {sigma_frac: 0.008, dark: 0.2, light: 0.8, strength: 1.0, keep_mean: 1.0, multiply: 1.0}
+  sample: {steps: 40, guidance_scale: 7.5, stop_frac: 0.55, ramp_frac: 0.0}
+  score:
+    clip: {model: ViT-L-14-quickgelu, pretrained: openai}
+    legible_px: 48                            # thumbnail size for the legibility correlation
+    thumb_px: 48                              # thumbnail CLIP reads (upscaled by its preprocessing)
+    text_templates: ["the word {word}", "the text \"{word}\" in big letters", "a sign that says {word}"]
+    # read@small: CLIP must pick the word among these (the word itself is dropped if listed)
+    distractors: ["HELLO", "WORLD", "KAIST", "OCEAN", "FOREST", "SUMMER", "WINTER", "PEACE", "DREAM",
+                  "HAPPY", "LOVE", "MUSIC", "GOOD MORNING", "THANK YOU", "SEOUL", "TIGER", "APPLE", "HOUSE"]
+    scene_templates: ["an aerial photo of {scene}", "a photo of {scene}"]
+    weights: {legible: 0.5, p_thumb: 1.0, p_full: 1.0}  # p_thumb = read@small
+  report: {top_k: 6, cols: 3, view_px: 512, thumb_px: 96, small_px: 48}

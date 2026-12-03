@@ -1,0 +1,43 @@
+# Eye and beak from the generated bird, set on a rubber-duck shadow (CPU).
+# Run: python scripts/spike_face.py --exp configs/spikes/drawing_face.yaml
+
+seed: 0
+
+experiment:
+  stage: drawing_face
+  output_dir: outputs/spikes/drawing_swan
+  run_name: swan1
+  cpu_threads: 2
+  drawing: outputs/spikes/drawing_corner/blank/images/draw/rubber-duck/a-bird/s0_raw.png
+  layers:
+    - outputs/spikes/drawing_swan/layers/rubber_duck_h0.55_y225
+    - outputs/spikes/drawing_swan/layers/rubber_duck_h0.55_y270
+    - outputs/spikes/drawing_swan/layers/rubber_duck_h0.55_y315
+  shadow_gray: 0.62
+  shadow_threshold: 0.5
+  alpha_threshold: 0.2
+  face:
+    ink_threshold: 0.5
+    border_frac: 0.06
+    body_open_px: 12
+    beak_reach_px: 140
+    beak_width_px: 1
+    strokes:
+      width_px: 2
+      max_feature_frac: 0.03
+      min_compact: 0.35
+      min_align: 0.35
+      min_reach_px: 16
+      min_length_px: 10
+      max_length_px: 400
+      max_strokes: 8
+      attach_px: 10
+      corner_deg: 80
+      working_px: 480
+  place:
+    eye_frac: 0.22
+    beak_frac: 1.6
+    head_inset_frac: 0.42
+    head_end_frac: 0.18
+    min_eye_px: 16
+    min_beak_px: 48

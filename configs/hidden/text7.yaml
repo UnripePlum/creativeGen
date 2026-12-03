@@ -1,0 +1,25 @@
+# Hidden text, round 7 (2026-11-30). Round 6: scaling (multiply) works where the scene has separate
+# textured dark objects on a light ground (rocky coast: rocks spell KAIST); farmland and dunes turn the
+# letters into blurry shadows. Here: only such scenes, a smaller blur (crisper object outlines), 3 seeds. Run:
+#   python -m shadowgen.gpu_guard -- python scripts/hidden_image.py --exp configs/hidden/text7.yaml
+seed: 0
+
+experiment:
+  stage: hidden_text7
+  output_subdir: hidden/text7
+  seeds: [0, 1, 2]
+  negative: "text, letters, watermark, signature, frame, border, blurry, smudge, low quality, deformed, cartoon, pattern, tiles, fog, haze"
+  # Prompts and patterns: AI-proposed, PENDING TEAM APPROVAL.
+  prompts:
+    coast: "aerial view of a rocky coastline with turquoise waves, white foam and sandy beach, highly detailed photo, sharp focus"
+    snow_forest: "aerial view of a snowy pine forest with clearings and a frozen river, winter morning, highly detailed photo, sharp focus"
+    river_rocks: "aerial view of a shallow clear mountain river with many dark mossy boulders and white rapids, highly detailed photo, sharp focus"
+    ice_floes: "aerial view of white ice floes floating on a dark arctic sea, highly detailed photo, sharp focus"
+  patterns:
+    kaist: {kind: text, text: "KAIST", height_frac: 0.4, bold: 0.03}
+  guides:
+    m60_s55: {sigma_frac: 0.008, dark: 0.2, light: 0.8, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.55}
+    m80_s55: {sigma_frac: 0.008, dark: 0.1, light: 0.9, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.55}
+    m80_s45: {sigma_frac: 0.008, dark: 0.1, light: 0.9, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.45}
+  sample: {steps: 40, guidance_scale: 7.5, stop_frac: 0.55, ramp_frac: 0.0}
+  report: {thumb_px: 96, view_px: 384}

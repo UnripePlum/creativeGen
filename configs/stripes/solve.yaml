@@ -1,0 +1,19 @@
+# Stripe illusion, step 3 (2026-12-02): solve the picture per frequency (Fourier least squares) so the simulated
+# shake view matches face A and the nod view face B, instead of hand-made stripe widths (encode r4 = baseline).
+# Faces: SDXL outputs, prompts PENDING TEAM APPROVAL.
+experiment:
+  output_subdir: stripes/solve_r1
+  face_a: outputs/stripes/faces_r1/trump/s1.png
+  face_b: outputs/stripes/faces_r2/einstein/s1.png
+  baseline: outputs/stripes/encode_r4/p24_lo0.0_hi0.7_xor.png
+  size: 1024
+  tone: {lo_pct: 2, hi_pct: 98, gamma: 1.0}
+  align: {top_frac: 0.08, width_frac: 0.62, backdrop: 0.5}
+  lengths: [32, 48, 64]        # assumed motion blur (px) the picture is solved for
+  sigmas: [3.0, 5.0, 8.0]      # assumed eye blur (px)
+  still_weights: [0.0, 0.3]    # pull the still view toward flat grey (hides both faces when not moving)
+  still_target: 0.5
+  screen_px: 6                 # diagonal line screen that turns the grey picture into white lines on black
+  eval: {length: 48, sigma: 5.0}   # one fixed viewing model for ranking all settings and the baseline
+  top_k: 4
+  view_px: 320

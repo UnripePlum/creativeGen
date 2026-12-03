@@ -1,0 +1,333 @@
+<title>그림자 드로잉 평가</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* Layout: one working column as wide as the pair of paper sheets. Status line, the question,
+   the two sheets, three verdict keys, then a progress strip with one cell per image. */
+:root {
+  --bg: #eceef2;
+  --surface: #ffffff;
+  --ink: #15181e;
+  --muted: #586070;
+  --line: #cfd5de;
+  --accent: #2646c4;
+  --paper: #ffffff;
+  --paper-edge: #c3c9d3;
+  --yes: #13754b;
+  --yes-soft: #dcf1e6;
+  --mid: #8f5d0c;
+  --mid-soft: #f6e9cf;
+  --no: #b3362f;
+  --no-soft: #f8dedb;
+  --font-text: "IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --stage-w: clamp(35rem, calc(200vh - 46rem), 66rem);
+  --gutter: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121419;
+    --surface: #1b1e25;
+    --ink: #e8ebf1;
+    --muted: #9aa2b1;
+    --line: #343a46;
+    --accent: #93a8ff;
+    --paper: #ffffff;
+    --paper-edge: #3c4350;
+    --yes: #5fcb9a;
+    --yes-soft: #17382b;
+    --mid: #e2b45f;
+    --mid-soft: #3a2e14;
+    --no: #f28b82;
+    --no-soft: #40201d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121419;
+  --surface: #1b1e25;
+  --ink: #e8ebf1;
+  --muted: #9aa2b1;
+  --line: #343a46;
+  --accent: #93a8ff;
+  --paper: #ffffff;
+  --paper-edge: #3c4350;
+  --yes: #5fcb9a;
+  --yes-soft: #17382b;
+  --mid: #e2b45f;
+  --mid-soft: #3a2e14;
+  --no: #f28b82;
+  --no-soft: #40201d;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+.wrap {
+  padding-block: 18px 28px;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+.col {
+  max-width: var(--stage-w);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.num { font-family: var(--font-data); font-variant-numeric: tabular-nums; }
+button { font: inherit; color: inherit; }
+button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* status line */
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+.top h1 { margin: 0; font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+.count { margin: 0; color: var(--muted); font-size: 0.9rem; }
+.count .done { color: var(--ink); }
+.sync {
+  margin: 0 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.sync::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.sync[data-state="saved"]::before { background: var(--yes); }
+.sync[data-state="saving"]::before, .sync[data-state="waiting"]::before, .sync[data-state="local"]::before { background: var(--mid); }
+.sync[data-state="error"]::before, .sync[data-state="memory"]::before { background: var(--no); }
+
+.notice {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.work { display: flex; flex-direction: column; gap: 14px; }
+
+/* question */
+.ask { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; }
+.ask h2 {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.subject { margin: 0; color: var(--muted); }
+.subject strong { color: var(--ink); font-weight: 600; }
+.pos { margin: 0 0 0 auto; color: var(--muted); font-size: 0.85rem; }
+
+/* the two sheets */
+.stage { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.stage figure { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.stage figcaption { color: var(--muted); font-size: 0.82rem; }
+.sheet {
+  aspect-ratio: 1 / 1;
+  max-width: 100%;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+}
+.sheet img { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+/* verdict keys */
+.verdict { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.v {
+  --tone: var(--muted);
+  --tone-soft: var(--surface);
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.v[data-tone="yes"] { --tone: var(--yes); --tone-soft: var(--yes-soft); }
+.v[data-tone="mid"] { --tone: var(--mid); --tone-soft: var(--mid-soft); }
+.v[data-tone="no"] { --tone: var(--no); --tone-soft: var(--no-soft); }
+.v:hover { border-color: var(--tone); }
+.v[aria-pressed="true"] { background: var(--tone-soft); border-color: var(--tone); }
+.v kbd {
+  flex: none;
+  min-width: 1.8em;
+  padding: 1px 6px;
+  text-align: center;
+  font-family: var(--font-data);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--tone);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+.v[aria-pressed="true"] kbd { border-color: var(--tone); }
+.v-text { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.v-label { font-weight: 600; }
+.v-desc { color: var(--muted); font-size: 0.8rem; line-height: 1.35; }
+
+/* moves */
+.moves { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.btn {
+  padding: 6px 12px;
+  font-size: 0.88rem;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { color: var(--muted); cursor: default; }
+.keys { flex: 1 1 20rem; min-width: 0; margin: 0; color: var(--muted); font-size: 0.8rem; }
+
+/* progress strip */
+.strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(13px, 1fr)); gap: 3px; }
+.cell {
+  height: 16px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.cell[data-tone="yes"] { background: var(--yes); border-color: var(--yes); }
+.cell[data-tone="mid"] { background: var(--mid); border-color: var(--mid); }
+.cell[data-tone="no"] { background: var(--no); border-color: var(--no); }
+.cell[aria-current="true"] { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* shown only when ratings cannot be saved to the viewer's account */
+.local {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--mid);
+  border-radius: 8px;
+  background: var(--mid-soft);
+}
+.local h3 { margin: 0; font-size: 0.95rem; font-weight: 600; }
+.local p { margin: 0; font-size: 0.88rem; }
+.local-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.local-row[hidden] { display: none; }
+.local input {
+  min-width: 0;
+  padding: 6px 10px;
+  font: inherit;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+.local textarea {
+  width: 100%;
+  min-height: 8rem;
+  padding: 8px;
+  font-family: var(--font-data);
+  font-size: 0.78rem;
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--surface);
+}
+
+@media (max-width: 640px) {
+  .sync, .pos { margin-left: 0; }
+  .stage { grid-template-columns: minmax(0, 1fr); }
+  .verdict {
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 8px var(--gutter) calc(8px + env(safe-area-inset-bottom, 0px));
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+  }
+  .v { flex-direction: column; align-items: center; gap: 4px; padding: 8px 6px; text-align: center; }
+  .v-desc { display: none; }
+}
+</style>
+
+<div class="wrap">
+  <div class="col">
+    <header class="top">
+      <h1 id="title"></h1>
+      <p class="count"><span class="num done" id="count-done">0</span><span class="num"> / </span><span class="num" id="count-total">0</span> <span id="count-label"></span></p>
+      <p class="sync" id="sync" role="status" aria-live="polite" data-state="connecting"><span id="sync-text"></span><button class="btn" id="sync-retry" type="button" hidden></button></p>
+    </header>
+
+    <p class="notice" id="notice"></p>
+
+    <div class="work" id="work" hidden>
+      <section class="ask">
+        <h2 id="question"></h2>
+        <p class="subject"><span id="subject-label"></span> <strong id="subject"></strong></p>
+        <p class="pos num" id="pos"></p>
+      </section>
+
+      <div class="stage">
+        <figure>
+          <figcaption id="cap-composite"></figcaption>
+          <div class="sheet"><img id="img-composite" alt=""></div>
+        </figure>
+        <figure>
+          <figcaption id="cap-lines"></figcaption>
+          <div class="sheet"><img id="img-lines" alt=""></div>
+        </figure>
+      </div>
+
+      <p class="notice" id="img-note" role="status" hidden></p>
+
+      <div class="verdict" id="verdict" role="group"></div>
+
+      <nav class="moves">
+        <button class="btn" id="btn-prev" type="button"></button>
+        <button class="btn" id="btn-next" type="button"></button>
+        <button class="btn" id="btn-unrated" type="button"></button>
+        <p class="keys" id="keys-help"></p>
+      </nav>
+
+      <div class="strip" id="strip" role="group"></div>
+
+      <section class="local" id="local" hidden>
+        <h3 id="local-heading"></h3>
+        <p id="local-body"></p>
+        <div class="local-row" id="choice" hidden>
+          <button class="btn" id="choice-keep" type="button"></button>
+          <button class="btn" id="choice-fresh" type="button"></button>
+        </div>
+        <div class="local-row">
+          <label for="rater" id="rater-label"></label>
+          <input id="rater" type="text" autocomplete="off">
+          <button class="btn" id="copy" type="button"></button>
+          <span id="copy-note" role="status" aria-live="polite"></span>
+        </div>
+        <textarea id="dump" readonly hidden></textarea>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="main.js"></script>

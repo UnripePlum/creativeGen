@@ -1,0 +1,15 @@
+# rsync exclude rules for `scripts/remote.sh push`.
+# Excluded paths are neither uploaded nor deleted on the remote (no --delete-excluded).
+/.git/
+/.env
+/.venv/
+/.tools/
+/.cache/
+/.locks/
+/outputs/
+/.omc/
+__pycache__/
+.pytest_cache/
+*.egg-info/
+.DS_Store
+/data/

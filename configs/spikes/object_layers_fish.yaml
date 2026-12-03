@@ -1,0 +1,30 @@
+# Mushroom turned so its cast is already a fish: plump body, snout, tail.
+# Family light azimuth 180. Corner placement (-0.30, -0.30) puts the light at
+# azimuth -135, so the corner yaw is the family yaw plus 45.
+# Family yaw 210 (corner 255) at elevation 15: forked tail near the mushroom, snout far.
+# Family yaw 150 (corner 195) at elevation 15: rounded head near the mushroom.
+# Run: python -m shadowgen.gpu_guard -- python scripts/render_scene_layers.py --exp configs/spikes/object_layers_fish.yaml
+
+seed: 0
+
+experiment:
+  stage: object_scene_layers
+  output_subdir: spikes/drawing_fish/layers
+  sheet_name: sheet.png
+  sources:
+    - outputs/spikes/object_pool/mushroom
+  contact: {opacity_threshold: 0.5, band: 0.05}
+  framing:
+    image_px: 1024
+    placement: [-0.30, -0.30]
+    mode: shadow_fraction
+    target_shadow_frac: 0.16
+    yaw_degs: [255, 195]
+  shadow_probe: {size_px: 512, extent: 16.0}
+  light_elevation_deg: 15
+  height_ratios: [1.6]
+  sheet:
+    paper_rgb: [1.0, 1.0, 1.0]
+    shadow_gray: 0.62
+    shadow_threshold: 0.5
+    tile_px: 420

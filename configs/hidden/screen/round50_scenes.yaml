@@ -1,0 +1,20 @@
+# Round 50 candidates (2026-12-02): new animals with irregular dark speckles or blotches on a pale body, on bright
+# grounds (dalmatians, harlequins, piglets and seals now fill the list). AI-proposed, PENDING TEAM APPROVAL.
+snowy_owls_snow:
+  prompt: "close view of speckled snowy owls sitting together on white snow, highly detailed photo, sharp focus"
+  name: "snowy owls"
+snowy_owl_chicks:
+  prompt: "close-up of fluffy speckled snowy owl chicks huddled together in a white nest of down, highly detailed photo, sharp focus"
+  name: "owl chicks"
+gull_chicks_pebbles:
+  prompt: "close-up of speckled grey gull chicks huddled together on pale white pebbles, highly detailed photo, sharp focus"
+  name: "gull chicks on pebbles"
+piebald_fawns_snow:
+  prompt: "close view of piebald white deer fawns with dark patches lying together in fresh snow, highly detailed photo, sharp focus"
+  name: "piebald fawns in snow"
+spotted_puffers_sand:
+  prompt: "close-up of white pufferfish with black spots resting together on pale sand underwater, highly detailed photo, sharp focus"
+  name: "spotted pufferfish"
+leopard_geckos_linen:
+  prompt: "close-up of pale leopard geckos with black spots resting together on white linen, highly detailed photo, sharp focus"
+  name: "spotted geckos"

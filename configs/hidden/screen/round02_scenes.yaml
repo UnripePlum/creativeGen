@@ -1,0 +1,20 @@
+# Round 2 candidates (2026-12-01): jagged, broken structure (round 1: smooth flowing terrain fails).
+# AI-proposed, PENDING TEAM APPROVAL.
+dolomites:
+  prompt: "aerial view of jagged limestone dolomite peaks with dark cliffs and snow, highly detailed photo, sharp focus"
+  name: "jagged dolomite peaks"
+badlands:
+  prompt: "aerial view of eroded badlands with dark gullies and pale ridges, highly detailed photo, sharp focus"
+  name: "eroded badlands"
+canyon_shadows:
+  prompt: "aerial view of a rocky desert canyon maze with deep dark shadows and sunlit pale rock, highly detailed photo, sharp focus"
+  name: "a desert canyon"
+storm_clouds:
+  prompt: "dramatic sky with dark storm clouds and bright gaps of white sunlit clouds, highly detailed photo, sharp focus"
+  name: "storm clouds in the sky"
+crater_snow:
+  prompt: "aerial view of a volcanic crater rim with dark rock and snow patches, highly detailed photo, sharp focus"
+  name: "a volcanic crater with snow"
+sea_stacks:
+  prompt: "aerial view of dark basalt sea stacks and cliffs in white sea fog, highly detailed photo, sharp focus"
+  name: "sea stacks in fog"

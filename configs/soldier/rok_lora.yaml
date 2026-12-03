@@ -1,0 +1,18 @@
+# ROK Army uniform LoRA on SDXL base, trained by the team (2026-12-02). Data: freely licensed Wikimedia
+# Commons photos (data/rok_lora/manifest.jsonl), the ones listed in keep.txt.
+seed: 0
+
+experiment:
+  stage: rok_lora_v1
+  data_dir: data/rok_lora
+  output_subdir: soldier/rok_lora_v1
+  caption: "photo of a rokarmy soldier, a South Korean soldier in Republic of Korea Army digital camouflage uniform"
+  lora:
+    rank: 16
+    alpha: 16
+    targets: [to_q, to_k, to_v, to_out.0]
+    steps: 1500
+    lr: 1.0e-4
+    resolution: 1024
+    crop_min_frac: 0.6       # random square crops of 60-100% of the shorter side
+    save_every: 500

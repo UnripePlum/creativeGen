@@ -1,0 +1,28 @@
+# Watering can turned so its cast is already a rabbit: two ears, a round head,
+# a body, a small tail. Family yaw 30 at elevation 36. Corner light azimuth is
+# -135, forty-five degrees on from the family's 180, so the corner yaw is 75.
+# Run: python -m shadowgen.gpu_guard -- python scripts/render_scene_layers.py --exp configs/spikes/object_layers_rabbit.yaml
+
+seed: 0
+
+experiment:
+  stage: object_scene_layers
+  output_subdir: spikes/drawing_rabbit/layers
+  sheet_name: sheet.png
+  sources:
+    - outputs/spikes/object_pool/watering_can
+  contact: {opacity_threshold: 0.5, band: 0.05}
+  framing:
+    image_px: 1024
+    placement: [-0.10, -0.10]
+    mode: shadow_fraction
+    target_shadow_frac: 0.07
+    yaw_degs: [75]
+  shadow_probe: {size_px: 512, extent: 16.0}
+  light_elevation_deg: 36
+  height_ratios: [2.2]
+  sheet:
+    paper_rgb: [1.0, 1.0, 1.0]
+    shadow_gray: 0.62
+    shadow_threshold: 0.5
+    tile_px: 420

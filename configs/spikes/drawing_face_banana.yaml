@@ -1,0 +1,41 @@
+# Eye and a short beak on the banana shadow that already narrows into a neck.
+# The pen comes from the generated bird drawing. Run on CPU.
+
+seed: 0
+
+experiment:
+  stage: drawing_face
+  output_dir: outputs/spikes/drawing_swan
+  run_name: banana2
+  cpu_threads: 2
+  drawing: outputs/spikes/drawing_corner/blank/images/draw/rubber-duck/a-bird/s0_raw.png
+  layers:
+    - outputs/spikes/drawing_swan/layers_banana/banana_h1.15_y255
+  shadow_gray: 0.62
+  shadow_threshold: 0.5
+  alpha_threshold: 0.2
+  face:
+    ink_threshold: 0.5
+    border_frac: 0.06
+    body_open_px: 12
+    beak_reach_px: 140
+    beak_width_px: 1
+    strokes:
+      width_px: 2
+      max_feature_frac: 0.03
+      min_compact: 0.35
+      min_align: 0.35
+      min_reach_px: 16
+      min_length_px: 10
+      max_length_px: 400
+      max_strokes: 8
+      attach_px: 10
+      corner_deg: 80
+      working_px: 480
+  place:
+    eye_frac: 0.11
+    beak_frac: 0.45
+    head_inset_frac: 0.35
+    head_end_frac: 0.18
+    min_eye_px: 14
+    min_beak_px: 36

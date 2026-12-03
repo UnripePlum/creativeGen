@@ -1,0 +1,21 @@
+# Round 32 candidates (2026-12-01): dense top-down beds of mixed dark and light pieces and dense roofscapes,
+# filling the whole frame with no open ground (round 31: mussel bed and hutong roofs passed).
+# AI-proposed, PENDING TEAM APPROVAL.
+oyster_bed:
+  prompt: "top-down photo of a dense oyster reef at low tide with dark and pale grey shells, filling the whole frame, highly detailed, sharp focus"
+  name: "an oyster reef"
+frosted_stones:
+  prompt: "top-down photo of a dense riverbed of dark stones covered with white frost, filling the whole frame, highly detailed, sharp focus"
+  name: "frosted river stones"
+seaweed_shells:
+  prompt: "top-down photo of a beach densely covered with dark seaweed and white shells, filling the whole frame, highly detailed, sharp focus"
+  name: "seaweed and shells"
+slate_town_snow:
+  prompt: "top-down aerial view of a dense medieval town of dark slate roofs in light snow, filling the whole frame, highly detailed photo, sharp focus"
+  name: "slate roofs in snow"
+tin_roofs:
+  prompt: "top-down aerial view of a dense hillside town of rusty dark and pale tin roofs, filling the whole frame, highly detailed photo, sharp focus"
+  name: "tin roofs"
+walnut_almond:
+  prompt: "top-down photo of a dense heap of dark walnuts and pale almonds, filling the whole frame, highly detailed, sharp focus"
+  name: "walnuts and almonds"

@@ -1,0 +1,20 @@
+# Round 15 candidates (2026-12-01): top-down natural close-ups (round 14: interiors fail, forest floor,
+# stone wall and firewood pass). AI-proposed, PENDING TEAM APPROVAL.
+snowy_creek:
+  prompt: "top-down photo of a small creek with dark wet stones and white snow banks, highly detailed, sharp focus"
+  name: "a snowy creek"
+lichen_rocks:
+  prompt: "top-down photo of dark lichen-covered rocks with patches of white snow, highly detailed, sharp focus"
+  name: "lichen rocks in snow"
+mossy_boulders:
+  prompt: "dark mossy boulders in a snowy forest, highly detailed photo, sharp focus"
+  name: "mossy boulders in snow"
+tidepool_foam:
+  prompt: "top-down photo of dark rocky tidepools with white sea foam, highly detailed, sharp focus"
+  name: "tidepools with foam"
+glacier_moraine:
+  prompt: "aerial view of dark rock debris and moraine stripes on a white glacier, highly detailed photo, sharp focus"
+  name: "moraine on a glacier"
+ash_snow:
+  prompt: "aerial view of a volcano slope with dark ash streaks and gullies in white snow, highly detailed photo, sharp focus"
+  name: "ash and snow on a volcano"

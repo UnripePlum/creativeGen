@@ -1,0 +1,87 @@
+# Place an already generated pen drawing onto a corner scene.
+# The object and its shadow stay. The drawing is moved so its body covers the shadow.
+# Run (CPU): python scripts/spike_place.py --exp configs/spikes/drawing_place.yaml
+# These pairs are a method test. They are not the approved experiment matrix.
+
+seed: 0
+
+experiment:
+  stage: drawing_place
+  run_name: place2
+  cpu_threads: 2
+  output_dir: outputs/spikes/drawing_place
+  shadow_gray: 0.62
+  shadow_threshold: 0.5
+  alpha_threshold: 0.2
+
+  pairs:
+    - {object: rubber_duck, subject: a duck,
+       layers: outputs/spikes/drawing_corner/layers/rubber_duck_h0.6,
+       draft: outputs/spikes/drawing_corner/blank/images/draw/rubber-duck/a-duck/s0_raw.png}
+    - {object: banana, subject: a dachshund dog,
+       layers: outputs/spikes/drawing_corner/layers/banana_h0.6,
+       draft: outputs/spikes/drawing_corner/blank/images/draw/banana/a-dachshund-dog/s0_raw.png}
+    - {object: banana, subject: a fish,
+       layers: outputs/spikes/drawing_corner/layers/banana_h0.6,
+       draft: outputs/spikes/drawing_corner/blank/images/draw/banana/a-fish/s0_raw.png}
+    - {object: watering_can, subject: a bird,
+       layers: outputs/spikes/drawing_corner/layers/watering_can_h0.6,
+       draft: outputs/spikes/drawing_corner/blank/images/draw/watering-can/a-bird/s0_raw.png}
+    - {object: teapot, subject: a bird,
+       layers: outputs/spikes/drawing_corner/layers/teapot_h0.6,
+       draft: outputs/spikes/drawing_corner/blank/images/draw/teapot/a-bird/s0_raw.png}
+    - {object: wine_bottle, subject: a penguin,
+       layers: outputs/spikes/drawing_corner/layers/wine_bottle_h0.6,
+       draft: outputs/spikes/drawing_corner/blank/images/draw/wine-bottle/a-penguin/s0_raw.png}
+    - {object: pear, subject: a mouse,
+       layers: outputs/spikes/drawing_corner/layers/pear_h0.6,
+       draft: outputs/spikes/drawing_corner/blank/images/draw/pear/a-mouse/s0_raw.png}
+
+  crop: {edge_frac: 0.06, ink_threshold: 0.42, pad_frac: 0.08, frame_frac: 0.03}
+  parse:
+    parse_px: 256
+    ink_threshold: 0.45
+    ink_share: 0.2
+    border_band_px: 3
+    paper_quantile: 0.9
+    closing_radii: [1, 2, 3, 4]
+    region_grow_px: 1
+    min_region_share: 0.08
+    animal_min_share: 0.1
+    dedupe_iou: 0.9
+    opening_fracs: [0.06, 0.10, 0.14]
+    include_enclosed: false
+  fit:
+    keep_top: 4
+    rounds: 6
+    samples: 32
+    step_theta: 0.2
+    step_log_scale: 0.12
+    step_shift: 0.08
+    shrink: 0.7
+  score: {w_cover: 1.0, w_tail: 0.6, w_share: 0.05}
+  match_px: 96
+  body_share: 0.8
+  paper_quantile: 0.9
+  ink_threshold: 0.5
+  boundary_band_px: 7
+  max_feature_frac: 0.08
+  min_ink_area_px: 40
+  # A ground line at the end of a leg is cut off, and a crossed foot scribble is
+  # replaced by a few strokes that leave the shadow.
+  strokes:
+    width_px: 4
+    max_feature_frac: 0.08
+    min_compact: 0.15
+    min_align: 0.55
+    min_reach_px: 14
+    min_length_px: 22
+    max_length_px: 400
+    max_strokes: 2
+    attach_px: 10
+    corner_deg: 40
+    working_px: 400
+    knot_tips: 6
+    min_sep_deg: 8
+
+  report: {thumb_px: 320, title: "Drawing placed on the corner shadow"}

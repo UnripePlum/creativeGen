@@ -1,0 +1,25 @@
+# Stripe illusion, step 4 (2026-12-02): SDXL draws the picture itself. Each DDIM step splits the prompts' noise
+# estimates by direction (Factorized Diffusion with directional filters): A in what survives a left-right shake,
+# B in what survives a nod, fine lines where neither motion sees. Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  # Round 2: r1 fused the two faces into one (the shared coarse band carried both); shared band from the face-free
+  # texture prompt made the faces vanish (r2). Round 3: wider directional bands (larger cutoff_px = smaller
+  # shared band) and the shared band turning to texture only after the layout is set.
+  stage: stripe_diffuse_r3
+  output_subdir: stripes/diffuse_r3
+  seeds: [0, 1, 2]
+  prompts:
+    a: "black and white engraving portrait of Donald Trump, front view, head and shoulders, plain black background, high contrast"
+    b: "black and white engraving portrait of Albert Einstein, front view, head and shoulders, plain black background, high contrast"
+    texture: "white fine parallel diagonal lines on a black background, line engraving pattern, high contrast"
+  negative: "color, blurry, text, watermark, frame, side view, sunglasses, hat"
+  sample: {steps: 40, guidance_scale: 7.5, shared_a: 0.5, cutoff_px: 48, stop_frac: 1.0}
+  settings:                       # overrides of sample
+    m96: {cutoff_px: 96}
+    m160: {cutoff_px: 160}
+    m96_sw03: {cutoff_px: 96, texture_after: 0.3}
+    m48_sw03: {texture_after: 0.3}
+  eval: {length: 48, sigma: 5.0}  # simulated head motion and eye blur for the review sheet
+  view_px: 320

@@ -1,0 +1,24 @@
+# Hidden-image spike 2 (2026-11-30): spike 1 looked painted-on (the pull ran for 70% of the steps).
+# Here the pull stops early, so the model re-draws the pattern as scene content; scenes with large
+# natural light/dark masses. Run:
+#   python -m shadowgen.gpu_guard -- python scripts/hidden_image.py --exp configs/hidden/spike3.yaml
+seed: 0
+
+experiment:
+  stage: hidden_spike3
+  output_subdir: hidden/spike3
+  seeds: [0]
+  negative: "text, letters, watermark, signature, frame, border, blurry, low quality, deformed, cartoon, pattern, tiles"
+  # Prompts and patterns: AI-proposed, PENDING TEAM APPROVAL.
+  prompts:
+    snow_forest: "aerial view of a snowy pine forest with clearings and a frozen river, winter morning, highly detailed photo"
+    coast: "aerial view of a rocky coastline with turquoise waves, white foam and sandy beach, highly detailed photo"
+    village: "aerial view of a medieval european village with red tiled roofs, winding streets and trees, highly detailed, golden hour"
+  patterns:
+    rings: {kind: rings, rings: 4}
+    text: {kind: text, text: "KAIST", height_frac: 0.35}
+  guides:                                      # pull at full strength, then let go at stop_frac
+    mid55: {sigma_frac: 0.01, dark: 0.1, light: 0.9, strength: 1.0, stop_frac: 0.55}
+    mid65: {sigma_frac: 0.01, dark: 0.1, light: 0.9, strength: 1.0, stop_frac: 0.65}
+  sample: {steps: 40, guidance_scale: 7.5, stop_frac: 0.45}
+  report: {thumb_px: 96, view_px: 384}

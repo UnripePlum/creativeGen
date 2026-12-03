@@ -1,0 +1,20 @@
+# Round 8 candidates (2026-12-01): irregular clusters of 3-D masses with shadows (round 7: irregular
+# buildings pass, regular grids fail). AI-proposed, PENDING TEAM APPROVAL.
+santorini:
+  prompt: "aerial view of white cubic houses clustered on a dark volcanic cliff above a deep blue sea, santorini, highly detailed photo, sharp focus"
+  name: "white houses on a cliff"
+machu_ruins:
+  prompt: "aerial view of ancient dark stone ruins and terraces on a pale grassy mountain ridge in mist, highly detailed photo, sharp focus"
+  name: "stone ruins on a ridge"
+lunar_craters:
+  prompt: "photo of the lunar surface with many craters and deep black shadows under low sunlight, highly detailed, sharp focus"
+  name: "craters on the moon"
+wadi_rum:
+  prompt: "aerial view of dark eroded rock mountains rising from pale red desert sand, wadi rum, highly detailed photo, sharp focus"
+  name: "rock mountains in a desert"
+hill_monastery:
+  prompt: "aerial view of a hillside town of dark-roofed monastery buildings clustered on a pale snowy slope, tibet, highly detailed photo, sharp focus"
+  name: "a hillside monastery town"
+river_stones:
+  prompt: "close-up top-down photo of dark wet river stones among pale dry stones, highly detailed, sharp focus"
+  name: "river stones"

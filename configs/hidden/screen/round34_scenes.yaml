@@ -1,0 +1,20 @@
+# Round 34 candidates (2026-12-01): animals that already passed (dalmatians, holsteins, spotted piglets, pinto
+# horses, boston terriers), placed in new settings; the most reliable line so far. AI-proposed, PENDING TEAM APPROVAL.
+dalmatians_snow:
+  prompt: "close-up of dalmatian puppies huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "puppies in snow"
+calves_snow:
+  prompt: "close view of black and white holstein calves lying together in a snowy field, highly detailed photo, sharp focus"
+  name: "calves in snow"
+piglets_daisies:
+  prompt: "close-up of black and white spotted piglets sleeping together in a meadow of daisies, highly detailed photo, sharp focus"
+  name: "piglets among daisies"
+pinto_foals:
+  prompt: "close view of black and white pinto foals standing together in a snowy field, highly detailed photo, sharp focus"
+  name: "foals in snow"
+terriers_blanket:
+  prompt: "close-up of black and white boston terrier puppies sleeping on a pale knitted blanket, highly detailed photo, sharp focus"
+  name: "puppies on a blanket"
+dalmatians_beach:
+  prompt: "close view of several dalmatian dogs lying together on a pale sandy beach, highly detailed photo, sharp focus"
+  name: "dalmatians on a beach"

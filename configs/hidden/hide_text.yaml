@@ -1,0 +1,571 @@
+# Hide a word in generated scenes (2026-12-01). Give the word on the command line:
+#   python -m shadowgen.gpu_guard -- python scripts/hide_text.py --exp configs/hidden/hide_text.yaml experiment.text=HELLO
+# Every scene x seed is generated with the round-7/8 setting (multiply pull, contrast 0.2-0.8, stop 55%),
+# scored automatically, and written as a ranked list plus a preview of the top candidates. People choose.
+seed: 0
+
+experiment:
+  stage: hide_text
+  text: "KAIST"                               # English; the default font has no Hangul
+  output_subdir: hidden/hide_text_v2          # results go to <output_subdir>/<TEXT>/ (v2: 8 scenes, 0.55 two-line size)
+  seeds: [0]                               # 180 scenes x 1 seed, about 37 min (add seeds for more candidates)
+  negative: "text, letters, watermark, signature, frame, border, blurry, smudge, low quality, deformed, cartoon, pattern, tiles, fog, haze"
+  # Scenes: large connected dark masses with texture (water, rock groups, cracked ground) on a light ground.
+  # Rounds 4-8 and the scene screen (scene_screen.yaml: scattered small objects such as birds, beans,
+  # leaves or umbrellas failed). AI-proposed, PENDING TEAM APPROVAL.
+  scenes:
+    ice_floes:
+      prompt: "aerial view of white ice floes floating on a dark arctic sea, highly detailed photo, sharp focus"
+      name: "white ice floes on a dark sea"
+    coast:
+      prompt: "aerial view of a rocky coastline with turquoise waves, white foam and sandy beach, highly detailed photo, sharp focus"
+      name: "a rocky coastline with waves"
+    river_rocks:
+      prompt: "aerial view of a shallow clear mountain river with many dark mossy boulders and white rapids, highly detailed photo, sharp focus"
+      name: "a mountain river with boulders"
+    snow_forest:
+      prompt: "aerial view of a snowy pine forest with clearings and a frozen river, winter morning, highly detailed photo, sharp focus"
+      name: "a snowy pine forest"
+    pebble_beach:
+      prompt: "aerial view of a beach with dark pebbles and stones scattered on white sand, highly detailed photo, sharp focus"
+      name: "pebbles on a sandy beach"
+    lava_snow:
+      prompt: "aerial view of black lava rocks partly covered with fresh snow in iceland, highly detailed photo, sharp focus"
+      name: "black lava rocks in snow"
+    salt_flats:
+      prompt: "aerial view of white salt flats with dark water pools and cracks, highly detailed photo, sharp focus"
+      name: "salt flats with pools"
+    cloud_sea:
+      prompt: "view from above a sea of white clouds with dark rocky mountain peaks poking through, highly detailed photo, sharp focus"
+      name: "mountain peaks above the clouds"
+    snowy_ridges:                             # screen round 1 (research/02-hidden-text-scene-screening.md)
+      prompt: "aerial view of a snowy mountain range with dark rocky ridges and couloirs, highly detailed photo, sharp focus"
+      name: "a snowy mountain range"
+    sea_stacks:                               # screen round 2
+      prompt: "aerial view of dark basalt sea stacks and cliffs in white sea fog, highly detailed photo, sharp focus"
+      name: "sea stacks in fog"
+    dolomites:                                # screen round 2
+      prompt: "aerial view of jagged limestone dolomite peaks with dark cliffs and snow, highly detailed photo, sharp focus"
+      name: "jagged dolomite peaks"
+    crater_snow:                              # screen round 2
+      prompt: "aerial view of a volcanic crater rim with dark rock and snow patches, highly detailed photo, sharp focus"
+      name: "a volcanic crater with snow"
+    stone_pillars:                            # screen round 3
+      prompt: "towering sandstone pillars with pine trees rising from white mist, zhangjiajie, highly detailed photo, sharp focus"
+      name: "stone pillars in mist"
+    skyline_fog:                              # screen round 3
+      prompt: "aerial view of dark skyscrapers rising above a thick white fog over a city, highly detailed photo, sharp focus"
+      name: "skyscrapers above fog"
+    icebergs:                                 # screen round 3
+      prompt: "aerial view of jagged white icebergs floating on a dark calm sea, highly detailed photo, sharp focus"
+      name: "icebergs on a dark sea"
+    halong_bay:                               # screen round 4
+      prompt: "aerial view of dark limestone karst islands rising from a calm sea in white morning mist, halong bay, highly detailed photo, sharp focus"
+      name: "karst islands in mist"
+    meteora:                                  # screen round 4
+      prompt: "huge dark rock pillars with monasteries on top rising above white fog, meteora greece, highly detailed photo, sharp focus"
+      name: "rock pillars above fog"
+    cappadocia:                               # screen round 5
+      prompt: "aerial view of dark rock fairy chimneys on a pale valley floor, cappadocia, highly detailed photo, sharp focus"
+      name: "fairy chimneys"
+    hoodoos_snow:                             # screen round 5
+      prompt: "aerial view of thick dark rock hoodoos dusted with white snow in a canyon, highly detailed photo, sharp focus"
+      name: "hoodoos in snow"
+    old_town_roofs:                           # screen round 6
+      prompt: "aerial view of a dense old town with dark slate roofs and pale narrow streets and squares, highly detailed photo, sharp focus"
+      name: "old town rooftops"
+    snowy_village:                            # screen round 7
+      prompt: "aerial view of a snowy alpine village with dark timber houses and white snow-covered roofs, highly detailed photo, sharp focus"
+      name: "a snowy village"
+    medina_roofs:                             # screen round 7
+      prompt: "aerial view of a dense medina with pale flat rooftops and dark shaded courtyards and alleys, highly detailed photo, sharp focus"
+      name: "medina rooftops"
+    santorini:                                # screen round 8
+      prompt: "aerial view of white cubic houses clustered on a dark volcanic cliff above a deep blue sea, santorini, highly detailed photo, sharp focus"
+      name: "white houses on a cliff"
+    hilltop_town:                             # screen round 9
+      prompt: "aerial view of a medieval hilltop town of pale stone houses with deep dark shadows on a rocky hill, highly detailed photo, sharp focus"
+      name: "a hilltop town"
+    huangshan_snow:                           # screen round 9
+      prompt: "granite peaks and pine-covered rock towers in snow rising above white clouds, huangshan, highly detailed photo, sharp focus"
+      name: "granite peaks above clouds"
+    night_city:                               # screen round 9 (borderline; the only reverse-tone scene)
+      prompt: "aerial view of a city at night with bright lit streets and dark building blocks, highly detailed photo, sharp focus"
+      name: "a city at night"
+    fog_old_town:                             # screen round 10
+      prompt: "aerial view of an old european town with dark church towers and roofs emerging from thick white fog, highly detailed photo, sharp focus"
+      name: "an old town in fog"
+    night_snow_village:                       # screen round 10
+      prompt: "aerial view of a snowy village at night with dark houses, warm lit windows and white snowy streets, highly detailed photo, sharp focus"
+      name: "a snowy village at night"
+    moonlit_pillars:                          # screen round 10
+      prompt: "dark karst rock pillars rising from silver moonlit mist at night, highly detailed photo, sharp focus"
+      name: "rock pillars in moonlit mist"
+    cinque_terre:                             # screen round 10 (borderline)
+      prompt: "aerial view of colorful houses clustered on dark rocky sea cliffs, cinque terre, highly detailed photo, sharp focus"
+      name: "houses on sea cliffs"
+    prague_night:                             # screen round 11
+      prompt: "aerial view of an old city at night in snow with dark spires and roofs and glowing streets, highly detailed photo, sharp focus"
+      name: "an old city at night in snow"
+    hallstatt_fog:                            # screen round 11
+      prompt: "lakeside alpine village with dark wooden houses and a church spire in winter fog, highly detailed photo, sharp focus"
+      name: "a lakeside village in fog"
+    kyoto_snow:                               # screen round 11
+      prompt: "aerial view of dark temple and house roofs covered with fresh white snow in kyoto, highly detailed photo, sharp focus"
+      name: "roofs in snow"
+    castle_fog:                               # screen round 11
+      prompt: "dark castle towers and old town walls on a crag rising above thick white morning fog, highly detailed photo, sharp focus"
+      name: "a castle town above fog"
+    venice_aerial:                            # screen round 11 (borderline)
+      prompt: "aerial view of dense venice buildings with dark terracotta roofs and pale narrow canals, highly detailed photo, sharp focus"
+      name: "venice from above"
+    ice_cave:                                 # screen round 12
+      prompt: "inside a glacier ice cave with pale blue ice walls and dark rocks and gravel, highly detailed photo, sharp focus"
+      name: "an ice cave"
+    harbor_fog:                               # screen round 12
+      prompt: "old harbor town with dark brick warehouses and wooden piers in thick white sea fog, highly detailed photo, sharp focus"
+      name: "a harbor town in fog"
+    firewood_snow:                            # screen round 12
+      prompt: "close-up of a stack of dark firewood logs half covered with fresh white snow, highly detailed photo, sharp focus"
+      name: "firewood in snow"
+    stone_wall:                               # screen round 13
+      prompt: "close-up of an old dry stone wall made of dark and pale irregular stones, highly detailed photo, sharp focus"
+      name: "a stone wall"
+    frozen_shore:                             # screen round 13
+      prompt: "dark coastal rocks covered with white ice and frozen sea spray in winter, highly detailed photo, sharp focus"
+      name: "icy rocks on a shore"
+    library:                                  # screen round 13
+      prompt: "interior of an old library with dark wooden bookshelves and pale bright tall windows, highly detailed photo, sharp focus"
+      name: "an old library"
+    forest_floor_snow:                        # screen round 14
+      prompt: "top-down photo of a forest floor with dark roots, rocks and moss partly covered in white snow, highly detailed, sharp focus"
+      name: "a snowy forest floor"
+    snowy_creek:                              # screen round 15
+      prompt: "top-down photo of a small creek with dark wet stones and white snow banks, highly detailed, sharp focus"
+      name: "a snowy creek"
+    mossy_boulders:                           # screen round 15
+      prompt: "dark mossy boulders in a snowy forest, highly detailed photo, sharp focus"
+      name: "mossy boulders in snow"
+    lichen_rocks:                             # screen round 15
+      prompt: "top-down photo of dark lichen-covered rocks with patches of white snow, highly detailed, sharp focus"
+      name: "lichen rocks in snow"
+    ash_snow:                                 # screen round 15
+      prompt: "aerial view of a volcano slope with dark ash streaks and gullies in white snow, highly detailed photo, sharp focus"
+      name: "ash and snow on a volcano"
+    autumn_creek:                             # screen round 16
+      prompt: "top-down photo of dark wet rocks in a shallow creek with pale yellow fallen leaves, highly detailed, sharp focus"
+      name: "a creek with fallen leaves"
+    blossom_branches:                         # screen round 16 (borderline)
+      prompt: "close-up of dark gnarled tree branches covered with dense white blossoms, highly detailed photo, sharp focus"
+      name: "blossoming branches"
+    lava_lichen:                              # screen round 17
+      prompt: "close-up of dark lava rocks covered with pale grey and white lichen and moss, iceland, highly detailed photo, sharp focus"
+      name: "lichen on lava rocks"
+    wildflower_rocks:                         # screen round 17
+      prompt: "dark rocks in a meadow covered with dense small white wildflowers, highly detailed photo, sharp focus"
+      name: "rocks among wildflowers"
+    shells_pebbles:                           # screen round 18
+      prompt: "top-down photo of dark pebbles mixed with white seashells on a beach, highly detailed, sharp focus"
+      name: "pebbles and seashells"
+    barnacle_rocks:                           # screen round 18 (borderline)
+      prompt: "close-up of dark wet sea rocks covered with white barnacles, highly detailed photo, sharp focus"
+      name: "barnacles on rocks"
+    mussel_oyster:                            # screen round 19
+      prompt: "top-down photo of dark blue mussel shells and white oyster shells piled on a beach, highly detailed, sharp focus"
+      name: "mussel and oyster shells"
+    sheep_flock:                              # screen round 19 (borderline)
+      prompt: "aerial view of a dense flock of white and black sheep in a pen, highly detailed photo, sharp focus"
+      name: "a flock of sheep"
+    river_stones:                             # screen round 19 (borderline)
+      prompt: "top-down photo of a riverbed covered with mixed black and white river stones, highly detailed, sharp focus"
+      name: "a riverbed of stones"
+    penguin_huddle:                           # screen round 20
+      prompt: "close view of a dense huddle of emperor penguins on snow, highly detailed photo, sharp focus"
+      name: "a huddle of penguins"
+    mixed_beans:                              # screen round 20 (borderline)
+      prompt: "top-down photo of a heap of mixed black beans and white beans, highly detailed, sharp focus"
+      name: "black and white beans"
+    collie_puppies:                           # screen round 21
+      prompt: "close-up of a pile of sleeping black and white border collie puppies, highly detailed photo, sharp focus"
+      name: "sleeping puppies"
+    king_penguins:                            # screen round 21 (borderline)
+      prompt: "close view of a crowd of king penguins with fluffy brown chicks, highly detailed photo, sharp focus"
+      name: "king penguins with chicks"
+    murre_colony:                             # screen round 21 (borderline)
+      prompt: "close view of a dense colony of black and white murres on a rocky cliff ledge, highly detailed photo, sharp focus"
+      name: "a murre colony"
+    dalmatian_puppies:                        # screen round 22
+      prompt: "close-up of a litter of dalmatian puppies sleeping together, highly detailed photo, sharp focus"
+      name: "dalmatian puppies"
+    husky_puppies:                            # screen round 22
+      prompt: "close-up of a litter of black and white husky puppies sleeping together, highly detailed photo, sharp focus"
+      name: "husky puppies"
+    eider_ducks:                              # screen round 22 (borderline)
+      prompt: "close view of a dense raft of black and white eider ducks on water, highly detailed photo, sharp focus"
+      name: "eider ducks"
+    kittens_pile:                             # screen round 22 (borderline)
+      prompt: "close-up of a pile of sleeping black and white kittens, highly detailed photo, sharp focus"
+      name: "sleeping kittens"
+    rabbits_straw:                            # screen round 22 (borderline)
+      prompt: "close-up of a group of black and white rabbits huddled in straw, highly detailed photo, sharp focus"
+      name: "rabbits in straw"
+    spotted_piglets:                          # screen round 23
+      prompt: "close-up of a litter of black and white spotted piglets sleeping together in straw, highly detailed photo, sharp focus"
+      name: "spotted piglets"
+    holstein_calves:                          # screen round 23 (borderline)
+      prompt: "close-up of black and white holstein calves lying together in straw, highly detailed photo, sharp focus"
+      name: "calves in straw"
+    lambs_pile:                               # screen round 23 (borderline)
+      prompt: "close-up of a pile of sleeping white lambs with black faces, highly detailed photo, sharp focus"
+      name: "sleeping lambs"
+    yarn_basket:                              # screen round 24
+      prompt: "close-up of a basket full of black and white balls of wool yarn, highly detailed photo, sharp focus"
+      name: "balls of yarn"
+    cookies_heap:                             # screen round 24 (borderline)
+      prompt: "top-down photo of a heap of chocolate cookies and white vanilla cookies, highly detailed, sharp focus"
+      name: "a heap of cookies"
+    cows_meadow:                              # screen round 26
+      prompt: "close view of black and white holstein cows lying close together in a green meadow, highly detailed photo, sharp focus"
+      name: "cows in a meadow"
+    dalmatians_sofa:                          # screen round 26 (borderline)
+      prompt: "close view of several dalmatian dogs lying together on a white sofa, highly detailed photo, sharp focus"
+      name: "dalmatians on a sofa"
+    tuxedo_cats:                              # screen round 26 (borderline)
+      prompt: "close-up of a group of black and white tuxedo cats sleeping together in a basket, highly detailed photo, sharp focus"
+      name: "sleeping cats"
+    boston_puppies:                           # screen round 27
+      prompt: "close-up of a litter of black and white boston terrier puppies sleeping together, highly detailed photo, sharp focus"
+      name: "terrier puppies"
+    pinto_horses:                             # screen round 27
+      prompt: "close view of a group of black and white pinto horses standing together in a paddock, highly detailed photo, sharp focus"
+      name: "pinto horses"
+    bulldog_puppies:                          # screen round 28 (borderline)
+      prompt: "close-up of a litter of black and white french bulldog puppies sleeping together, highly detailed photo, sharp focus"
+      name: "bulldog puppies"
+    sled_dogs:                                # screen round 28 (borderline)
+      prompt: "close view of a pack of black and white husky sled dogs resting together in snow, highly detailed photo, sharp focus"
+      name: "sled dogs in snow"
+    mussel_bed:                               # screen round 31
+      prompt: "top-down photo of a dense bed of dark mussels and white barnacles at low tide, highly detailed, sharp focus"
+      name: "a mussel bed"
+    hutong_snow:                              # screen round 31 (borderline)
+      prompt: "top-down aerial view of a dense old chinese hutong neighborhood of grey tiled roofs in light snow, filling the whole frame, highly detailed photo, sharp focus"
+      name: "a snowy hutong"
+    dalmatian_leaves:                         # screen round 33 (borderline)
+      prompt: "close-up of dalmatian puppies sleeping on a pile of pale autumn leaves, highly detailed photo, sharp focus"
+      name: "puppies on leaves"
+    dalmatians_beach:                         # screen round 34
+      prompt: "close view of several dalmatian dogs lying together on a pale sandy beach, highly detailed photo, sharp focus"
+      name: "dalmatians on a beach"
+    dalmatians_snow:                          # screen round 34
+      prompt: "close-up of dalmatian puppies huddled together in fresh snow, highly detailed photo, sharp focus"
+      name: "puppies in snow"
+    pinto_foals:                              # screen round 34
+      prompt: "close view of black and white pinto foals standing together in a snowy field, highly detailed photo, sharp focus"
+      name: "foals in snow"
+    terriers_blanket:                         # screen round 34 (borderline)
+      prompt: "close-up of black and white boston terrier puppies sleeping on a pale knitted blanket, highly detailed photo, sharp focus"
+      name: "puppies on a blanket"
+    dalmatians_linen:                         # screen round 35
+      prompt: "close-up of dalmatian puppies sleeping together on white linen sheets, highly detailed photo, sharp focus"
+      name: "puppies on linen"
+    cows_beach:                               # screen round 35
+      prompt: "close view of black and white holstein cows lying together on a pale sandy beach, highly detailed photo, sharp focus"
+      name: "cows on a beach"
+    piglets_snow:                             # screen round 35
+      prompt: "close-up of black and white spotted piglets huddled together in fresh snow, highly detailed photo, sharp focus"
+      name: "piglets in snow"
+    huskies_snow_close:                       # screen round 35 (borderline)
+      prompt: "close-up of black and white husky puppies huddled together in fresh snow, highly detailed photo, sharp focus"
+      name: "husky puppies in snow"
+    dalmatians_rug:                           # screen round 36 (borderline)
+      prompt: "close-up of dalmatian puppies sleeping together on a white sheepskin rug, highly detailed photo, sharp focus"
+      name: "puppies on a rug"
+    piglets_linen:                            # screen round 36 (borderline)
+      prompt: "close-up of black and white spotted piglets sleeping together on white linen sheets, highly detailed photo, sharp focus"
+      name: "piglets on linen"
+    harlequin_puppies_linen:                  # screen round 37
+      prompt: "close-up of harlequin great dane puppies sleeping together on white linen sheets, highly detailed photo, sharp focus"
+      name: "great dane puppies on linen"
+    harlequin_danes_snow:                     # screen round 37 (borderline)
+      prompt: "close-up of harlequin great dane puppies with black patches huddled together in fresh snow, highly detailed photo, sharp focus"
+      name: "great dane puppies in snow"
+    harlequin_beach:                          # screen round 38
+      prompt: "close view of harlequin great dane puppies lying together on a pale sandy beach, highly detailed photo, sharp focus"
+      name: "great dane puppies on a beach"
+    dalmatians_daisies:                       # screen round 38
+      prompt: "close-up of dalmatian puppies lying together in a meadow of white daisies, highly detailed photo, sharp focus"
+      name: "puppies among daisies"
+    harlequin_rug:                            # screen round 38
+      prompt: "close-up of harlequin great dane puppies sleeping together on a white sheepskin rug, highly detailed photo, sharp focus"
+      name: "great dane puppies on a rug"
+    piglets_beach:                            # screen round 38
+      prompt: "close-up of black and white spotted piglets lying together on a pale sandy beach, highly detailed photo, sharp focus"
+      name: "piglets on a beach"
+    merle_aussie_linen:                       # screen round 38 (borderline)
+      prompt: "close-up of blue merle australian shepherd puppies sleeping together on white linen sheets, highly detailed photo, sharp focus"
+      name: "merle puppies on linen"
+    dalmatians_frost:                         # screen round 39
+      prompt: "close-up of dalmatian puppies huddled together on white frosty grass, highly detailed photo, sharp focus"
+      name: "puppies on frost"
+    dalmatians_petals:                        # screen round 39
+      prompt: "close-up of dalmatian puppies lying together on a ground covered with white cherry blossom petals, highly detailed photo, sharp focus"
+      name: "puppies on petals"
+    harlequin_pebbles:                        # screen round 39
+      prompt: "close view of harlequin great dane puppies lying together on a beach of pale white pebbles, highly detailed photo, sharp focus"
+      name: "great dane puppies on pebbles"
+    piglets_rug:                              # screen round 39
+      prompt: "close-up of black and white spotted piglets sleeping together on a white sheepskin rug, highly detailed photo, sharp focus"
+      name: "piglets on a rug"
+    harlequin_daisies:                        # screen round 39
+      prompt: "close-up of harlequin great dane puppies lying together in a meadow of white daisies, highly detailed photo, sharp focus"
+      name: "great dane puppies among daisies"
+    piglets_frost:                            # screen round 39
+      prompt: "close-up of black and white spotted piglets huddled together on white frosty grass, highly detailed photo, sharp focus"
+      name: "piglets on frost"
+    cowrie_shells_sand:                       # screen round 40
+      prompt: "close-up of a heap of white cowrie shells with black spots on pale sand, highly detailed photo, sharp focus"
+      name: "spotted shells on sand"
+    jasper_stones_sand:                       # screen round 40 (borderline)
+      prompt: "close-up of a heap of polished white dalmatian jasper stones with black spots on pale sand, highly detailed photo, sharp focus"
+      name: "spotted stones on sand"
+    quail_eggs_linen:                         # screen round 40 (borderline)
+      prompt: "close-up of a pile of speckled quail eggs with black spots on white linen, highly detailed photo, sharp focus"
+      name: "quail eggs on linen"
+    cowrie_shells_snow:                       # screen round 41
+      prompt: "close-up of a heap of white cowrie shells with black spots lying in fresh snow, highly detailed photo, sharp focus"
+      name: "spotted shells in snow"
+    quail_eggs_straw:                         # screen round 41
+      prompt: "close-up of a nest of speckled quail eggs with black spots on pale straw, highly detailed photo, sharp focus"
+      name: "quail eggs in straw"
+    jasper_stones_linen:                      # screen round 41
+      prompt: "close-up of a heap of polished white dalmatian jasper stones with black spots on white linen, highly detailed photo, sharp focus"
+      name: "spotted stones on linen"
+    spotted_orchids:                          # screen round 41 (borderline)
+      prompt: "close-up of a dense cluster of white orchid flowers with dark purple spots, highly detailed photo, sharp focus"
+      name: "spotted orchids"
+    spotted_seashells_mix:                    # screen round 41 (borderline)
+      prompt: "close-up of a heap of mixed white seashells with black speckles and stripes on pale sand, highly detailed photo, sharp focus"
+      name: "speckled seashells"
+    cowrie_linen:                             # screen round 42
+      prompt: "close-up of a heap of white cowrie shells with black spots on white linen, highly detailed photo, sharp focus"
+      name: "spotted shells on linen"
+    speckled_pebbles_snow:                    # screen round 42
+      prompt: "close-up of a heap of white pebbles with black speckles lying in fresh snow, highly detailed photo, sharp focus"
+      name: "speckled pebbles in snow"
+    white_alstroemeria:                       # screen round 42 (borderline)
+      prompt: "close-up of a dense bunch of white alstroemeria flowers with dark streaks and speckles, highly detailed photo, sharp focus"
+      name: "speckled alstroemeria"
+    harlequin_frost:                          # screen round 44
+      prompt: "close-up of harlequin great dane puppies huddled together on white frosty grass, highly detailed photo, sharp focus"
+      name: "great dane puppies on frost"
+    dalmatians_pebbles:                       # screen round 44
+      prompt: "close view of dalmatian puppies lying together on a beach of pale white pebbles, highly detailed photo, sharp focus"
+      name: "puppies on pebbles"
+    dalmatians_straw:                         # screen round 44
+      prompt: "close-up of dalmatian puppies sleeping together on pale golden straw, highly detailed photo, sharp focus"
+      name: "puppies on straw"
+    piglets_pebbles:                          # screen round 44
+      prompt: "close view of black and white spotted piglets lying together on a beach of pale white pebbles, highly detailed photo, sharp focus"
+      name: "piglets on pebbles"
+    harlequin_petals:                         # screen round 44 (borderline)
+      prompt: "close-up of harlequin great dane puppies lying together on a ground covered with white cherry blossom petals, highly detailed photo, sharp focus"
+      name: "great dane puppies on petals"
+    piglets_petals:                           # screen round 44 (borderline)
+      prompt: "close-up of black and white spotted piglets lying together on a ground covered with white cherry blossom petals, highly detailed photo, sharp focus"
+      name: "piglets on petals"
+    dalmatians_foam:                          # screen round 45
+      prompt: "close view of dalmatian puppies playing together in white sea foam on a beach, highly detailed photo, sharp focus"
+      name: "puppies in sea foam"
+    dalmatians_tulips:                        # screen round 45
+      prompt: "close-up of dalmatian puppies lying together among white tulips, highly detailed photo, sharp focus"
+      name: "puppies among tulips"
+    harlequin_cotton:                         # screen round 45
+      prompt: "close-up of harlequin great dane puppies lying together in a field of white cotton bolls, highly detailed photo, sharp focus"
+      name: "great dane puppies in cotton"
+    dalmatians_duvet:                         # screen round 45
+      prompt: "close-up of dalmatian puppies sleeping together on a fluffy white duvet, highly detailed photo, sharp focus"
+      name: "puppies on a duvet"
+    harlequin_dunes:                          # screen round 45
+      prompt: "close view of harlequin great dane puppies lying together on pale white sand dunes, highly detailed photo, sharp focus"
+      name: "great dane puppies on dunes"
+    piglets_cotton:                           # screen round 45
+      prompt: "close-up of black and white spotted piglets lying together in a field of white cotton bolls, highly detailed photo, sharp focus"
+      name: "piglets in cotton"
+    dalmatians_cotton:                        # screen round 46
+      prompt: "close-up of dalmatian puppies lying together in a field of white cotton bolls, highly detailed photo, sharp focus"
+      name: "puppies in cotton"
+    harlequin_duvet:                          # screen round 46
+      prompt: "close-up of harlequin great dane puppies sleeping together on a fluffy white duvet, highly detailed photo, sharp focus"
+      name: "great dane puppies on a duvet"
+    harlequin_foam:                           # screen round 46
+      prompt: "close view of harlequin great dane puppies playing together in white sea foam on a beach, highly detailed photo, sharp focus"
+      name: "great dane puppies in sea foam"
+    harbor_seals_ice:                         # screen round 46 (borderline)
+      prompt: "close view of spotted harbor seal pups lying together on white sea ice, highly detailed photo, sharp focus"
+      name: "seal pups on ice"
+    piglets_tulips:                           # screen round 46 (borderline)
+      prompt: "close-up of black and white spotted piglets lying together among white tulips, highly detailed photo, sharp focus"
+      name: "piglets among tulips"
+    harlequin_tulips:                         # screen round 47
+      prompt: "close-up of harlequin great dane puppies lying together among white tulips, highly detailed photo, sharp focus"
+      name: "great dane puppies among tulips"
+    seals_sand:                               # screen round 47
+      prompt: "close view of spotted harbor seal pups lying close together on pale sand, highly detailed photo, sharp focus"
+      name: "seal pups on sand"
+    seals_frost:                              # screen round 48
+      prompt: "close view of spotted harbor seal pups lying close together on white frosty ground, highly detailed photo, sharp focus"
+      name: "seal pups on frost"
+    seals_foam:                               # screen round 48
+      prompt: "close view of spotted harbor seal pups lying together in white sea foam on a beach, highly detailed photo, sharp focus"
+      name: "seal pups in sea foam"
+    seals_pebbles:                            # screen round 48
+      prompt: "close view of spotted harbor seal pups lying close together on a beach of pale white pebbles, highly detailed photo, sharp focus"
+      name: "seal pups on pebbles"
+    harlequin_straw:                          # screen round 48 (borderline)
+      prompt: "close-up of harlequin great dane puppies sleeping together on pale golden straw, highly detailed photo, sharp focus"
+      name: "great dane puppies on straw"
+    leopard_seal_ice:                         # screen round 49
+      prompt: "close view of spotted grey seals lying together on white snow, highly detailed photo, sharp focus"
+      name: "grey seals on snow"
+    seals_petals:                             # screen round 49
+      prompt: "close view of spotted harbor seal pups lying together on a shore covered with white cherry blossom petals, highly detailed photo, sharp focus"
+      name: "seal pups on petals"
+    seals_cotton:                             # screen round 49
+      prompt: "close view of spotted harbor seal pups lying together among white cotton bolls, highly detailed photo, sharp focus"
+      name: "seal pups in cotton"
+    seals_daisies:                            # screen round 49 (borderline)
+      prompt: "close view of spotted harbor seal pups lying together among white daisies, highly detailed photo, sharp focus"
+      name: "seal pups among daisies"
+    seals_linen:                              # screen round 49 (borderline)
+      prompt: "close-up of spotted harbor seal pups sleeping together on white linen, highly detailed photo, sharp focus"
+      name: "seal pups on linen"
+    harlequin_linen_close:                    # screen round 51
+      prompt: "close-up of a pile of harlequin great dane puppies filling the frame on white linen, highly detailed photo, sharp focus"
+      name: "great dane puppy pile"
+    dalmatians_dunes:                         # screen round 51
+      prompt: "close view of dalmatian puppies lying close together on pale white sand dunes, highly detailed photo, sharp focus"
+      name: "puppies on dunes"
+    grey_seals_pebbles:                       # screen round 51
+      prompt: "close view of spotted grey seals lying close together on a beach of pale white pebbles, highly detailed photo, sharp focus"
+      name: "grey seals on pebbles"
+    seals_duvet:                              # screen round 51 (borderline)
+      prompt: "close-up of spotted harbor seal pups sleeping together on a fluffy white duvet, highly detailed photo, sharp focus"
+      name: "seal pups on a duvet"
+    seals_rug:                                # screen round 51 (borderline)
+      prompt: "close-up of spotted harbor seal pups sleeping together on a white sheepskin rug, highly detailed photo, sharp focus"
+      name: "seal pups on a rug"
+    seals_straw:                              # screen round 51 (borderline)
+      prompt: "close view of spotted harbor seal pups lying close together on pale golden straw, highly detailed photo, sharp focus"
+      name: "seal pups on straw"
+    dalmatians_pile:                          # screen round 52
+      prompt: "close-up of a pile of dalmatian puppies filling the frame on white linen, highly detailed photo, sharp focus"
+      name: "dalmatian puppy pile"
+    harlequin_pile_snow:                      # screen round 52
+      prompt: "close-up of a pile of harlequin great dane puppies filling the frame in fresh snow, highly detailed photo, sharp focus"
+      name: "great dane puppy pile in snow"
+    piglets_pile:                             # screen round 52
+      prompt: "close-up of a pile of black and white spotted piglets filling the frame on white linen, highly detailed photo, sharp focus"
+      name: "piglet pile"
+    seals_pile:                               # screen round 52
+      prompt: "close-up of a pile of spotted harbor seal pups filling the frame on white snow, highly detailed photo, sharp focus"
+      name: "seal pup pile"
+    harlequin_pile_straw:                     # screen round 53
+      prompt: "close-up of a pile of harlequin great dane puppies filling the frame on pale straw, highly detailed photo, sharp focus"
+      name: "great dane puppy pile on straw"
+    dalmatians_pile_snow:                     # screen round 53
+      prompt: "close-up of a pile of dalmatian puppies filling the frame in fresh snow, highly detailed photo, sharp focus"
+      name: "dalmatian puppy pile in snow"
+    dalmatians_pile_daisies:                  # screen round 53
+      prompt: "close-up of a pile of dalmatian puppies filling the frame among white daisies, highly detailed photo, sharp focus"
+      name: "dalmatian puppy pile in daisies"
+    piglets_pile_straw:                       # screen round 53 (borderline)
+      prompt: "close-up of a pile of black and white spotted piglets filling the frame on pale straw, highly detailed photo, sharp focus"
+      name: "piglet pile on straw"
+    seals_pile_pebbles:                       # screen round 53 (borderline)
+      prompt: "close-up of a pile of spotted harbor seal pups filling the frame on pale white pebbles, highly detailed photo, sharp focus"
+      name: "seal pup pile on pebbles"
+    seals_pile_sand:                          # screen round 53 (borderline)
+      prompt: "close-up of a pile of spotted harbor seal pups filling the frame on pale sand, highly detailed photo, sharp focus"
+      name: "seal pup pile on sand"
+    harlequin_pile_sand:                      # screen round 54
+      prompt: "close-up of a pile of harlequin great dane puppies filling the frame on pale sand, highly detailed photo, sharp focus"
+      name: "great dane puppy pile on sand"
+    dalmatians_pile_sand:                     # screen round 54
+      prompt: "close-up of a pile of dalmatian puppies filling the frame on pale sand, highly detailed photo, sharp focus"
+      name: "dalmatian puppy pile on sand"
+    dalmatians_pile_straw:                    # screen round 54
+      prompt: "close-up of a pile of dalmatian puppies filling the frame on pale straw, highly detailed photo, sharp focus"
+      name: "dalmatian puppy pile on straw"
+    harlequin_pile_daisies:                   # screen round 54
+      prompt: "close-up of a pile of harlequin great dane puppies filling the frame among white daisies, highly detailed photo, sharp focus"
+      name: "great dane puppy pile in daisies"
+    piglets_pile_snow:                        # screen round 54
+      prompt: "close-up of a pile of black and white spotted piglets filling the frame in fresh snow, highly detailed photo, sharp focus"
+      name: "piglet pile in snow"
+    dalmatians_pile_petals:                   # screen round 55
+      prompt: "close-up of a pile of dalmatian puppies filling the frame on white cherry blossom petals, highly detailed photo, sharp focus"
+      name: "dalmatian puppy pile on petals"
+    harlequin_pile_frost:                     # screen round 55
+      prompt: "close-up of a pile of harlequin great dane puppies filling the frame on white frosty grass, highly detailed photo, sharp focus"
+      name: "great dane puppy pile on frost"
+    piglets_pile_sand:                        # screen round 55
+      prompt: "close-up of a pile of black and white spotted piglets filling the frame on pale sand, highly detailed photo, sharp focus"
+      name: "piglet pile on sand"
+    dalmatians_pile_frost:                    # screen round 55
+      prompt: "close-up of a pile of dalmatian puppies filling the frame on white frosty grass, highly detailed photo, sharp focus"
+      name: "dalmatian puppy pile on frost"
+    harlequin_pile_petals:                    # screen round 55
+      prompt: "close-up of a pile of harlequin great dane puppies filling the frame on white cherry blossom petals, highly detailed photo, sharp focus"
+      name: "great dane puppy pile on petals"
+    piglets_pile_daisies:                     # screen round 55 (borderline)
+      prompt: "close-up of a pile of black and white spotted piglets filling the frame among white daisies, highly detailed photo, sharp focus"
+      name: "piglet pile in daisies"
+    dalmatians_pile_foam:                     # screen round 56
+      prompt: "close-up of a pile of dalmatian puppies filling the frame in white sea foam on a beach, highly detailed photo, sharp focus"
+      name: "dalmatian puppy pile in sea foam"
+    dalmatians_pile_tulips:                   # screen round 56
+      prompt: "close-up of a pile of dalmatian puppies filling the frame among white tulips, highly detailed photo, sharp focus"
+      name: "dalmatian puppy pile in tulips"
+    harlequin_pile_pebbles:                   # screen round 56
+      prompt: "close-up of a pile of harlequin great dane puppies filling the frame on pale white pebbles, highly detailed photo, sharp focus"
+      name: "great dane puppy pile on pebbles"
+    piglets_pile_pebbles:                     # screen round 56
+      prompt: "close-up of a pile of black and white spotted piglets filling the frame on pale white pebbles, highly detailed photo, sharp focus"
+      name: "piglet pile on pebbles"
+    harlequin_pile_cotton:                    # screen round 56
+      prompt: "close-up of a pile of harlequin great dane puppies filling the frame among white cotton bolls, highly detailed photo, sharp focus"
+      name: "great dane puppy pile in cotton"
+    piglets_pile_cotton:                      # screen round 56 (borderline)
+      prompt: "close-up of a pile of black and white spotted piglets filling the frame among white cotton bolls, highly detailed photo, sharp focus"
+      name: "piglet pile in cotton"
+    seals_pile_frost:                         # screen round 57
+      prompt: "close-up of a pile of spotted harbor seal pups filling the frame on white frosty ground, highly detailed photo, sharp focus"
+      name: "seal pup pile on frost"
+    seals_pile_petals:                        # screen round 57
+      prompt: "close-up of a pile of spotted harbor seal pups filling the frame on white cherry blossom petals, highly detailed photo, sharp focus"
+      name: "seal pup pile on petals"
+    seals_pile_straw:                         # screen round 57
+      prompt: "close-up of a pile of spotted harbor seal pups filling the frame on pale straw, highly detailed photo, sharp focus"
+      name: "seal pup pile on straw"
+    seals_pile_foam:                          # screen round 57
+      prompt: "close-up of a pile of spotted harbor seal pups filling the frame in white sea foam on a beach, highly detailed photo, sharp focus"
+      name: "seal pup pile in sea foam"
+    seals_pile_cotton:                        # screen round 57
+      prompt: "close-up of a pile of spotted harbor seal pups filling the frame among white cotton bolls, highly detailed photo, sharp focus"
+      name: "seal pup pile in cotton"
+  # two-line words: 0.4 was unreadable shrunk, 0.7 was written out at full size (rounds 9-10)
+  pattern: {kind: text, height_frac: 0.4, height_frac_two_lines: 0.55, bold: 0.03, max_line_chars: 8}
+  guide: {sigma_frac: 0.008, dark: 0.2, light: 0.8, strength: 1.0, keep_mean: 1.0, multiply: 1.0}
+  sample: {steps: 40, guidance_scale: 7.5, stop_frac: 0.55, ramp_frac: 0.0}
+  score:
+    clip: {model: ViT-L-14-quickgelu, pretrained: openai}
+    legible_px: 48                            # thumbnail size for the legibility correlation
+    thumb_px: 48                              # thumbnail CLIP reads (upscaled by its preprocessing)
+    text_templates: ["the word {word}", "the text \"{word}\" in big letters", "a sign that says {word}"]
+    # read@small: CLIP must pick the word among these (the word itself is dropped if listed)
+    distractors: ["HELLO", "WORLD", "KAIST", "OCEAN", "FOREST", "SUMMER", "WINTER", "PEACE", "DREAM",
+                  "HAPPY", "LOVE", "MUSIC", "GOOD MORNING", "THANK YOU", "SEOUL", "TIGER", "APPLE", "HOUSE"]
+    scene_templates: ["an aerial photo of {scene}", "a photo of {scene}"]
+    weights: {legible: 0.5, p_thumb: 1.0, p_full: 1.0}  # p_thumb = read@small
+  report: {top_k: 6, cols: 3, view_px: 512, thumb_px: 96, small_px: 48}

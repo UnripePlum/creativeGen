@@ -1,0 +1,20 @@
+# Round 38 candidates (2026-12-01): small-spotted dogs and piglets (the only animals where KAIST hides reliably,
+# round 37) on new bright grounds, plus merle dogs as a new spotted coat. AI-proposed, PENDING TEAM APPROVAL.
+harlequin_beach:
+  prompt: "close view of harlequin great dane puppies lying together on a pale sandy beach, highly detailed photo, sharp focus"
+  name: "great dane puppies on a beach"
+merle_aussie_snow:
+  prompt: "close-up of blue merle australian shepherd puppies huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "merle puppies in snow"
+merle_aussie_linen:
+  prompt: "close-up of blue merle australian shepherd puppies sleeping together on white linen sheets, highly detailed photo, sharp focus"
+  name: "merle puppies on linen"
+piglets_beach:
+  prompt: "close-up of black and white spotted piglets lying together on a pale sandy beach, highly detailed photo, sharp focus"
+  name: "piglets on a beach"
+dalmatians_daisies:
+  prompt: "close-up of dalmatian puppies lying together in a meadow of white daisies, highly detailed photo, sharp focus"
+  name: "puppies among daisies"
+harlequin_rug:
+  prompt: "close-up of harlequin great dane puppies sleeping together on a white sheepskin rug, highly detailed photo, sharp focus"
+  name: "great dane puppies on a rug"

@@ -1,0 +1,151 @@
+# Shadow-conditioned line drawing module, second run: training pairs limited to a few short
+# lines mostly outside the shadow, soft shadow edges. Same commands as base.yaml with this file.
+#   1. python scripts/shadowink_fetch.py   --exp configs/shadowink/v2.yaml          (CPU, network)
+#   2. python scripts/shadowink_pairs.py   --exp configs/shadowink/v2.yaml          (CPU, look at the sheet)
+#   3. python -m shadowgen.gpu_guard -- python scripts/shadowink_train.py  --exp configs/shadowink/v2.yaml
+#   4. python -m shadowgen.gpu_guard -- python scripts/shadowink_sample.py --exp configs/shadowink/v2.yaml
+# Training data: Quick, Draw! (Google, CC BY 4.0), https://github.com/googlecreativelab/quickdraw-dataset
+
+seed: 0
+
+experiment:
+  stage: shadowink
+  run_name: v2
+  output_dir: outputs/shadowink
+  data_dir: data/quickdraw            # under the project root; not uploaded, not committed
+  cpu_threads: 4
+
+  quickdraw:
+    url_base: https://storage.googleapis.com/quickdraw_dataset/full/simplified
+    per_category: 4000
+    max_bytes: 8000000
+    timeout_s: 60
+    user_agent: shadowgen-course-project
+    # Subjects a long shadow can stand in for. Chosen by the team, listed in the write-up.
+    categories:
+      - bird
+      - duck
+      - swan
+      - flamingo
+      - penguin
+      - owl
+      - parrot
+      - cat
+      - dog
+      - rabbit
+      - mouse
+      - pig
+      - cow
+      - horse
+      - sheep
+      - elephant
+      - giraffe
+      - bear
+      - lion
+      - tiger
+      - monkey
+      - kangaroo
+      - squirrel
+      - hedgehog
+      - raccoon
+      - fish
+      - whale
+      - dolphin
+      - shark
+      - snail
+      - sea turtle
+      - frog
+      - crocodile
+      - snake
+      - bee
+      - mosquito
+
+  prompt_template: "a pen line drawing of a {subject} on white paper"
+
+  pairs:
+    size: 512
+    supersample: 2
+    paper: 1.0
+    shadow_gray: 0.62
+    occluder_gray: 0.86
+    ink: 0.07
+    line_width: [2.5, 5.0]
+    close_frac: 0.18
+    body_keep_ratio: 0.3
+    min_marks: 2
+    max_marks: 8                     # few strokes, short, mostly outside the shadow
+    max_mark_length: 2.2             # total ink length in canvas sides
+    max_inside_frac: 0.35
+    blob_blur: [0.0, 4.0]            # px; cast shadows have soft edges
+    min_body_share: 0.05
+    max_body_share: 0.6
+    fill_frac: [0.55, 0.92]
+    stretch: [1.0, 2.6]
+    rotate_deg: 70
+    mirror_prob: 0.5
+    occluder_prob: 0.7
+    occluder_radius_frac: [0.06, 0.2]
+    occluder_aspect: [0.45, 2.2]
+
+  preview: {count: 48, columns: 8, thumb_px: 192, acceptance_sample: 400}
+
+  # scripts/shadowink_check.py: training-style conditions drawn from a seed the training never used
+  check: {count: 8, seed: 900001, seeds: [0, 1, 2], thumb_px: 256}
+
+  # scripts/shadowink_rank.py: CLIP leaderboard of a sampling run (ordering only; people choose)
+  rank:
+    clip: {model: ViT-L-14-quickgelu, pretrained: openai}   # OpenAI weights were trained with QuickGELU
+    template: "a drawing of a {subject}"
+    sort_by: shadow_p                # ink + shadow without the object; any numeric leaderboard column
+    min_ink_share: 0.002             # screening: drop blank pages ...
+    max_ink_share: 0.08              # ... and pages covered in ink
+    top: 48
+    per_subject: 2                   # at most this many of one scene x subject on the top sheet
+    columns: 8
+    thumb_px: 256
+
+  model:
+    lora_rank: 64
+    lora_alpha: 64
+    lora_targets: [to_q, to_k, to_v, to_out.0]
+    condition_channels: 4
+
+  train:
+    steps: 12000
+    batch_size: 6
+    grad_accum: 1
+    lr: 1.0e-4
+    weight_decay: 0.01
+    warmup_steps: 300
+    max_grad_norm: 1.0
+    drop_text: 0.1                   # text only; drop_condition: condition only; drop_both: both
+    drop_condition: 0.1
+    drop_both: 0.05
+    gradient_checkpointing: true
+    num_workers: 6
+    log_every: 50
+    save_every: 2000
+    preview_every: 1000
+
+  sample:
+    checkpoint: latest               # or a path to a .safetensors file
+    steps: 40
+    text_scale: 6.0
+    condition_scale: 1.8
+    start_from_condition: true       # first latent = noised condition, not pure noise (see diffusion.py)
+    all_subjects: false              # true: every scene x every category (wide sweep)
+    label: ""                        # appended to the sample folder name; set for follow-up runs
+    seeds: [0, 1, 2, 3]
+    batch_size: 4
+    ink_low: 0.2                     # luminance at or below: full ink
+    ink_high: 0.42                   # luminance at or above: no ink (must stay below shadow_gray)
+    thumb_px: 256
+    # Rendered scenes (scene.layers contract) and the subjects to try on each.
+    scenes:
+      - {layers: outputs/spikes/drawing_corner/layers/teapot_h0.6, subjects: [bird, snail, elephant]}
+      - {layers: outputs/spikes/drawing_corner/layers/rubber_duck_h0.6, subjects: [duck, swan, dog]}
+      - {layers: outputs/spikes/drawing_corner/layers/banana_h0.6, subjects: [dog, fish, crocodile]}
+      - {layers: outputs/spikes/drawing_corner/layers/pear_h0.6, subjects: [mouse, penguin, owl]}
+      - {layers: outputs/spikes/drawing_corner/layers/wine_bottle_h0.6, subjects: [giraffe, penguin, snake]}
+      - {layers: outputs/spikes/drawing_corner/layers/watering_can_h0.6, subjects: [bird, flamingo, rabbit]}
+    preview_scenes: 3                # first N scenes, first subject each, during training

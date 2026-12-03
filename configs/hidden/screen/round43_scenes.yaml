@@ -1,0 +1,21 @@
+# Round 43 candidates (2026-12-02): piles of small spotted or speckled pieces on bright textured grounds
+# (rounds 40-42: shells, stones, pebbles passed; big smooth surfaces such as ceramics and lily petals failed).
+# AI-proposed, PENDING TEAM APPROVAL.
+speckled_pebbles_linen:
+  prompt: "close-up of a heap of white pebbles with black speckles on white linen, highly detailed photo, sharp focus"
+  name: "speckled pebbles on linen"
+cowrie_straw:
+  prompt: "close-up of a heap of white cowrie shells with black spots on pale straw, highly detailed photo, sharp focus"
+  name: "spotted shells on straw"
+jasper_beads_snow:
+  prompt: "close-up of a heap of white dalmatian jasper beads with black spots lying in fresh snow, highly detailed photo, sharp focus"
+  name: "spotted beads in snow"
+speckled_eggs_basket:
+  prompt: "close-up of a wicker basket full of white speckled eggs with black dots, highly detailed photo, sharp focus"
+  name: "speckled eggs in a basket"
+snail_shells_sand:
+  prompt: "close-up of a heap of small white snail shells with dark spiral bands on pale sand, highly detailed photo, sharp focus"
+  name: "snail shells on sand"
+spotted_seeds_linen:
+  prompt: "close-up of a heap of white and black speckled seeds and beans spilling on white linen, highly detailed photo, sharp focus"
+  name: "speckled seeds on linen"

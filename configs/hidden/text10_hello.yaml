@@ -1,0 +1,24 @@
+# Hidden text, round 10 (2026-12-01). HELLO WORLD with the KAIST setting: two lines make each line
+# half as tall, and the user could not read the shrunk pictures even squinting. Here: bigger letters
+# (the two-line block fills 70% of the height) and stronger pulls. Run:
+#   python -m shadowgen.gpu_guard -- python scripts/hidden_image.py --exp configs/hidden/text10_hello.yaml
+seed: 0
+
+experiment:
+  stage: hidden_text10_hello
+  output_subdir: hidden/text10_hello
+  seeds: [0, 1, 2, 3]
+  negative: "text, letters, watermark, signature, frame, border, blurry, smudge, low quality, deformed, cartoon, pattern, tiles, fog, haze"
+  # Prompts and patterns: AI-proposed, PENDING TEAM APPROVAL.
+  prompts:
+    ice_floes: "aerial view of white ice floes floating on a dark arctic sea, highly detailed photo, sharp focus"
+    coast: "aerial view of a rocky coastline with turquoise waves, white foam and sandy beach, highly detailed photo, sharp focus"
+    snow_forest: "aerial view of a snowy pine forest with clearings and a frozen river, winter morning, highly detailed photo, sharp focus"
+  patterns:
+    mid: {kind: text, text: "HELLO WORLD", height_frac: 0.55, bold: 0.03, max_line_chars: 8}
+  guides:                                    # round 9 at 70%: readable but written out at full size
+    m60_s55: {sigma_frac: 0.008, dark: 0.2, light: 0.8, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.55}
+    m80_s45: {sigma_frac: 0.008, dark: 0.1, light: 0.9, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.45}
+    m80_s40: {sigma_frac: 0.008, dark: 0.1, light: 0.9, strength: 1.0, keep_mean: 1.0, multiply: 1.0, stop_frac: 0.40}
+  sample: {steps: 40, guidance_scale: 7.5, stop_frac: 0.55, ramp_frac: 0.0}
+  report: {thumb_px: 48, view_px: 384}

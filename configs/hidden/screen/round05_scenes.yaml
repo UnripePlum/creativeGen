@@ -1,0 +1,21 @@
+# Round 5 candidates (2026-12-01): freely arranged thick masses (islands, hills, rock pillars), often
+# with mist (round 4: fixed-shape subjects such as one building or trees get the text painted on).
+# AI-proposed, PENDING TEAM APPROVAL.
+lake_islands:
+  prompt: "aerial view of dark pine-covered islands scattered on a white frozen snowy lake, highly detailed photo, sharp focus"
+  name: "islands on a frozen lake"
+guilin_karst:
+  prompt: "dark karst hills rising from flat misty rice fields at dawn, guilin, highly detailed photo, sharp focus"
+  name: "karst hills in mist"
+cappadocia:
+  prompt: "aerial view of dark rock fairy chimneys on a pale valley floor, cappadocia, highly detailed photo, sharp focus"
+  name: "fairy chimneys"
+hoodoos_snow:
+  prompt: "aerial view of thick dark rock hoodoos dusted with white snow in a canyon, highly detailed photo, sharp focus"
+  name: "hoodoos in snow"
+fog_hills:
+  prompt: "dark forested hills and ridges rising above a sea of white fog in a valley at sunrise, highly detailed photo, sharp focus"
+  name: "forested hills above fog"
+rock_islets:
+  prompt: "aerial view of dark rocky islets in a shallow pale turquoise sea, highly detailed photo, sharp focus"
+  name: "rocky islets in a shallow sea"

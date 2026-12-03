@@ -1,0 +1,32 @@
+# Stripe illusion, Elon Musk (2026-12-03, user request): same method as configs/stripes/bars.yaml round 7 (RGB line
+# halftone of a colour SDXL portrait, bars drawn by SDXL), with the portrait from configs/stripes/faces_musk.yaml
+# (seed 0, chosen by the AI: the face fills the frame, so eyes, nose and mouth span more bars).
+# Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_bars_musk_r1
+  output_subdir: stripes/bars_musk_r1
+  face: outputs/stripes/faces_musk_r1/musk/s0.png
+  colour: true
+  tone: {lo_pct: 1, hi_pct: 99, gamma: 1.0, saturation: 2.0}
+  align: {top_frac: -0.05, width_frac: 1.3, backdrop: 0.0}   # face larger than the frame, black surround
+  layout: {count: 10, min_frac: 0.02, max_frac: 0.85, anchor: left, sampling: pixel, grain: 16}
+  seeds: [0, 1]
+  sample:
+    steps: 40
+    guidance_scale: 7.5
+    strength: 1.0
+    stop_frac: 1.0
+    length: 93              # one bar period: what a shake smears together
+    sigma: 5.0
+    motion: shake
+    full_until: 0.6
+    prompt: "op art, white vertical stripes of varying thickness on a pure black background, smooth wavy stripe edges, red, yellow and blue colour bands along the edges, flat graphic, high contrast"
+    negative: "gray background, text, watermark, frame, diagonal lines, curves, pastel, soft gradient"
+  settings:                 # overrides of layout / sample / tone
+    sat2: {}
+    sat2_g10: {layout: {grain: 10}}
+    sat3: {tone: {saturation: 3.0}}
+  eval: {length: 93, sigma: 5.0}
+  view_px: 320

@@ -1,0 +1,74 @@
+# Stage-3 corner ink: a trained object's perspective corner view is the paper, and SDXL may add
+# only black pen strokes. The gray shadow stays the body; the rendered object stays the object.
+# Run (remote):
+#   python -m shadowgen.gpu_guard -- python scripts/spike_corner_ink.py --exp configs/spikes/drawing_corner.yaml
+# Canvas size is models.sdxl.resolution. A finished composite is skipped, so the run can resume.
+
+seed: 0
+
+experiment:
+  stage: drawing_corner_ink
+  run_name: blank
+  flat_base: false
+  output_dir: outputs/spikes/drawing_corner
+  shadow_gray: 0.62
+
+  pairs:
+    - {layers: outputs/spikes/drawing_corner/layers/rubber_duck_h0.6, subject: a duck}
+    - {layers: outputs/spikes/drawing_corner/layers/rubber_duck_h0.6, subject: a bird}
+    - {layers: outputs/spikes/drawing_corner/layers/banana_h0.6, subject: a dachshund dog}
+    - {layers: outputs/spikes/drawing_corner/layers/banana_h0.6, subject: a fish}
+    - {layers: outputs/spikes/drawing_corner/layers/watering_can_h0.6, subject: a bird}
+    - {layers: outputs/spikes/drawing_corner/layers/teapot_h0.6, subject: a bird}
+    - {layers: outputs/spikes/drawing_corner/layers/wine_bottle_h0.6, subject: a penguin}
+    - {layers: outputs/spikes/drawing_corner/layers/pear_h0.6, subject: a mouse}
+  seeds: [0]
+  run_methods: [draw]
+  head: {mode: all}                   # whole canvas is free: does the prompt alone draw a sparse doodle?
+
+  prompt:
+    positive: "minimalist unfinished pen doodle of {subject} on white paper, two small black dot eyes, a few thin black lines only for legs or tail or beak, no body, lots of blank white paper"
+    negative: "photo, realistic, 3d render, shading, hatching, texture, gradient, colors, detailed, intricate, background, scenery, frame, border, text, signature, multiple animals, thick brush, coloring book, complete body outline"
+
+  sampler: {steps: 30, guidance_scale: 7.5}
+
+  palette:
+    paper: 1.0
+    shadow: 0.62
+    object_rgb: [0.80, 0.42, 0.30]   # unused when the scene carries a real object render
+
+  ink:
+    center: 0.3
+    softness_start: 0.4
+    softness_end: 0.1
+
+  bases:
+    fill: {kind: fill, outline_px: 0, outline_value: 0.0}
+
+  resample: {count: 0, until_frac: 0.5}
+
+  methods:
+    hold:                                # h04: too little noise, so no strokes survived (kept for that run's record)
+      base: fill
+      init_strength: 0.45
+      projection: {start_frac: 0.25, stop_frac: 1.01, w_start: 0.4, w_end: 1.0}
+      blend: null
+      edge_band_px: 0
+    draw:                                # full-noise doodle on a blank canvas, no shadow lock
+      base: fill
+      init_strength: null
+      projection: null
+      blend: null
+      edge_band_px: 0
+
+  metric:
+    contour_px: 6
+    contour_rgb: [0.0, 0.0, 0.0]
+  clip:
+    model: ViT-L-14-quickgelu
+    pretrained: openai
+    texts: ["a line drawing of {subject}"]
+
+  report:
+    thumb_px: 320
+    title: "Stage-3 corner ink"

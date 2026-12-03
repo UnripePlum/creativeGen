@@ -1,0 +1,45 @@
+# Object first (2026-11-28, user's direction): a prompt-made object -> pick light/yaw whose shadow
+# already reads as an animal (CLIP) -> SDXL draws only the lines that shadow needs (shadow held fixed).
+# Run: python -m shadowgen.gpu_guard -- python scripts/object_first.py --exp configs/spikes/object_first.yaml
+seed: 0
+
+experiment:
+  stage: object_first
+  output_subdir: spikes/object_first          # under paths.outputs
+  family_glob: outputs/spikes/object_pool/*/shadow_family   # objects made from team prompts (object_pool.yaml)
+
+  # Same subject list as configs/spikes/drawing_v3b.yaml (AI-proposed, team approval pending).
+  subjects: [an elephant, a penguin, a fish, a bird, a dachshund dog, a seal, a whale, a cat,
+             a mouse, a turtle, a snail, a duck]
+
+  frame: {margin_frac: 0.3, size_px: 1024}    # square crop around shadow + object, then resize (= SDXL res)
+  select:
+    clip: {model: ViT-L-14-quickgelu, pretrained: openai}
+    template: "a silhouette of {subject}"
+    score_px: 224
+    per_object: 2                             # at most this many (pose, subject) picks per object
+    top: 12
+
+  draw:                                       # drawing.constrained_generator (same machinery as Arm H)
+    steps: 30
+    guidance_scale: 7.5
+    seeds: [0, 1]
+    prompt:
+      positive: "minimalist doodle of {subject}, the body is one flat solid light gray silhouette shape, small black dot eyes, a few thin black pen lines for legs, tail and face, lots of blank white paper, simple cartoon"
+      negative: "photo, realistic, 3d, shading, hatching, texture, gradient, colors, detailed, intricate, background, scenery, frame, border, text, signature, multiple animals, thick brush strokes"
+    palette: {paper: 1.0, shadow: 0.62, object_rgb: [0.80, 0.42, 0.30]}
+    ink: {center: 0.3, softness_start: 0.4, softness_end: 0.1}
+    bases:
+      fill: {kind: fill, outline_px: 0, outline_value: 0.0}
+    resample: {count: 0, until_frac: 0.5}
+    methods:                                  # start strength: how much of the shadow-only start is noised
+      S80: {base: fill, init_strength: 0.8, projection: {start_frac: 0.0, stop_frac: 1.01, w_start: 0.0, w_end: 1.0},
+            blend: null, edge_band_px: 0}
+      S95: {base: fill, init_strength: 0.95, projection: {start_frac: 0.0, stop_frac: 1.01, w_start: 0.0, w_end: 1.0},
+            blend: null, edge_band_px: 0}
+    contour_px: 6
+
+  rank:                                       # CLIP: does shadow + lines read as the subject, lines alone not?
+    template: "a drawing of {subject}"
+  crisp_ink: {strong: 0.3, weak: 0.55, min_area_px: 40}
+  report: {thumb_px: 220}

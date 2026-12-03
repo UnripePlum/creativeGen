@@ -1,0 +1,52 @@
+# Draw a chick, erase the body outline, then set down the apple whose shadow is that body.
+# CPU. The apple is one sphere. Its shadow is not warped.
+# Run: python scripts/spike_erase_solid.py --exp configs/spikes/drawing_erase_chick.yaml
+
+seed: 11
+
+experiment:
+  stage: drawing_erase
+  output_dir: outputs/spikes/drawing_erase
+  run_name: chick1
+  cpu_threads: 2
+  size: 820
+  n_wall: 56
+  shadow_gray: 0.66
+  shadow_lift: 0.02
+  line_radius: 2
+  crop_margin: 0.14
+  notes: "erase picture: a drawn chick with a smooth body, body outline removed, then an apple whose cast shadow fills that body. Head, eye, beak, smile, wing, and feet stay."
+  apple:
+    radius: 0.52
+    color: [0.78, 0.20, 0.12]
+    blush: [0.93, 0.62, 0.18]
+  light:
+    azimuth_deg: -90
+    elevation_deg: 48
+  camera:
+    azimuth_deg: 16
+    elevation_deg: 48
+    radius: 7.6
+    fov_deg: 32
+    target: [0.0, 1.15, 0.2]
+  chick:
+    stroke_div: 26
+    head_frac: 0.56
+    head_out: 0.28
+    head_drop: 0.22
+    eye_along: 0.30
+    eye_up: 0.08
+    eye_frac: 0.16
+    beak_along: 0.96
+    beak_drop: 0.06
+    beak_frac: 0.58
+    beak_half: 0.18
+    smile_along: 0.18
+    smile_drop: 0.22
+    smile_w: 0.22
+    smile_h: 0.16
+    wing_back: 0.28
+    wing_r: 0.34
+    foot_frac: 0.46
+    foot_spread: 0.32
+    toe_frac: 0.42

@@ -1,0 +1,31 @@
+# Corner view with the object kept inside the frame. The pool preset places the contact point
+# at 0.38 of the window from the centre, which cuts most of the object off the page.
+# Run: python -m shadowgen.gpu_guard -- python scripts/render_scene_layers.py --exp configs/spikes/object_layers_inset.yaml
+
+seed: 0
+
+experiment:
+  stage: object_scene_layers
+  output_subdir: spikes/drawing_corner/layers
+  sheet_name: sheet.png
+  sources:
+    - outputs/spikes/object_pool/rubber_duck
+    - outputs/spikes/object_pool/banana
+    - outputs/spikes/object_pool/watering_can
+    - outputs/spikes/object_pool/teapot
+    - outputs/spikes/object_pool/wine_bottle
+    - outputs/spikes/object_pool/pear
+  contact: {opacity_threshold: 0.5, band: 0.05}
+  framing:
+    image_px: 1024
+    placement: [-0.20, -0.20]
+    mode: shadow_fraction
+    target_shadow_frac: 0.17
+  shadow_probe: {size_px: 512, extent: 16.0}
+  light_elevation_deg: 15
+  height_ratios: [0.6]
+  sheet:
+    paper_rgb: [1.0, 1.0, 1.0]
+    shadow_gray: 0.62
+    shadow_threshold: 0.5
+    tile_px: 320

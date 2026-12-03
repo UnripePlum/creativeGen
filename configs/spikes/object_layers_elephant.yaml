@@ -1,0 +1,30 @@
+# Two body-shaped casts at elevation 22, where the shear stays a body.
+# Corner yaw = family yaw + 45 (corner light azimuth -135, family light 180).
+# Mushroom family yaw 90 (corner 135): plump fish, tail toward the mushroom.
+# Watering can family yaw 60 (corner 105): body, a hanging spout-trunk, a curled handle-tail.
+# Run: python -m shadowgen.gpu_guard -- python scripts/render_scene_layers.py --exp configs/spikes/object_layers_elephant.yaml
+
+seed: 0
+
+experiment:
+  stage: object_scene_layers
+  output_subdir: spikes/drawing_fish/layers22
+  sheet_name: sheet.png
+  sources:
+    - outputs/spikes/object_pool/mushroom
+    - outputs/spikes/object_pool/watering_can
+  contact: {opacity_threshold: 0.5, band: 0.05}
+  framing:
+    image_px: 1024
+    placement: [-0.30, -0.30]
+    mode: shadow_fraction
+    target_shadow_frac: 0.16
+    yaw_degs: [135, 105]
+  shadow_probe: {size_px: 512, extent: 16.0}
+  light_elevation_deg: 22
+  height_ratios: [1.6]
+  sheet:
+    paper_rgb: [1.0, 1.0, 1.0]
+    shadow_gray: 0.62
+    shadow_threshold: 0.5
+    tile_px: 420

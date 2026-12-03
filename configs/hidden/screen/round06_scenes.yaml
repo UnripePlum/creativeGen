@@ -1,0 +1,20 @@
+# Round 6 candidates (2026-12-01): freely arranged dark blobs beyond mountains and rocks, to widen
+# the look of the set (textures, top-down patterns). AI-proposed, PENDING TEAM APPROVAL.
+lava_flows:
+  prompt: "aerial view of dark fresh lava flows spreading over a pale grey ash plain, highly detailed photo, sharp focus"
+  name: "lava flows on an ash plain"
+rainforest_mist:
+  prompt: "aerial view of a dense dark rainforest canopy with drifting patches of white mist, highly detailed photo, sharp focus"
+  name: "rainforest canopy in mist"
+kelp_shallows:
+  prompt: "aerial view of dark kelp beds and seaweed patches in pale sandy shallow water, highly detailed photo, sharp focus"
+  name: "kelp beds in shallow water"
+marble_veins:
+  prompt: "close-up photo of a polished white marble slab with bold dark grey veins, highly detailed, sharp focus"
+  name: "a white marble slab"
+old_town_roofs:
+  prompt: "aerial view of a dense old town with dark slate roofs and pale narrow streets and squares, highly detailed photo, sharp focus"
+  name: "old town rooftops"
+tundra_lakes:
+  prompt: "aerial view of arctic tundra with many dark thermokarst lakes on pale moss and snow, highly detailed photo, sharp focus"
+  name: "tundra with lakes"

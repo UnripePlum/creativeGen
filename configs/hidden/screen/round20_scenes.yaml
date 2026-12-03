@@ -1,0 +1,21 @@
+# Round 20 candidates (2026-12-01): dense crowds or piles of black-and-white pieces with no ground showing
+# (round 19: mussels, sheep and river stones passed; leaves and coffee beans showed dark ground as letters).
+# AI-proposed, PENDING TEAM APPROVAL.
+holstein_herd:
+  prompt: "aerial view of a dense herd of black and white holstein cows, highly detailed photo, sharp focus"
+  name: "a herd of cows"
+go_stones:
+  prompt: "top-down photo of a heap of black and white go game stones, highly detailed, sharp focus"
+  name: "a heap of go stones"
+umbrella_crowd:
+  prompt: "aerial view of a dense crowd of people holding black and white umbrellas in the rain, highly detailed photo, sharp focus"
+  name: "a crowd with umbrellas"
+zebra_herd:
+  prompt: "aerial view of a dense herd of zebras on pale savanna grass, highly detailed photo, sharp focus"
+  name: "a herd of zebras"
+mixed_beans:
+  prompt: "top-down photo of a heap of mixed black beans and white beans, highly detailed, sharp focus"
+  name: "black and white beans"
+penguin_huddle:
+  prompt: "close view of a dense huddle of emperor penguins on snow, highly detailed photo, sharp focus"
+  name: "a huddle of penguins"

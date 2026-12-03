@@ -1,0 +1,775 @@
+{
+ "run": "full+strength",
+ "rater": "r1",
+ "timestamp": "2026-11-19T11:30:54Z",
+ "labels": [
+  {
+   "sample_id": "52412c6a9cd1",
+   "rating": 0
+  },
+  {
+   "sample_id": "2c0f1e0f5f26",
+   "rating": 0
+  },
+  {
+   "sample_id": "75c4b126d4d5",
+   "rating": 0
+  },
+  {
+   "sample_id": "04a571132fdf",
+   "rating": 0
+  },
+  {
+   "sample_id": "a43201dfc5b3",
+   "rating": 0
+  },
+  {
+   "sample_id": "4b8b4db57f3c",
+   "rating": 0
+  },
+  {
+   "sample_id": "9b11abc4a0ca",
+   "rating": 0
+  },
+  {
+   "sample_id": "cc2b1f5ec24e",
+   "rating": 0
+  },
+  {
+   "sample_id": "4019e4a90614",
+   "rating": 0
+  },
+  {
+   "sample_id": "16e698add2c9",
+   "rating": 0
+  },
+  {
+   "sample_id": "61669627fdea",
+   "rating": 0
+  },
+  {
+   "sample_id": "3b265b55e769",
+   "rating": 0
+  },
+  {
+   "sample_id": "c5c72ce6482b",
+   "rating": 0
+  },
+  {
+   "sample_id": "450d35a527b2",
+   "rating": 0
+  },
+  {
+   "sample_id": "af4b066c1f17",
+   "rating": 0
+  },
+  {
+   "sample_id": "c4b7b154d39e",
+   "rating": 0
+  },
+  {
+   "sample_id": "16de0f8b103f",
+   "rating": 0
+  },
+  {
+   "sample_id": "e8fcd6be7060",
+   "rating": 0
+  },
+  {
+   "sample_id": "b9bc8c4ca475",
+   "rating": 0
+  },
+  {
+   "sample_id": "e980c06e31ba",
+   "rating": 0
+  },
+  {
+   "sample_id": "fc3e50553718",
+   "rating": 0
+  },
+  {
+   "sample_id": "43ac540b5038",
+   "rating": 0
+  },
+  {
+   "sample_id": "37ca52e7d630",
+   "rating": 0
+  },
+  {
+   "sample_id": "51bce1f5a2ab",
+   "rating": 0
+  },
+  {
+   "sample_id": "aa903f577060",
+   "rating": 0
+  },
+  {
+   "sample_id": "6aad6eca1969",
+   "rating": 0
+  },
+  {
+   "sample_id": "b48645988253",
+   "rating": 0
+  },
+  {
+   "sample_id": "05302be3db37",
+   "rating": 0
+  },
+  {
+   "sample_id": "9faebc0e610a",
+   "rating": 0
+  },
+  {
+   "sample_id": "32155f0424ec",
+   "rating": 1
+  },
+  {
+   "sample_id": "cb47e6eb9812",
+   "rating": 0
+  },
+  {
+   "sample_id": "e169e1f9948b",
+   "rating": 0
+  },
+  {
+   "sample_id": "e49d04087adc",
+   "rating": 0
+  },
+  {
+   "sample_id": "df8f0b63fb1a",
+   "rating": 0
+  },
+  {
+   "sample_id": "ae57a06fd5d7",
+   "rating": 0
+  },
+  {
+   "sample_id": "202dfe7f6657",
+   "rating": 0
+  },
+  {
+   "sample_id": "436a1a855282",
+   "rating": 0
+  },
+  {
+   "sample_id": "7fe649664040",
+   "rating": 0
+  },
+  {
+   "sample_id": "a9d9007c2af0",
+   "rating": 0
+  },
+  {
+   "sample_id": "b27d7a2fd787",
+   "rating": 0
+  },
+  {
+   "sample_id": "6fe6b881473d",
+   "rating": 0
+  },
+  {
+   "sample_id": "9879a0506b1f",
+   "rating": 0
+  },
+  {
+   "sample_id": "865c63caaed1",
+   "rating": 0
+  },
+  {
+   "sample_id": "07fc267e1658",
+   "rating": 0
+  },
+  {
+   "sample_id": "c976c9b21b46",
+   "rating": 0
+  },
+  {
+   "sample_id": "d4e74f27956c",
+   "rating": 0
+  },
+  {
+   "sample_id": "cb938a5fbcf0",
+   "rating": 0
+  },
+  {
+   "sample_id": "862e60c87750",
+   "rating": 0
+  },
+  {
+   "sample_id": "bce537220512",
+   "rating": 0
+  },
+  {
+   "sample_id": "3359fe7f83da",
+   "rating": 0
+  },
+  {
+   "sample_id": "7effb05aa889",
+   "rating": 0
+  },
+  {
+   "sample_id": "d5721bc52634",
+   "rating": 0
+  },
+  {
+   "sample_id": "f61b48a2210d",
+   "rating": 0
+  },
+  {
+   "sample_id": "34b3db73a5bb",
+   "rating": 0
+  },
+  {
+   "sample_id": "df8ec4caa5d2",
+   "rating": 0
+  },
+  {
+   "sample_id": "c8065bd8ace9",
+   "rating": 0
+  },
+  {
+   "sample_id": "489b0d396f2b",
+   "rating": 0
+  },
+  {
+   "sample_id": "fdf000db2de8",
+   "rating": 0
+  },
+  {
+   "sample_id": "0e06986e5c4c",
+   "rating": 0
+  },
+  {
+   "sample_id": "bdea8058812a",
+   "rating": 0
+  },
+  {
+   "sample_id": "a11766a71253",
+   "rating": 0
+  },
+  {
+   "sample_id": "ca97b48e60f8",
+   "rating": 0
+  },
+  {
+   "sample_id": "be750375f226",
+   "rating": 0
+  },
+  {
+   "sample_id": "ecc233e182df",
+   "rating": 0
+  },
+  {
+   "sample_id": "b04910476bb6",
+   "rating": 0
+  },
+  {
+   "sample_id": "88447a1bf6a1",
+   "rating": 0
+  },
+  {
+   "sample_id": "3857001b3ffd",
+   "rating": 0
+  },
+  {
+   "sample_id": "956a19a2053e",
+   "rating": 0
+  },
+  {
+   "sample_id": "f40459b58aea",
+   "rating": 0
+  },
+  {
+   "sample_id": "f7707ab13f11",
+   "rating": 0
+  },
+  {
+   "sample_id": "8a4c69a58538",
+   "rating": 0
+  },
+  {
+   "sample_id": "74e6dae00f10",
+   "rating": 0
+  },
+  {
+   "sample_id": "9159d8fd74bb",
+   "rating": 0
+  },
+  {
+   "sample_id": "e1673ea0177c",
+   "rating": 0
+  },
+  {
+   "sample_id": "fb0a89e2053a",
+   "rating": 0
+  },
+  {
+   "sample_id": "456a2b3d287f",
+   "rating": 0
+  },
+  {
+   "sample_id": "76355917db78",
+   "rating": 0
+  },
+  {
+   "sample_id": "335828f510ce",
+   "rating": 0
+  },
+  {
+   "sample_id": "f74648c15caa",
+   "rating": 0
+  },
+  {
+   "sample_id": "8f52c4c54588",
+   "rating": 0
+  },
+  {
+   "sample_id": "bde33ace42b0",
+   "rating": 0
+  },
+  {
+   "sample_id": "3ccaa7d4883e",
+   "rating": 0
+  },
+  {
+   "sample_id": "3d0d77504efb",
+   "rating": 0
+  },
+  {
+   "sample_id": "c099c766d8b8",
+   "rating": 0
+  },
+  {
+   "sample_id": "673743645b37",
+   "rating": 0
+  },
+  {
+   "sample_id": "3b7787fd35ad",
+   "rating": 0
+  },
+  {
+   "sample_id": "7be559a63599",
+   "rating": 0
+  },
+  {
+   "sample_id": "b613af029daa",
+   "rating": 0
+  },
+  {
+   "sample_id": "9112d3e1d292",
+   "rating": 0
+  },
+  {
+   "sample_id": "36cf30feecec",
+   "rating": 0
+  },
+  {
+   "sample_id": "a266818cec26",
+   "rating": 0
+  },
+  {
+   "sample_id": "59dc0d7e7ed1",
+   "rating": 0
+  },
+  {
+   "sample_id": "5bd230842b40",
+   "rating": 0
+  },
+  {
+   "sample_id": "7a88d3e6c36a",
+   "rating": 0
+  },
+  {
+   "sample_id": "c652129c6db7",
+   "rating": 0
+  },
+  {
+   "sample_id": "ffb2ed445d3b",
+   "rating": 0
+  },
+  {
+   "sample_id": "5df585d10985",
+   "rating": 0
+  },
+  {
+   "sample_id": "e438d832048d",
+   "rating": 0
+  },
+  {
+   "sample_id": "71c5d6a09914",
+   "rating": 0
+  },
+  {
+   "sample_id": "3a7ad8803d28",
+   "rating": 0
+  },
+  {
+   "sample_id": "18bcbc31d768",
+   "rating": 0
+  },
+  {
+   "sample_id": "c1b74cb30b46",
+   "rating": 0
+  },
+  {
+   "sample_id": "5e3a95b28900",
+   "rating": 0
+  },
+  {
+   "sample_id": "7c8766ac0ab1",
+   "rating": 0
+  },
+  {
+   "sample_id": "15ff61ae0093",
+   "rating": 0
+  },
+  {
+   "sample_id": "99fe9fc5c8bd",
+   "rating": 0
+  },
+  {
+   "sample_id": "85d5cc72873c",
+   "rating": 0
+  },
+  {
+   "sample_id": "0ddfe2a07a5b",
+   "rating": 0
+  },
+  {
+   "sample_id": "3fb3ff01b9f4",
+   "rating": 0
+  },
+  {
+   "sample_id": "da63b6e384e4",
+   "rating": 0
+  },
+  {
+   "sample_id": "a60d2eb40833",
+   "rating": 0
+  },
+  {
+   "sample_id": "9045544b08df",
+   "rating": 0
+  },
+  {
+   "sample_id": "1aa49f10fd4e",
+   "rating": 0
+  },
+  {
+   "sample_id": "5ad43ef11615",
+   "rating": 0
+  },
+  {
+   "sample_id": "de4a23563853",
+   "rating": 0
+  },
+  {
+   "sample_id": "3237c154da2a",
+   "rating": 0
+  },
+  {
+   "sample_id": "c60fcef78ab7",
+   "rating": 0
+  },
+  {
+   "sample_id": "d674a6c3212e",
+   "rating": 0
+  },
+  {
+   "sample_id": "53e2871c2e34",
+   "rating": 0
+  },
+  {
+   "sample_id": "931e860006ad",
+   "rating": 0
+  },
+  {
+   "sample_id": "7ba6c4231955",
+   "rating": 0
+  },
+  {
+   "sample_id": "1cd48aa82f16",
+   "rating": 0
+  },
+  {
+   "sample_id": "95e7a479190a",
+   "rating": 0
+  },
+  {
+   "sample_id": "e0b7ab524f1d",
+   "rating": 0
+  },
+  {
+   "sample_id": "3494bc17af45",
+   "rating": 0
+  },
+  {
+   "sample_id": "6cc4e7f9c35b",
+   "rating": 0
+  },
+  {
+   "sample_id": "0df241bf58b9",
+   "rating": 0
+  },
+  {
+   "sample_id": "60d11bb7c394",
+   "rating": 0
+  },
+  {
+   "sample_id": "e2222fbc6317",
+   "rating": 0
+  },
+  {
+   "sample_id": "133961852800",
+   "rating": 0
+  },
+  {
+   "sample_id": "92993395d3b0",
+   "rating": 0
+  },
+  {
+   "sample_id": "94a6381b77df",
+   "rating": 0
+  },
+  {
+   "sample_id": "40ade5944814",
+   "rating": 0
+  },
+  {
+   "sample_id": "a9717577d2ef",
+   "rating": 0
+  },
+  {
+   "sample_id": "1d72871d5a47",
+   "rating": 0
+  },
+  {
+   "sample_id": "1aa73d9bc398",
+   "rating": 0
+  },
+  {
+   "sample_id": "0c6105340f13",
+   "rating": 0
+  },
+  {
+   "sample_id": "7f6c27ca1456",
+   "rating": 0
+  },
+  {
+   "sample_id": "4e7cb0236ad0",
+   "rating": 0
+  },
+  {
+   "sample_id": "0f8d3762199a",
+   "rating": 0
+  },
+  {
+   "sample_id": "6eaf016bf757",
+   "rating": 0
+  },
+  {
+   "sample_id": "b9da9f696d87",
+   "rating": 0
+  },
+  {
+   "sample_id": "d65ffd668f86",
+   "rating": 0
+  },
+  {
+   "sample_id": "9ed817326896",
+   "rating": 0
+  },
+  {
+   "sample_id": "993b0342dbc5",
+   "rating": 0
+  },
+  {
+   "sample_id": "1b98215d72dc",
+   "rating": 0
+  },
+  {
+   "sample_id": "5e22f3b7944f",
+   "rating": 0
+  },
+  {
+   "sample_id": "48b58cf7c5dc",
+   "rating": 0
+  },
+  {
+   "sample_id": "4bd76e64fcce",
+   "rating": 0
+  },
+  {
+   "sample_id": "e8e5ca03ddae",
+   "rating": 0
+  },
+  {
+   "sample_id": "bd8cc22932e4",
+   "rating": 0
+  },
+  {
+   "sample_id": "37dab70cb9e2",
+   "rating": 0
+  },
+  {
+   "sample_id": "ddb75676e3d7",
+   "rating": 0
+  },
+  {
+   "sample_id": "01ff8541ef31",
+   "rating": 0
+  },
+  {
+   "sample_id": "8ff0fe7ff433",
+   "rating": 0
+  },
+  {
+   "sample_id": "743e6c808b10",
+   "rating": 0
+  },
+  {
+   "sample_id": "3fa379c753ea",
+   "rating": 0
+  },
+  {
+   "sample_id": "14bb0a7fcc83",
+   "rating": 0
+  },
+  {
+   "sample_id": "ac65d53402e9",
+   "rating": 0
+  },
+  {
+   "sample_id": "50701283a0ae",
+   "rating": 0
+  },
+  {
+   "sample_id": "5210e924430a",
+   "rating": 0
+  },
+  {
+   "sample_id": "04825fbe60db",
+   "rating": 0
+  },
+  {
+   "sample_id": "ed16abbd76e8",
+   "rating": 0
+  },
+  {
+   "sample_id": "fa3d524047ca",
+   "rating": 0
+  },
+  {
+   "sample_id": "c17c244f6a0a",
+   "rating": 0
+  },
+  {
+   "sample_id": "c214feeae5dc",
+   "rating": 0
+  },
+  {
+   "sample_id": "6d1117c6752d",
+   "rating": 0
+  },
+  {
+   "sample_id": "76c384cc444c",
+   "rating": 0
+  },
+  {
+   "sample_id": "b3928a06941d",
+   "rating": 0
+  },
+  {
+   "sample_id": "ad1f3f31ca1b",
+   "rating": 0
+  },
+  {
+   "sample_id": "fc03ce563ea4",
+   "rating": 0
+  },
+  {
+   "sample_id": "0d9ba9ff10c2",
+   "rating": 0
+  },
+  {
+   "sample_id": "65194e65ccd8",
+   "rating": 0
+  },
+  {
+   "sample_id": "41e3d744993e",
+   "rating": 0
+  },
+  {
+   "sample_id": "e4351fbebe15",
+   "rating": 0
+  },
+  {
+   "sample_id": "e86a4b8aefaf",
+   "rating": 0
+  },
+  {
+   "sample_id": "103760333e0b",
+   "rating": 0
+  },
+  {
+   "sample_id": "cf6ea9921832",
+   "rating": 0
+  },
+  {
+   "sample_id": "610be27cbc6b",
+   "rating": 0
+  },
+  {
+   "sample_id": "147d6797ef2e",
+   "rating": 0
+  },
+  {
+   "sample_id": "82310c61dcb7",
+   "rating": 0
+  },
+  {
+   "sample_id": "9f90fd9a010f",
+   "rating": 0
+  },
+  {
+   "sample_id": "eb19752a9cba",
+   "rating": 0
+  },
+  {
+   "sample_id": "c26dd774e2c5",
+   "rating": 0
+  },
+  {
+   "sample_id": "5dbb1f2e5158",
+   "rating": 0
+  },
+  {
+   "sample_id": "099f678e6be6",
+   "rating": 0
+  },
+  {
+   "sample_id": "4cd375197fb7",
+   "rating": 0
+  },
+  {
+   "sample_id": "d1a587091ab7",
+   "rating": 0
+  },
+  {
+   "sample_id": "f5ea5f960c7c",
+   "rating": 0
+  },
+  {
+   "sample_id": "b73a6d33c098",
+   "rating": 0
+  },
+  {
+   "sample_id": "ed8eb6fe23d0",
+   "rating": 0
+  },
+  {
+   "sample_id": "ac90b702f644",
+   "rating": 0
+  }
+ ]
+}

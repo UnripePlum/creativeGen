@@ -1,0 +1,20 @@
+# Round 39 candidates (2026-12-02): the three most reliable animals (dalmatian, harlequin great dane, spotted
+# piglets; round 38 passed 5 of 6) on new bright grounds. AI-proposed, PENDING TEAM APPROVAL.
+dalmatians_petals:
+  prompt: "close-up of dalmatian puppies lying together on a ground covered with white cherry blossom petals, highly detailed photo, sharp focus"
+  name: "puppies on petals"
+harlequin_pebbles:
+  prompt: "close view of harlequin great dane puppies lying together on a beach of pale white pebbles, highly detailed photo, sharp focus"
+  name: "great dane puppies on pebbles"
+piglets_frost:
+  prompt: "close-up of black and white spotted piglets huddled together on white frosty grass, highly detailed photo, sharp focus"
+  name: "piglets on frost"
+harlequin_daisies:
+  prompt: "close-up of harlequin great dane puppies lying together in a meadow of white daisies, highly detailed photo, sharp focus"
+  name: "great dane puppies among daisies"
+piglets_rug:
+  prompt: "close-up of black and white spotted piglets sleeping together on a white sheepskin rug, highly detailed photo, sharp focus"
+  name: "piglets on a rug"
+dalmatians_frost:
+  prompt: "close-up of dalmatian puppies huddled together on white frosty grass, highly detailed photo, sharp focus"
+  name: "puppies on frost"

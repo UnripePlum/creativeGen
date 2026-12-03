@@ -1,0 +1,20 @@
+# Round 42 candidates (2026-12-02): more spotted objects and spotted flowers on bright textured grounds
+# (round 41: cowrie shells, quail eggs, jasper stones passed; spotted orchids borderline). AI-proposed, PENDING TEAM APPROVAL.
+tiger_lilies_white:
+  prompt: "close-up of a dense cluster of white lilies with dark speckled petals, highly detailed photo, sharp focus"
+  name: "speckled lilies"
+white_alstroemeria:
+  prompt: "close-up of a dense bunch of white alstroemeria flowers with dark streaks and speckles, highly detailed photo, sharp focus"
+  name: "speckled alstroemeria"
+quail_eggs_snow:
+  prompt: "close-up of a pile of speckled quail eggs with black spots lying in fresh snow, highly detailed photo, sharp focus"
+  name: "quail eggs in snow"
+cowrie_linen:
+  prompt: "close-up of a heap of white cowrie shells with black spots on white linen, highly detailed photo, sharp focus"
+  name: "spotted shells on linen"
+speckled_pebbles_snow:
+  prompt: "close-up of a heap of white pebbles with black speckles lying in fresh snow, highly detailed photo, sharp focus"
+  name: "speckled pebbles in snow"
+speckled_ceramics:
+  prompt: "close-up of a stack of white speckled ceramic cups and bowls with black dots on white linen, highly detailed photo, sharp focus"
+  name: "speckled ceramics"

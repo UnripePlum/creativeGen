@@ -1,0 +1,20 @@
+# Round 36 candidates (2026-12-01): more passed animals on bright plain grounds (rounds 34-35 passed 8 of 12
+# with this recipe). AI-proposed, PENDING TEAM APPROVAL.
+piglets_linen:
+  prompt: "close-up of black and white spotted piglets sleeping together on white linen sheets, highly detailed photo, sharp focus"
+  name: "piglets on linen"
+calves_beach:
+  prompt: "close view of black and white holstein calves lying together on a pale sandy beach, highly detailed photo, sharp focus"
+  name: "calves on a beach"
+terriers_snow:
+  prompt: "close-up of black and white boston terrier puppies huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "terriers in snow"
+foals_beach:
+  prompt: "close view of black and white pinto foals lying together on a pale sandy beach, highly detailed photo, sharp focus"
+  name: "foals on a beach"
+cats_snow:
+  prompt: "close-up of black and white tuxedo cats huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "cats in snow"
+dalmatians_rug:
+  prompt: "close-up of dalmatian puppies sleeping together on a white sheepskin rug, highly detailed photo, sharp focus"
+  name: "puppies on a rug"

@@ -1,0 +1,21 @@
+# Round 17 candidates (2026-12-01): non-winter scenes where small light details break up the dark areas
+# (round 16: fallen leaves and blossoms passed; bare rocks on sand or surf failed).
+# AI-proposed, PENDING TEAM APPROVAL.
+cobblestone_leaves:
+  prompt: "top-down photo of a dark wet cobblestone street with scattered pale yellow fallen leaves, highly detailed, sharp focus"
+  name: "cobblestones with leaves"
+zen_garden:
+  prompt: "top-down photo of a japanese zen garden with dark mossy rocks and raked white gravel, highly detailed, sharp focus"
+  name: "a zen garden"
+lava_lichen:
+  prompt: "close-up of dark lava rocks covered with pale grey and white lichen and moss, iceland, highly detailed photo, sharp focus"
+  name: "lichen on lava rocks"
+lily_pond:
+  prompt: "top-down photo of a pond with dark green lily pads and white water lilies on pale bright water, highly detailed, sharp focus"
+  name: "a lily pond"
+wildflower_rocks:
+  prompt: "dark rocks in a meadow covered with dense small white wildflowers, highly detailed photo, sharp focus"
+  name: "rocks among wildflowers"
+wheat_trees:
+  prompt: "aerial view of clusters of dark green trees in a pale golden wheat field in summer, highly detailed photo, sharp focus"
+  name: "trees in a wheat field"

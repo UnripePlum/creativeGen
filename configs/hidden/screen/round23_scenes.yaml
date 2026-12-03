@@ -1,0 +1,21 @@
+# Round 23 candidates (2026-12-01): more frame-filling piles of animals with irregular dark patches or spots
+# (round 22: dalmatian and husky puppies passed 4/4; irregular natural markings bury the letters best).
+# AI-proposed, PENDING TEAM APPROVAL.
+guinea_pigs:
+  prompt: "close-up of a group of black and white guinea pigs huddled together, highly detailed photo, sharp focus"
+  name: "guinea pigs"
+lambs_pile:
+  prompt: "close-up of a pile of sleeping white lambs with black faces, highly detailed photo, sharp focus"
+  name: "sleeping lambs"
+spotted_piglets:
+  prompt: "close-up of a litter of black and white spotted piglets sleeping together in straw, highly detailed photo, sharp focus"
+  name: "spotted piglets"
+snow_leopard_cubs:
+  prompt: "close-up of snow leopard cubs cuddled together, highly detailed photo, sharp focus"
+  name: "snow leopard cubs"
+shih_tzu_puppies:
+  prompt: "close-up of a pile of black and white shih tzu puppies, highly detailed photo, sharp focus"
+  name: "fluffy puppies"
+holstein_calves:
+  prompt: "close-up of black and white holstein calves lying together in straw, highly detailed photo, sharp focus"
+  name: "calves in straw"

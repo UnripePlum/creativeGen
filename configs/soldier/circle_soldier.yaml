@@ -1,0 +1,29 @@
+# Circle sketch -> a soldier at each circle (2026-12-02). Round 4: per-circle regions, small circles use
+# soldier_far, backdrop = scene mean colour (best of rounds 1-3). Prompts and scenes AI-proposed,
+# PENDING TEAM APPROVAL. Layout "none" has no circles: the soldier prompt alone over the whole picture,
+# to see how base SDXL draws a South Korean soldier before deciding on a LoRA.
+seed: 0
+
+experiment:
+  stage: circle_soldier_r4
+  output_subdir: soldier/r4
+  seeds: [0, 1, 2, 3]
+  feather_frac: 0.02                 # mask edge blur, fraction of the image side
+  sample: {steps: 40, guidance_scale: 7.5, region_frac: 0.6, boot_frac: 0.2, backdrop: scene_mean}
+  far_below_r: 0.15                  # circles smaller than this use prompts.soldier_far
+  prompts:
+    soldier: "full body photo of a South Korean army soldier in digital camouflage uniform and combat helmet, standing, highly detailed photo, sharp focus"
+    soldier_far: "a small distant full body South Korean army soldier in digital camouflage uniform standing far away, wide shot, highly detailed photo"
+    joint: "{scene}, with soldiers standing, highly detailed photo, sharp focus"
+    negative_soldier: "text, watermark, blurry, deformed, cartoon, cropped, multiple people, close-up, portrait, face only"
+    negative_scene: "soldier, person, people, man, human, text, watermark, blurry, cartoon"
+  scenes:
+    snow_forest:
+      prompt: "a snowy pine forest in winter, highly detailed photo, sharp focus"
+    grass_hill:
+      prompt: "a grassy hill under a clear sky, highly detailed photo, sharp focus"
+  layouts:
+    one_center: {circles: [{cx: 0.5, cy: 0.55, r: 0.3}]}
+    one_small_left: {circles: [{cx: 0.25, cy: 0.6, r: 0.12}]}
+    three_sketch: {png: configs/soldier/sketches/three.png}
+  report: {view_px: 256}

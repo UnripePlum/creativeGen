@@ -1,0 +1,91 @@
+# Stage-3 round 3. Arm D: draft (free SDXL drawing) -> parse regions -> match to a shadow family -> assemble.
+# Arm T: v2 constrained sampling (V2) + far-ink penalty + crisp ink assembly.
+#   drafts:   python -m shadowgen.gpu_guard -- python scripts/drafts_v3.py --exp configs/spikes/drawing_v3.yaml [--template-check]
+#   matching: python scripts/match_v3.py --exp configs/spikes/drawing_v3.yaml           (CPU)
+#   arm T:    python -m shadowgen.gpu_guard -- python scripts/spike_drawing_v2.py --exp configs/spikes/drawing_v3_armT.yaml
+
+experiment:
+  output_dir: outputs/spikes/drawing_v3
+
+  drafts:
+    stage: drawing_v3_draft
+    steps: 30
+    guidance_scale: 7.5
+    templates:                       # {subject} is bound per draft
+      coloring: "a toddler coloring page of {subject}, one cute cartoon animal, bold uniform black outline, big simple rounded shapes, dot eyes, pure white background, no shading"
+      sticker: "simple black and white line art icon of {subject}, single animal, thick even black outline, rounded chunky shapes, small dot eyes, flat white fill, plain white background"
+      doodle: "cute minimalist doodle of {subject}, one animal, thick smooth black marker outline, simple big round body, dot eyes, white paper, clean lineart for kids"
+    negative: "photo, shading, hatching, gray, grey, colour, color, gradient, background, scenery, text, letters, frame, border, several animals, crowd, texture, realistic"
+    template_check:
+      subjects: [an elephant, a fish, a bird, a dachshund dog]   # 4 images per template, seed below
+      seeds: [0]
+    # Template check (2026-11-19, 3 templates x 4 subjects, seed 0, looked at by eye): "coloring" had the
+    # cleanest closed outlines and whitest background; "sticker" filled large black areas and a gray
+    # vignette; "doodle" had tinted backgrounds. All three added clutter, hence negative_extra.
+    template: coloring
+    negative_extra: "plants, flowers, clouds, bubbles, scattered dots, circle frame, vignette, ground"
+    subjects: [an elephant, a penguin, a fish, a bird, a dachshund dog, a seal, a whale, a cat,
+               a mouse, a turtle, a snail, a duck]
+    seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+
+  families:                          # primitive shadow families (scene.family contract), built if absent
+    out_subdir: families
+    canvas_px: 512
+    point_spacing: 0.02
+    point_radius_frac: 0.75
+    shapes:
+      sphere: {spec: {kind: sphere, radius: 0.5}, px_per_world: 50,
+               elevations_deg: [15, 20, 25, 30, 40, 50], yaws_deg: [0]}           # axisymmetric
+      bottle: {spec: {kind: bottle, body_radius: 0.3, body_height: 0.9, shoulder_height: 0.25,
+                      neck_radius: 0.1, neck_height: 0.45}, px_per_world: 36,
+               elevations_deg: [15, 20, 25, 30, 40, 50], yaws_deg: [0]}           # axisymmetric
+      mug: {spec: {kind: mug, radius: 0.4, height: 0.9, handle_major_radius: 0.22,
+                   handle_minor_radius: 0.05, handle_height_frac: 0.5}, px_per_world: 56,
+            elevations_deg: [15, 20, 30, 45], yaws_deg: [0, 45, 90, 135, 180, 225, 270, 315]}
+    extra_glob: "outputs/spikes/object_sds/*/shadow_family"   # spike-object families, used if present
+    only: null                       # null = all; else a list of family names, e.g. [gaussians:teacup_sds_v3]
+
+  match:
+    stage: drawing_v3_match
+    out_subdir: match
+    match_px: 128                    # masks for fitting
+    parse:
+      parse_px: 256
+      ink_threshold: 0.45            # luminance below this is ink
+      ink_share: 0.2                 # parse cell is ink if this share of its pixels is ink
+      border_band_px: 3
+      closing_radii: [1, 2, 3, 4]    # gap radii (parse px)
+      region_grow_px: 1
+      min_region_share: 0.08         # of the silhouette
+      animal_min_share: 0.1          # silhouette components above this share count as animals
+      dedupe_iou: 0.9
+      boundary_band_px: 2            # parse-px band around a region edge = boundary strokes
+    fit:
+      keep_top: 6
+      rounds: 8
+      samples: 48
+      step_theta: 0.2
+      step_log_scale: 0.12
+      step_shift: 0.08
+      shrink: 0.7
+      seeds: [0]
+    score: {w_cover: 1.0, w_tail: 0.15, w_share: 0.1}
+    assemble_top_global: 24
+
+  crisp_ink: {strong: 0.3, weak: 0.55, min_area_px: 40}
+
+  assemble:
+    pad_frac: 0.8
+    margin_frac: 0.06
+    out_px: 1024
+    shadow_gray: 0.62
+    object_rgb: [0.80, 0.42, 0.30]
+    boundary_band_px: 9              # full-res band around the region edge removed from the ink
+    footprint_guard_px: 4
+    outline_px: 5
+    region_rgb: [0.85, 0.1, 0.1]
+    shadow_rgb: [0.1, 0.3, 0.9]
+    region_tint: 0.35                # draft sheet: red tint strength over the region
+
+  report:
+    thumb_px: 300

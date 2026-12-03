@@ -1,0 +1,19 @@
+# Shadow family of a trained Gaussian object, in the scene.family format.
+# Run: python scripts/render_shadow_family.py --exp configs/spikes/object_family.yaml experiment.source_run=...
+seed: 0
+
+experiment:
+  stage: object_shadow_family
+  source_run: outputs/spikes/object_sds/teacup_sds_v3   # checkpoint.pt inside; output goes to <source_run>/shadow_family
+  output_dirname: shadow_family
+  contact: {opacity_threshold: 0.5, band: 0.05}
+  family:
+    canvas_px: 512
+    extent: 8.0                     # world units; px_per_world = canvas_px / extent
+    light_azimuth_deg: 180          # light from -x: the shadow falls towards +x (image right)
+    elevations: {start: 15, stop: 50, count: 6}
+    yaws: {count: 12}               # 0, 30, ..., 330 degrees, counter-clockwise seen from above
+  preview:
+    paper_rgb: [1.0, 1.0, 1.0]
+    darkness: 0.6
+    tile_px: 128

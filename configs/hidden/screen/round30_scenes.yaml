@@ -1,0 +1,20 @@
+# Round 30 candidates (2026-12-01): new animal species with large irregular black-and-white patches,
+# huddled close (the most productive line; round 29 snowy buildings all failed). AI-proposed, PENDING TEAM APPROVAL.
+ruffed_lemurs:
+  prompt: "close-up of a group of black and white ruffed lemurs huddled together on a branch, highly detailed photo, sharp focus"
+  name: "lemurs huddled"
+colobus_monkeys:
+  prompt: "close-up of a family of black and white colobus monkeys huddled together, highly detailed photo, sharp focus"
+  name: "colobus monkeys"
+skunk_family:
+  prompt: "close-up of a family of baby skunks curled up together in a burrow, highly detailed photo, sharp focus"
+  name: "baby skunks"
+adelie_penguins:
+  prompt: "close view of a crowded group of adelie penguins on a rocky shore, highly detailed photo, sharp focus"
+  name: "adelie penguins"
+lop_bunnies:
+  prompt: "close-up of black and white lop-eared bunnies huddled in a basket, highly detailed photo, sharp focus"
+  name: "bunnies in a basket"
+appaloosa_horses:
+  prompt: "close view of a group of black and white spotted appaloosa horses standing together, highly detailed photo, sharp focus"
+  name: "spotted horses"

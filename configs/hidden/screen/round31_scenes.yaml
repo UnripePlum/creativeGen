@@ -1,0 +1,20 @@
+# Round 31 candidates (2026-12-01): back to the passing patterns with small elements spread evenly over the
+# whole frame (round 29: one big building or water body in the center failed). AI-proposed, PENDING TEAM APPROVAL.
+hutong_snow:
+  prompt: "top-down aerial view of a dense old chinese hutong neighborhood of grey tiled roofs in light snow, filling the whole frame, highly detailed photo, sharp focus"
+  name: "a snowy hutong"
+hillside_village_fog:
+  prompt: "aerial view of a dense hillside village of small dark stone houses in white fog, filling the whole frame, highly detailed photo, sharp focus"
+  name: "a village in fog"
+pinecones_snow:
+  prompt: "top-down photo of many dark pine cones scattered densely on fresh snow, highly detailed, sharp focus"
+  name: "pine cones on snow"
+mussel_bed:
+  prompt: "top-down photo of a dense bed of dark mussels and white barnacles at low tide, highly detailed, sharp focus"
+  name: "a mussel bed"
+moss_petals:
+  prompt: "top-down photo of dark mossy stones covered with fallen white petals on a forest floor, highly detailed, sharp focus"
+  name: "petals on mossy stones"
+sheep_snow_road:
+  prompt: "aerial view of a dense flock of white and black sheep crossing a snowy road, highly detailed photo, sharp focus"
+  name: "sheep on a snowy road"

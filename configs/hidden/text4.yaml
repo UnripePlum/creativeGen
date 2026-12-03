@@ -1,0 +1,25 @@
+# Hidden text, round 4 (2026-11-30). Spike 3: the word reads in the thumbnail but at full size it is
+# painted in (dark trees spelling KAIST) and the 0.1/0.9 pull bleaches the picture. Here: bold letters,
+# lower contrast, target kept at the picture's own mean brightness. Run:
+#   python -m shadowgen.gpu_guard -- python scripts/hidden_image.py --exp configs/hidden/text4.yaml
+seed: 0
+
+experiment:
+  stage: hidden_text4
+  output_subdir: hidden/text4
+  seeds: [0, 1]
+  negative: "text, letters, watermark, signature, frame, border, blurry, low quality, deformed, cartoon, pattern, tiles"
+  # Prompts and patterns: AI-proposed, PENDING TEAM APPROVAL.
+  prompts:
+    snow_forest: "aerial view of a snowy pine forest with clearings and a frozen river, winter morning, highly detailed photo"
+    coast: "aerial view of a rocky coastline with turquoise waves, white foam and sandy beach, highly detailed photo"
+    autumn: "aerial view of a dense autumn forest with orange, red and dark green trees, highly detailed photo"
+    farmland: "aerial view of patchwork farmland with dark ploughed fields, green crops and hedgerows, highly detailed photo"
+  patterns:
+    kaist: {kind: text, text: "KAIST", height_frac: 0.4, bold: 0.06}
+  guides:
+    c40_s50: {sigma_frac: 0.015, dark: 0.3, light: 0.7, strength: 1.0, keep_mean: 1.0, stop_frac: 0.5}
+    c40_s60: {sigma_frac: 0.015, dark: 0.3, light: 0.7, strength: 1.0, keep_mean: 1.0, stop_frac: 0.6}
+    c60_s50: {sigma_frac: 0.015, dark: 0.2, light: 0.8, strength: 1.0, keep_mean: 1.0, stop_frac: 0.5}
+  sample: {steps: 40, guidance_scale: 7.5, stop_frac: 0.5}
+  report: {thumb_px: 96, view_px: 384}

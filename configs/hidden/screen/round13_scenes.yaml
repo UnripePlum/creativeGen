@@ -1,0 +1,20 @@
+# Round 13 candidates (2026-12-01): interiors and close-ups (round 12: ice cave and firewood passed).
+# AI-proposed, PENDING TEAM APPROVAL.
+sea_cave:
+  prompt: "inside a dark rocky sea cave looking out at a bright misty sea, highly detailed photo, sharp focus"
+  name: "a sea cave"
+library:
+  prompt: "interior of an old library with dark wooden bookshelves and pale bright tall windows, highly detailed photo, sharp focus"
+  name: "an old library"
+underwater_rocks:
+  prompt: "underwater photo of dark rocks and reef in pale bright blue water with sun rays, highly detailed, sharp focus"
+  name: "underwater rocks"
+stone_wall:
+  prompt: "close-up of an old dry stone wall made of dark and pale irregular stones, highly detailed photo, sharp focus"
+  name: "a stone wall"
+frozen_shore:
+  prompt: "dark coastal rocks covered with white ice and frozen sea spray in winter, highly detailed photo, sharp focus"
+  name: "icy rocks on a shore"
+bread_loaves:
+  prompt: "close-up of rustic bread loaves with dark crusts dusted with white flour on a pale table, highly detailed photo, sharp focus"
+  name: "bread loaves"

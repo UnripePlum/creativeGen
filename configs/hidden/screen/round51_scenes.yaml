@@ -1,0 +1,20 @@
+# Round 51 candidates (2026-12-02): the four stable animals (dalmatian, harlequin, spotted piglets, harbor seals)
+# on bright grounds not yet paired with them (round 50 new species all failed). AI-proposed, PENDING TEAM APPROVAL.
+seals_straw:
+  prompt: "close view of spotted harbor seal pups lying close together on pale golden straw, highly detailed photo, sharp focus"
+  name: "seal pups on straw"
+seals_duvet:
+  prompt: "close-up of spotted harbor seal pups sleeping together on a fluffy white duvet, highly detailed photo, sharp focus"
+  name: "seal pups on a duvet"
+seals_rug:
+  prompt: "close-up of spotted harbor seal pups sleeping together on a white sheepskin rug, highly detailed photo, sharp focus"
+  name: "seal pups on a rug"
+dalmatians_dunes:
+  prompt: "close view of dalmatian puppies lying close together on pale white sand dunes, highly detailed photo, sharp focus"
+  name: "puppies on dunes"
+grey_seals_pebbles:
+  prompt: "close view of spotted grey seals lying close together on a beach of pale white pebbles, highly detailed photo, sharp focus"
+  name: "grey seals on pebbles"
+harlequin_linen_close:
+  prompt: "close-up of a pile of harlequin great dane puppies filling the frame on white linen, highly detailed photo, sharp focus"
+  name: "great dane puppy pile"

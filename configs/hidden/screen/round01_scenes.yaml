@@ -1,0 +1,20 @@
+# Round 1 candidates (2026-12-01): large connected textured dark masses on a light ground, or the reverse.
+# AI-proposed, PENDING TEAM APPROVAL.
+glacier_crevasses:
+  prompt: "aerial view of a white glacier with deep dark blue crevasses, highly detailed photo, sharp focus"
+  name: "a glacier with crevasses"
+braided_river:
+  prompt: "aerial view of a braided glacial river with dark winding channels on pale gravel, highly detailed photo, sharp focus"
+  name: "a braided river"
+black_sand_beach:
+  prompt: "aerial view of a black sand beach with white surf foam and waves, iceland, highly detailed photo, sharp focus"
+  name: "a black sand beach with surf"
+snowy_ridges:
+  prompt: "aerial view of a snowy mountain range with dark rocky ridges and couloirs, highly detailed photo, sharp focus"
+  name: "a snowy mountain range"
+frozen_lake:
+  prompt: "aerial view of a frozen lake with white snow-covered ice, dark cracks and patches of open dark water, highly detailed photo, sharp focus"
+  name: "a frozen lake"
+mangrove:
+  prompt: "aerial view of a dense dark green mangrove forest with winding pale sandy water channels, highly detailed photo, sharp focus"
+  name: "a mangrove forest"

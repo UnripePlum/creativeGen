@@ -1,0 +1,28 @@
+# Endless zoom (2026-11-30): SDXL samples all zoom levels jointly; the last level's centre is the first
+# level, so the zoom video loops forever. Run:
+#   python -m shadowgen.gpu_guard -- python scripts/zoom_loop.py --exp configs/zoom/loop.yaml
+seed: 0
+
+experiment:
+  stage: zoom_loop
+  output_subdir: zoom/loop                    # under paths.outputs
+  seeds: [0, 1]
+  # Prompt chains: AI-proposed, PENDING TEAM APPROVAL (write-up: LLM brainstorming). Level 0 = widest;
+  # each next level is the centre 1/factor of the previous one, the last one's centre is level 0 again.
+  style: ", storybook watercolor illustration, soft light, highly detailed"
+  negative: "text, watermark, signature, frame, border, blurry, low quality, deformed"
+  chains:
+    cabin_book:
+      - "a small wooden cabin in a snowy pine forest at dusk, warm light in the window"
+      - "a warm cabin window at night, a person reading a book by candlelight inside"
+      - "an open old book on a wooden table, a painting of a snowy forest on its page"
+      - "a painting of a snowy pine forest at dusk with a tiny wooden cabin far away in the center"
+  sample:
+    steps: 50
+    guidance_scale: 7.5
+    factor: 4
+    cyclic: true
+    weight: 0.5
+    stop_frac: 0.8
+    every: 1
+  video: {fps: 30, seconds_per_level: 3.0, size_px: 768, loops: 1}

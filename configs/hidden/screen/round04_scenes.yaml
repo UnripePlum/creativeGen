@@ -1,0 +1,20 @@
+# Round 4 candidates (2026-12-01): mist + thick vertical masses (round 3 best), plus one reverse
+# (light masses on a dark ground). AI-proposed, PENDING TEAM APPROVAL.
+halong_bay:
+  prompt: "aerial view of dark limestone karst islands rising from a calm sea in white morning mist, halong bay, highly detailed photo, sharp focus"
+  name: "karst islands in mist"
+monument_valley:
+  prompt: "aerial view of dark red sandstone buttes and mesas on a pale flat desert, monument valley, highly detailed photo, sharp focus"
+  name: "desert buttes"
+meteora:
+  prompt: "huge dark rock pillars with monasteries on top rising above white fog, meteora greece, highly detailed photo, sharp focus"
+  name: "rock pillars above fog"
+redwood_fog:
+  prompt: "giant dark redwood tree trunks in a white foggy forest, highly detailed photo, sharp focus"
+  name: "redwood trunks in fog"
+pagoda_mist:
+  prompt: "dark wooden pagoda roofs and temple towers rising above white morning mist on a mountain, highly detailed photo, sharp focus"
+  name: "temples above mist"
+chalk_cliffs:
+  prompt: "aerial view of white chalk cliffs and white rock stacks along a dark deep blue sea, highly detailed photo, sharp focus"
+  name: "white chalk cliffs by a dark sea"

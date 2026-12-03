@@ -1,0 +1,20 @@
+# Round 33 candidates (2026-12-01): top-down nature close-ups mixing snow, moss and lichen (rounds 15-17 passed
+# most of these); round 32 showed "filling the whole frame" makes a dark band. AI-proposed, PENDING TEAM APPROVAL.
+tundra_lichen_snow:
+  prompt: "top-down photo of dark tundra rocks with patches of snow and pale lichen, highly detailed, sharp focus"
+  name: "tundra rocks with snow"
+mossy_roots_snow:
+  prompt: "top-down photo of melting snow on a dark mossy forest floor with tree roots, highly detailed, sharp focus"
+  name: "snow on mossy roots"
+heather_snow:
+  prompt: "top-down photo of snow-dusted dark heather and rocks on a moor, highly detailed, sharp focus"
+  name: "snowy heather"
+frozen_creek_stones:
+  prompt: "top-down photo of a frozen creek with dark stones under white ice and snow, highly detailed, sharp focus"
+  name: "a frozen creek"
+boulder_field_snow:
+  prompt: "top-down photo of a dark volcanic boulder field with patches of fresh snow, highly detailed, sharp focus"
+  name: "boulders with snow"
+dalmatian_leaves:
+  prompt: "close-up of dalmatian puppies sleeping on a pile of pale autumn leaves, highly detailed photo, sharp focus"
+  name: "puppies on leaves"

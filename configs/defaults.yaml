@@ -1,0 +1,80 @@
+# Base configuration. Merge order: this file -> experiment file -> key=value CLI overrides.
+# Relative paths are resolved against the project root (SHADOWGEN_ROOT, set by scripts/env.sh).
+
+seed: 0
+device: cuda
+
+paths:
+  outputs: outputs
+  logs: outputs/logs
+  manifest: outputs/manifest.jsonl
+  locks: .locks
+
+gpu_guard:
+  lock_file: gpu.lock          # created under paths.locks
+  max_foreign_mib: 500         # wait while other processes hold more GPU memory than this
+  poll_interval_s: 30
+  max_wait_s: 0                # 0 = wait indefinitely
+
+disk:
+  reserve_gb: 3                # downloads abort if less than this would remain free
+
+models:
+  # The only generative models the course rules allow. The registry refuses anything else.
+  allowed_repos:
+    - stabilityai/stable-diffusion-xl-base-1.0
+    - Manojb/stable-diffusion-2-base
+
+  sdxl:
+    repo_id: stabilityai/stable-diffusion-xl-base-1.0
+    revision: 462165984030d82259a11f4367a4eed129e94a7b
+    resolution: 1024
+    files:
+      - model_index.json
+      - scheduler/scheduler_config.json
+      - tokenizer/merges.txt
+      - tokenizer/special_tokens_map.json
+      - tokenizer/tokenizer_config.json
+      - tokenizer/vocab.json
+      - tokenizer_2/merges.txt
+      - tokenizer_2/special_tokens_map.json
+      - tokenizer_2/tokenizer_config.json
+      - tokenizer_2/vocab.json
+      - text_encoder/config.json
+      - text_encoder/model.fp16.safetensors
+      - text_encoder_2/config.json
+      - text_encoder_2/model.fp16.safetensors
+      - unet/config.json
+      - unet/diffusion_pytorch_model.fp16.safetensors
+      - vae/config.json
+      - vae/diffusion_pytorch_model.safetensors      # fp32 VAE: the fp16 SDXL VAE overflows to NaN
+    components:
+      unet: {variant: fp16, dtype: float16}
+      vae: {variant: null, dtype: float32}
+      text_encoder: {variant: fp16, dtype: float16}
+      text_encoder_2: {variant: fp16, dtype: float16}
+
+  sd2:
+    repo_id: Manojb/stable-diffusion-2-base
+    revision: 64bf7b4f10eee35494b38d55c06c0c78cf8b44d0
+    resolution: 512
+    files:
+      - model_index.json
+      - scheduler/scheduler_config.json
+      - tokenizer/merges.txt
+      - tokenizer/special_tokens_map.json
+      - tokenizer/tokenizer_config.json
+      - tokenizer/vocab.json
+      - text_encoder/config.json
+      - text_encoder/model.fp16.safetensors
+      - unet/config.json
+      - unet/diffusion_pytorch_model.fp16.safetensors
+      - vae/config.json
+      - vae/diffusion_pytorch_model.fp16.safetensors
+    components:
+      unet: {variant: fp16, dtype: float16}
+      vae: {variant: fp16, dtype: float32}
+      text_encoder: {variant: fp16, dtype: float16}
+
+# Free-form section owned by each experiment file.
+experiment: {}

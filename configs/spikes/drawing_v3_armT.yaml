@@ -1,0 +1,82 @@
+# Stage-3 round 3, Arm T: v2 method V2 (fill_outline, projection every step) plus
+#   - far-ink penalty: ink on the paper fades out with distance from the shadow (drawing.allowance)
+#   - crisp ink in the final assembly (drawing.crisp_ink)
+# Run: python -m shadowgen.gpu_guard -- python scripts/spike_drawing_v2.py --exp configs/spikes/drawing_v3_armT.yaml
+# Copied from drawing_v2.yaml (left unchanged so the v2 smoke run stays reproducible).
+
+experiment:
+  stage: drawing_v3_armT             # manifest stage name
+  run_name: armT
+  output_dir: outputs/spikes/drawing_v3
+
+  scene:
+    canvas_px: 1024                  # must equal models.sdxl.resolution
+    point_spacing: 0.008             # grid pitch of the solid point sets (world units)
+    point_radius_frac: 1.5           # raster disk radius per point / pitch; 0.75 left holes in the bottle footprint
+                                     # when a pixel is about one pitch wide (round-3 Arm T bug)
+    light: {azimuth_deg: 35.0, elevation_deg: 20.0}   # low light -> long shadow (cot 20 = 2.75 x height)
+    framing:
+      target_shadow_frac: 0.2        # cast shadow (outside the object) / canvas area
+      margin_frac: 0.05              # free border on the object's corner sides
+      tie_sign: -1                   # object side on an axis the shadow does not move along
+    shapes:
+      sphere: {kind: sphere, radius: 0.5}
+      mug: {kind: mug, radius: 0.4, height: 0.9, handle_major_radius: 0.22,
+            handle_minor_radius: 0.05, handle_height_frac: 0.5}
+      bottle: {kind: bottle, body_radius: 0.3, body_height: 0.9, shoulder_height: 0.25,
+               neck_radius: 0.1, neck_height: 0.45}
+
+  pairs:
+    - {shape: mug, subject: an elephant}
+    - {shape: mug, subject: a penguin}
+    - {shape: sphere, subject: a fish}
+    - {shape: sphere, subject: a bird}
+    - {shape: bottle, subject: a dachshund dog}
+    - {shape: bottle, subject: a seal}
+  seeds: [0, 1, 2, 3, 4, 5, 6, 7]
+  run_methods: [T]
+
+  prompt:
+    positive: "minimalist doodle of {subject}, the body is one flat solid light gray silhouette shape, small black dot eyes, a few thin black pen lines for legs, tail and face, lots of blank white paper, simple cartoon, children's book illustration"
+    negative: "photo, realistic, 3d, shading, hatching, texture, gradient, colors, detailed, intricate, background, scenery, frame, border, text, signature, multiple animals, thick brush strokes"
+
+  sampler: {steps: 30, guidance_scale: 7.5}
+
+  palette:
+    paper: 1.0
+    shadow: 0.62                     # luminance of the paper under the shadow
+    object_rgb: [0.80, 0.42, 0.30]   # flat object stand-in, distinct from the gray shadow
+
+  ink:                               # ink = 1 - smoothstep(center -+ softness/2) on luminance
+    center: 0.3
+    softness_start: 0.4              # soft early (blurry predictions) ...
+    softness_end: 0.1                # ... hard late; center + softness/2 must stay below palette.shadow
+
+  bases:
+    fill: {kind: fill, outline_px: 0, outline_value: 0.0}
+    fill_outline: {kind: fill_outline, outline_px: 5, outline_value: 0.15}
+
+  resample: {count: 0, until_frac: 0.5}   # default for every method (off)
+
+  methods:
+    T:                               # V2 + far-ink penalty
+      base: fill_outline
+      init_strength: 0.95
+      projection: {start_frac: 0.0, stop_frac: 1.01, w_start: 0.0, w_end: 1.0}
+      blend: null
+      edge_band_px: 4
+      far_ink: {near_frac: 0.06, far_frac: 0.18, grid_px: 128, steps: 8}
+
+  crisp_ink: {strong: 0.3, weak: 0.55, min_area_px: 40}   # final assembly only
+
+  metric:
+    contour_px: 6                    # shadow outline stroke for the drawing-space concealment
+    contour_rgb: [0.0, 0.0, 0.0]
+  clip:
+    model: ViT-L-14-quickgelu        # OpenAI weights were trained with QuickGELU
+    pretrained: openai
+    texts: ["a line drawing of {subject}"]
+
+  report:
+    thumb_px: 320
+    title: "Stage-3 round 3, Arm T: V2 + far-ink penalty + crisp ink"

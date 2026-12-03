@@ -1,0 +1,54 @@
+# Draw a rabbit, erase the outline, then put down the block rabbit whose shadow
+# fills that outline. CPU. No generative model.
+# Run: python scripts/spike_erase_picture.py --exp configs/spikes/drawing_erase_rabbit.yaml
+
+seed: 7
+
+experiment:
+  stage: drawing_erase
+  output_dir: outputs/spikes/drawing_erase
+  run_name: rabbit1
+  cpu_threads: 2
+  size: 900
+  thick: 0.42
+  shadow_gray: 0.62
+  shadow_lift: 0.02
+  pupil_lift: 0.05
+  line_radius: 1
+  crop_margin: 0.08
+  light:
+    azimuth_deg: -90
+    elevation_deg: 20
+  camera:
+    azimuth_deg: -94
+    elevation_deg: 50
+    radius: 46
+    fov_deg: 40
+    target: [5.5, 15.0, 4.5]
+  shade:
+    floor: 0.38
+    gain: 0.62
+  colors:
+    body: [0.93, 0.74, 0.58]
+    snout: [0.82, 0.45, 0.48]
+    pupil: [0.12, 0.10, 0.09]
+  shadow_pupil:
+    x: 9.15
+    z: 6.55
+    half: 0.55
+  object_pupil:
+    x: 9.1
+    z: 6.6
+    half_x: 0.4
+    half_z: 0.4
+    y: -0.02
+  rects:
+    - {x0: 0, x1: 2, z0: 4, z1: 6, kind: tail}
+    - {x0: 1, x1: 2, z0: 3, z1: 5, kind: tail}
+    - {x0: 1, x1: 8, z0: 2, z1: 6, kind: body}
+    - {x0: 4, x1: 9, z0: 5, z1: 8, kind: head}
+    - {x0: 9, x1: 11, z0: 5, z1: 7, kind: snout}
+    - {x0: 5, x1: 7, z0: 8, z1: 15, kind: ear}
+    - {x0: 8, x1: 10, z0: 8, z1: 13, kind: ear}
+    - {x0: 2, x1: 4, z0: 0, z1: 2, kind: leg}
+    - {x0: 7, x1: 9, z0: 0, z1: 2, kind: leg}

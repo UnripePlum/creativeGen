@@ -1,0 +1,20 @@
+# Round 11 candidates (2026-12-01): towns with fog, snow or night (round 10: weather/time of day that
+# makes a light ground helps town scenes a lot). AI-proposed, PENDING TEAM APPROVAL.
+hallstatt_fog:
+  prompt: "lakeside alpine village with dark wooden houses and a church spire in winter fog, highly detailed photo, sharp focus"
+  name: "a lakeside village in fog"
+kyoto_snow:
+  prompt: "aerial view of dark temple and house roofs covered with fresh white snow in kyoto, highly detailed photo, sharp focus"
+  name: "roofs in snow"
+venice_aerial:
+  prompt: "aerial view of dense venice buildings with dark terracotta roofs and pale narrow canals, highly detailed photo, sharp focus"
+  name: "venice from above"
+prague_night:
+  prompt: "aerial view of an old city at night in snow with dark spires and roofs and glowing streets, highly detailed photo, sharp focus"
+  name: "an old city at night in snow"
+castle_fog:
+  prompt: "dark castle towers and old town walls on a crag rising above thick white morning fog, highly detailed photo, sharp focus"
+  name: "a castle town above fog"
+mountain_village_dusk:
+  prompt: "aerial view of a mountain village of dark stone houses on a snowy slope at dusk with lit windows, highly detailed photo, sharp focus"
+  name: "a mountain village at dusk"

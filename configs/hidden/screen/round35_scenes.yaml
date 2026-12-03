@@ -1,0 +1,20 @@
+# Round 35 candidates (2026-12-01): more passed animals on bright plain grounds (snow, sand, pale fabric) — round 34
+# passed 3 at 4/4 with this recipe. AI-proposed, PENDING TEAM APPROVAL.
+piglets_snow:
+  prompt: "close-up of black and white spotted piglets huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "piglets in snow"
+pintos_beach:
+  prompt: "close view of black and white pinto horses standing together on a pale sandy beach, highly detailed photo, sharp focus"
+  name: "pintos on a beach"
+huskies_snow_close:
+  prompt: "close-up of black and white husky puppies huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "husky puppies in snow"
+collies_snow:
+  prompt: "close-up of black and white border collie puppies huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "collie puppies in snow"
+cows_beach:
+  prompt: "close view of black and white holstein cows lying together on a pale sandy beach, highly detailed photo, sharp focus"
+  name: "cows on a beach"
+dalmatians_linen:
+  prompt: "close-up of dalmatian puppies sleeping together on white linen sheets, highly detailed photo, sharp focus"
+  name: "puppies on linen"

@@ -1,0 +1,17 @@
+# Stripe illusion, step 2 (2026-12-02): encode two SDXL faces into vertical (A) and horizontal (B) stripe
+# widths and compare settings by simulated head shake (x blur) and nod (y blur). Faces: SDXL outputs, prompts
+# PENDING TEAM APPROVAL. Faces: Trump (A, vertical) and Einstein (B, horizontal), chosen by the user 2026-12-02.
+experiment:
+  output_subdir: stripes/encode_r4
+  face_a: outputs/stripes/faces_r1/trump/s1.png
+  face_b: outputs/stripes/faces_r2/einstein/s1.png
+  size: 1024
+  tone: {lo_pct: 2, hi_pct: 98, gamma: 1.0}
+  align: {top_frac: 0.08, width_frac: 0.62, backdrop: 0.5}   # same head place and width for both faces
+  periods: [16, 24, 32]
+  modes: [or, mean, xor]
+  min_fracs: [0.0, 0.1, 0.2]       # thinnest bar (dark face areas), fraction of the period
+  max_fracs: [0.5, 0.7, 0.9]       # widest bar (light face areas)
+  top_k: 4
+  blur_periods: 2.0         # simulated motion blur length, in periods
+  view_px: 384

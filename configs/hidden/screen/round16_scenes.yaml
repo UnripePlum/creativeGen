@@ -1,0 +1,20 @@
+# Round 16 candidates (2026-12-01): nature close-ups and top-down views WITHOUT snow (the list is now
+# mostly winter). Light grounds from mist, salt, surf, sand or blossoms. AI-proposed, PENDING TEAM APPROVAL.
+misty_boulders:
+  prompt: "dark mossy boulders in a green forest filled with white morning mist, highly detailed photo, sharp focus"
+  name: "boulders in a misty forest"
+salt_crust_rocks:
+  prompt: "top-down photo of dark volcanic rocks with white salt crust on a dead sea shore, highly detailed, sharp focus"
+  name: "rocks with salt crust"
+surf_rocks:
+  prompt: "top-down aerial photo of dark rocks surrounded by white surf and foam, highly detailed, sharp focus"
+  name: "rocks in white surf"
+desert_boulders:
+  prompt: "aerial view of scattered dark granite boulders on pale desert sand, highly detailed photo, sharp focus"
+  name: "boulders in a desert"
+blossom_branches:
+  prompt: "close-up of dark gnarled tree branches covered with dense white blossoms, highly detailed photo, sharp focus"
+  name: "blossoming branches"
+autumn_creek:
+  prompt: "top-down photo of dark wet rocks in a shallow creek with pale yellow fallen leaves, highly detailed, sharp focus"
+  name: "a creek with fallen leaves"

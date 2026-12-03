@@ -1,0 +1,20 @@
+# Round 10 candidates (2026-12-01): variations of what passed (clustered towns, peaks in mist, night).
+# AI-proposed, PENDING TEAM APPROVAL.
+misty_village:
+  prompt: "aerial view of a chinese mountain village of dark tiled roofs among white morning mist, highly detailed photo, sharp focus"
+  name: "a village in mist"
+cinque_terre:
+  prompt: "aerial view of colorful houses clustered on dark rocky sea cliffs, cinque terre, highly detailed photo, sharp focus"
+  name: "houses on sea cliffs"
+night_snow_village:
+  prompt: "aerial view of a snowy village at night with dark houses, warm lit windows and white snowy streets, highly detailed photo, sharp focus"
+  name: "a snowy village at night"
+oasis_town:
+  prompt: "aerial view of a desert oasis town of pale mud-brick houses with dark palm groves, highly detailed photo, sharp focus"
+  name: "a desert oasis town"
+fog_old_town:
+  prompt: "aerial view of an old european town with dark church towers and roofs emerging from thick white fog, highly detailed photo, sharp focus"
+  name: "an old town in fog"
+moonlit_pillars:
+  prompt: "dark karst rock pillars rising from silver moonlit mist at night, highly detailed photo, sharp focus"
+  name: "rock pillars in moonlit mist"

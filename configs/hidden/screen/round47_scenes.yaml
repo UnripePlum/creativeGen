@@ -1,0 +1,21 @@
+# Round 47 candidates (2026-12-02): new small-spotted animals, packed close so they cover the frame (round 46:
+# harbor seal pups passed as a new animal; bare ground around the animals lets the letters smudge).
+# AI-proposed, PENDING TEAM APPROVAL.
+seals_huddle_snow:
+  prompt: "close-up of a dense huddle of spotted harbor seal pups filling the frame on white snow, highly detailed photo, sharp focus"
+  name: "seal pups huddled in snow"
+seals_sand:
+  prompt: "close view of spotted harbor seal pups lying close together on pale sand, highly detailed photo, sharp focus"
+  name: "seal pups on sand"
+bengal_kittens_linen:
+  prompt: "close-up of snow bengal kittens with black spots sleeping together on white linen, highly detailed photo, sharp focus"
+  name: "spotted kittens on linen"
+bengal_kittens_snow:
+  prompt: "close-up of snow bengal kittens with black spots huddled together in fresh snow, highly detailed photo, sharp focus"
+  name: "spotted kittens in snow"
+cheetah_cubs_snow:
+  prompt: "close-up of pale cheetah cubs with black spots huddled together on white frosty grass, highly detailed photo, sharp focus"
+  name: "cheetah cubs on frost"
+harlequin_tulips:
+  prompt: "close-up of harlequin great dane puppies lying together among white tulips, highly detailed photo, sharp focus"
+  name: "great dane puppies among tulips"

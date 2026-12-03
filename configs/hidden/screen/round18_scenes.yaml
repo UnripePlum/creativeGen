@@ -1,0 +1,20 @@
+# Round 18 candidates (2026-12-01): non-winter close-ups where small light details cover dark areas
+# (round 17: lichen and wildflowers passed). AI-proposed, PENDING TEAM APPROVAL.
+barnacle_rocks:
+  prompt: "close-up of dark wet sea rocks covered with white barnacles, highly detailed photo, sharp focus"
+  name: "barnacles on rocks"
+shells_pebbles:
+  prompt: "top-down photo of dark pebbles mixed with white seashells on a beach, highly detailed, sharp focus"
+  name: "pebbles and seashells"
+foam_lace:
+  prompt: "top-down photo of white lacy sea foam patterns on black volcanic sand, highly detailed, sharp focus"
+  name: "sea foam on black sand"
+daisy_moss:
+  prompt: "top-down photo of dark green moss covered with tiny white daisies, highly detailed, sharp focus"
+  name: "daisies on moss"
+birch_forest:
+  prompt: "dense white birch tree trunks in a dark forest, highly detailed photo, sharp focus"
+  name: "a birch forest"
+petals_water:
+  prompt: "top-down photo of white cherry blossom petals floating on dark still water, highly detailed, sharp focus"
+  name: "petals on dark water"
