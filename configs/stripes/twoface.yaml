@@ -1,0 +1,34 @@
+# Stripe illusion, two people in one picture (2026-12-03, direction chosen by the user after the scene version was
+# rejected): close and still, a vertical-line portrait of person A (Einstein, from the prompt alone); shaken or
+# from afar, person B (Trump: only the coarse brightness is held to an SDXL portrait). No background scene, white
+# lines on black. SDXL has to invent A's lines so that their density also gives B's shading, which a rule cannot.
+# Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_twoface_r1
+  output_subdir: stripes/twoface_r1
+  face: outputs/stripes/faces_r1/trump/s1.png
+  tone: {lo_pct: 2, hi_pct: 98, gamma: 1.0}
+  align: {top_frac: 0.02, width_frac: 0.9, backdrop: 0.15}
+  target_range: [0.02, 0.85]
+  seeds: [0, 1]
+  negative: "blurry, text, watermark, frame, color, gray background, photo"
+  sample:
+    steps: 40
+    guidance_scale: 7.5
+    strength: 1.0
+    stop_frac: 0.9
+    length: 56
+    sigma: 5.0
+    motion: coarse
+    full_until: 0.0
+  scenes:                          # each overrides sample; prompt required
+    lines_c56: {prompt: "portrait of Albert Einstein drawn only with white vertical lines of varying thickness on a pure black background, front view, face filling the frame, line engraving, op art, high contrast"}
+    lines_c80: {length: 80, stop_frac: 0.8, prompt: "portrait of Albert Einstein drawn only with white vertical lines of varying thickness on a pure black background, front view, face filling the frame, line engraving, op art, high contrast"}
+    lines_c110: {length: 110, stop_frac: 0.7, prompt: "portrait of Albert Einstein drawn only with white vertical lines of varying thickness on a pure black background, front view, face filling the frame, line engraving, op art, high contrast"}
+    engrave_c56: {prompt: "black and white vertical line engraving portrait of Albert Einstein, wild white hair and moustache, front view, face filling the frame, parallel vertical hatching lines on black, high contrast"}
+    engrave_c80: {length: 80, stop_frac: 0.8, prompt: "black and white vertical line engraving portrait of Albert Einstein, wild white hair and moustache, front view, face filling the frame, parallel vertical hatching lines on black, high contrast"}
+    engrave_c110: {length: 110, stop_frac: 0.7, prompt: "black and white vertical line engraving portrait of Albert Einstein, wild white hair and moustache, front view, face filling the frame, parallel vertical hatching lines on black, high contrast"}
+  eval: {length: 56, sigma: 5.0}
+  view_px: 320

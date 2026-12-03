@@ -5,8 +5,10 @@
 seed: 0
 
 experiment:
-  stage: stripe_bars_musk_r1
-  output_subdir: stripes/bars_musk_r1
+  # Round 2: user: r1 does not look like Musk. 10 bars with a 16 px blur keep only skin blobs; more bars and
+  # less blur keep eyes, mouth and hairline (checked on layouts). length = one bar period per setting.
+  stage: stripe_bars_musk_r2
+  output_subdir: stripes/bars_musk_r2
   face: outputs/stripes/faces_musk_r1/musk/s0.png
   colour: true
   tone: {lo_pct: 1, hi_pct: 99, gamma: 1.0, saturation: 2.0}
@@ -25,8 +27,8 @@ experiment:
     prompt: "op art, white vertical stripes of varying thickness on a pure black background, smooth wavy stripe edges, red, yellow and blue colour bands along the edges, flat graphic, high contrast"
     negative: "gray background, text, watermark, frame, diagonal lines, curves, pastel, soft gradient"
   settings:                 # overrides of layout / sample / tone
-    sat2: {}
-    sat2_g10: {layout: {grain: 10}}
-    sat3: {tone: {saturation: 3.0}}
+    n14_g8: {layout: {count: 14, grain: 8}, sample: {length: 73}}
+    n18_g6: {layout: {count: 18, grain: 6}, sample: {length: 57}, tone: {saturation: 1.5}}
+    n18_g8: {layout: {count: 18, grain: 8}, sample: {length: 57}}
   eval: {length: 93, sigma: 5.0}
   view_px: 320

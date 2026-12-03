@@ -1,0 +1,25 @@
+# Bar portraits drawn by SDXL base + the team-trained bar-portrait LoRA (configs/stripes/barface_lora.yaml) from
+# a prompt and a seed alone: no stored portrait, no code-made bar layout, no step-by-step pull. Sampled with
+# scripts/stripe_faces.py. Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: barface_sample_r1
+  output_subdir: stripes/barface_sample_r1
+  seeds: [0, 1, 2, 3]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "gray background, text, watermark, frame, photo, soft gradient, blurry"
+  lora:
+    path: stripes/barface_lora_v1/lora_2000.pt
+    rank: 16
+    alpha: 16
+    targets: [to_q, to_k, to_v, to_out.0]
+    scale: 1.0
+  faces:
+    trump:
+      prompt: "barface style, a portrait of Donald Trump made of thick white vertical bars of varying width on a pure black background, red, yellow and blue edges, flat graphic"
+    musk:
+      prompt: "barface style, a portrait of Elon Musk made of thick white vertical bars of varying width on a pure black background, red, yellow and blue edges, flat graphic"
+    soldier:
+      prompt: "barface style, a portrait of a soldier wearing a combat helmet made of thick white vertical bars of varying width on a pure black background, red, yellow and blue edges, flat graphic"
+  view_px: 256

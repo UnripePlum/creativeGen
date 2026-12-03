@@ -1,0 +1,15 @@
+# Stripe illusion, Trump portrait in the reference's framing (2026-12-03): head, shoulders, dark suit, red tie and
+# a flag behind, as the blurred reference shows. Source for configs/stripes/bars.yaml round 8. Prompt only (SDXL
+# base), no photo as input or reference. Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_faces_trump2_r1
+  output_subdir: stripes/faces_trump2_r1
+  seeds: [0, 1, 2, 3]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "cartoon, painting, drawing, blurry, deformed, text, watermark, sunglasses, hat, hands, side view"
+  faces:
+    trump:
+      prompt: "portrait photo of Donald Trump, front view, looking at the camera, head and shoulders, dark navy suit, white shirt, red tie, American flag in the dark background, studio lighting, highly detailed"
+  view_px: 256

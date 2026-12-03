@@ -32,13 +32,16 @@ def corr(u: np.ndarray, v: np.ndarray) -> float:
     return float((u @ v) / (np.linalg.norm(u) * np.linalg.norm(v) + 1e-9))
 
 
-def bar_score(pic: np.ndarray, face: np.ndarray, length: int, sigma: float) -> dict[str, float]:
-    """shake = how much the shake view looks like the face; still = how much the eye-blurred still does;
-    hidden = shake - still (high: seen only while shaking)."""
+def bar_score(pic: np.ndarray, face: np.ndarray, length: int, sigma: float, small_sigma: float) -> dict[str, float]:
+    """shake = how much the shake view looks like the face; still = how much the eye-blurred still does (the
+    picture seen large); small = the same for the picture seen shrunk (blur ``small_sigma``);
+    hidden = shake - still; gap = small - still (high: seen small, not seen large)."""
     shake, _, still = views(pic, length, sigma)
     ref = views(face, 1, sigma)[2]
-    r = {"shake": corr(shake, ref), "still": corr(still, ref)}
+    r = {"shake": corr(shake, ref), "still": corr(still, ref),
+         "small": corr(views(pic, 1, small_sigma)[2], views(face, 1, small_sigma)[2])}
     r["hidden"] = r["shake"] - r["still"]
+    r["gap"] = r["small"] - r["still"]
     return r
 
 
@@ -101,11 +104,12 @@ def main() -> None:
         rows.append((f"{name} layout", layout.transpose(1, 2, 0).astype(np.float64)))
         rows += [(f"{name} s{int(s)}", rgb(out / name / f"s{int(s)}.png")) for s in ex["seeds"]
                  if (out / name / f"s{int(s)}.png").exists()]
-    scored = [(label, c, bar_score(c.mean(2), face, ev_len, ev_sig)) for label, c in rows]
+    ev_small = float(ex["eval"].get("small_sigma", ev_len / 2))
+    scored = [(label, c, bar_score(c.mean(2), face, ev_len, ev_sig, ev_small)) for label, c in rows]
     with open(out / "metrics.tsv", "w") as fh:
-        fh.write("picture\tshake\tstill\thidden\n")
-        for label, _, m in sorted(scored, key=lambda r: -r[2]["hidden"]):
-            fh.write(f"{label}\t{m['shake']:.4f}\t{m['still']:.4f}\t{m['hidden']:.4f}\n")
+        fh.write("picture\tshake\tstill\thidden\tsmall\tgap\n")
+        for label, _, m in sorted(scored, key=lambda r: -r[2]["gap"]):
+            fh.write(f"{label}\t{m['shake']:.4f}\t{m['still']:.4f}\t{m['hidden']:.4f}\t{m['small']:.4f}\t{m['gap']:.4f}\n")
     v_px = int(ex["view_px"])
     sheet = Image.new("RGB", (PAD + 4 * (v_px + PAD), PAD + len(scored) * (LABEL_H + v_px + PAD)), "white")
     d = ImageDraw.Draw(sheet)

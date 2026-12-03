@@ -1,0 +1,41 @@
+# Stripe illusion, generative version (2026-12-03): user: the bar pictures are rule-based, no impact; do what a
+# rule cannot. Here SDXL draws a real scene that has vertical stripes of its own (bamboo, birch trunks, zebra,
+# neon tubes, curtain, waterfall); only the shake-visible part of its brightness is held to the face. No code-made
+# bar layout: where the stripes go and what they are is SDXL's choice. Face = SDXL output.
+# Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  # Round 3: user: the hidden picture cannot be seen, the scene is too strong (r2). Between r1 (face plain) and r2:
+  # finer brightness held (40 / 56 px), for longer (85-90 % of the steps), wider target contrast; and the r1 band
+  # (shake) stopped at 80 % so SDXL still finishes the scene.
+  # Round 2: r1 worked (scene + face in the shake view) but the face was painted into the scene as grey shading,
+  # plain when still, and the scenes were washed out. Now only the coarse brightness (low in both directions) is
+  # held and only for the first 70 % of the steps, so SDXL must carry the face by where its stripes are dense
+  # and bright, and finishes the scene freely.
+  stage: stripe_scene_r3
+  output_subdir: stripes/scene_r3
+  face: outputs/stripes/faces_r1/trump/s1.png
+  tone: {lo_pct: 2, hi_pct: 98, gamma: 1.0}
+  align: {top_frac: 0.02, width_frac: 0.9, backdrop: 0.15}
+  target_range: [0.02, 0.85]       # shake-view brightness the face is mapped to (stripes on dark never reach 1)
+  seeds: [0, 1]
+  negative: "blurry, text, watermark, frame, face, person, portrait"
+  sample:
+    steps: 40
+    guidance_scale: 7.5
+    strength: 1.0
+    stop_frac: 0.7
+    length: 80                     # shake blur the face is hidden for
+    sigma: 5.0
+    motion: coarse
+    full_until: 0.0                # never pulled to a whole layout: there is none
+  scenes:                          # each overrides sample; prompt required
+    bamboo_c40: {length: 40, stop_frac: 0.85, prompt: "a dense bamboo forest at night, tall straight pale bamboo trunks lit by moonlight, black darkness between the trunks, photograph, high contrast"}
+    bamboo_c56: {length: 56, stop_frac: 0.9, prompt: "a dense bamboo forest at night, tall straight pale bamboo trunks lit by moonlight, black darkness between the trunks, photograph, high contrast"}
+    bamboo_sh64: {motion: shake, length: 64, stop_frac: 0.8, prompt: "a dense bamboo forest at night, tall straight pale bamboo trunks lit by moonlight, black darkness between the trunks, photograph, high contrast"}
+    birch_c40: {length: 40, stop_frac: 0.85, prompt: "a birch forest at night in winter, straight white birch trunks against black darkness, photograph, high contrast"}
+    birch_c56: {length: 56, stop_frac: 0.9, prompt: "a birch forest at night in winter, straight white birch trunks against black darkness, photograph, high contrast"}
+    birch_sh64: {motion: shake, length: 64, stop_frac: 0.8, prompt: "a birch forest at night in winter, straight white birch trunks against black darkness, photograph, high contrast"}
+  eval: {length: 56, sigma: 5.0}
+  view_px: 320

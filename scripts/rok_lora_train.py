@@ -1,4 +1,5 @@
-"""Train the ROK Army uniform LoRA on SDXL base from the people-approved photos.
+"""Train a one-caption LoRA on SDXL base from the images listed in a data folder (first use: the ROK Army
+uniform LoRA; also the bar-portrait LoRA, configs/stripes/barface_lora.yaml).
 
   python -m shadowgen.gpu_guard -- python scripts/rok_lora_train.py --exp configs/soldier/rok_lora.yaml
 
@@ -17,6 +18,9 @@ from PIL import Image
 
 from shadowgen.config import add_config_arguments, config_to_dict, load_config_from_args
 from shadowgen.manifest import RunRecord, append_record
+
+
+DEFAULT_NOTES = "team-trained LoRA on freely licensed Commons photos (see data manifest)"
 
 
 def main() -> None:
@@ -55,7 +59,7 @@ def main() -> None:
     append_record(cfg.paths.manifest, RunRecord(
         ex["stage"], int(cfg.seed), {"run": config_to_dict(cfg), "images": names},
         [str(out / f"lora_{spec.steps}.pt")], {}, runtime_s=time.monotonic() - t0,
-        notes="team-trained LoRA on freely licensed Commons photos (see data manifest)"))
+        notes=str(ex.get("notes", DEFAULT_NOTES))))
 
 
 if __name__ == "__main__":

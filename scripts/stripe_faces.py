@@ -35,6 +35,12 @@ def main() -> None:
 
         sdxl = SDXLAdapter(load_sdxl(cfg), int(cfg.models.sdxl.resolution))
         spec = RegionSampleSpec.from_mapping(ex["sample"])
+        lora = ex.get("lora")                # optional team-trained adapter (e.g. configs/stripes/barface_lora.yaml)
+        if lora:
+            from shadowgen.soldier.lora_train import apply_lora
+            state = torch.load(cfg.paths.outputs / lora["path"], map_location="cpu")
+            apply_lora(sdxl.b.unet, state, int(lora["rank"]), float(lora["alpha"]), tuple(lora["targets"]),
+                       float(lora.get("scale", 1.0)))
         snapshot = config_to_dict(cfg)
         for face, seed in jobs:
             prompt = str(ex["faces"][face]["prompt"])

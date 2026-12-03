@@ -1,0 +1,46 @@
+# Stripe illusion, bars decided by SDXL (2026-12-03, direction chosen by the user): the look of bars.yaml round 7
+# (white vertical bars on black, colour bands), but no code-made bar layout. The prompt asks only for the bars;
+# at every step only what a left-right shake shows (low x-frequency, per colour channel) is held to the colour
+# SDXL portrait. Where the bars stand, how wide they are and how their edges bend is SDXL's choice.
+# Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  # Round 5: r4 seed 2 gave straight barcode bars, but the saturated colour target binarized into red blobs
+  # that fill the gaps (a red face silhouette) instead of widening bars. Grey target now (colour: false), black
+  # surround, so only white coverage can carry the brightness.
+  # Round 4: r3 (binarize 10) stopped the shading: white bars and colour bands carry the face. But bars fanned out
+  # in perspective (seed 1) or broke into a grid (seed 0). Prompt and negative now ask for flat, parallel,
+  # unbroken bars; more seeds.
+  # Round 3: r1-r2 gave a shaded Trump photo under zebra lines. Now each step pushes the picture to two values per
+  # channel (binarize), so brightness can only be carried by bar width, and the prompt asks for straight barcode
+  # bars. The pull moves edges (offset then threshold), SDXL keeps deciding where the bars are.
+  # Round 2: r1 (shake band held to the end) gave a Trump photo under zebra lines: the band still carries every
+  # fine horizontal line of the face, so SDXL shaded the face instead of varying the bars. Now only the coarse
+  # brightness (one bar period, both directions) is held, so the bars' widths are the only way to carry it.
+  stage: stripe_bars_free_r5
+  output_subdir: stripes/bars_free_r5
+  face: outputs/stripes/faces_r1/trump/s1.png
+  colour: false
+  tone: {lo_pct: 1, hi_pct: 99, gamma: 1.0, saturation: 2.0}
+  align: {top_frac: 0.02, width_frac: 0.9, backdrop: 0.1}
+  target_range: [0.02, 0.8]
+  seeds: [0, 1, 2, 3]
+  negative: "gray background, text, watermark, frame, face, person, portrait, diagonal lines, curves, zebra, swirl, perspective, vanishing point, grid, squares, horizontal lines, mosaic, pastel, soft gradient, blurry"
+  sample:
+    steps: 40
+    guidance_scale: 7.5
+    strength: 1.0
+    stop_frac: 1.0
+    length: 93
+    sigma: 5.0
+    motion: coarse
+    full_until: 0.0
+    binarize: 10.0
+    prompt: "flat 2D pattern of long unbroken parallel vertical white bars of varying thickness on a pure black background, each bar runs straight from the top edge to the bottom edge, barcode, front view, flat graphic, sharp edges, high contrast"
+  scenes:                          # each overrides sample
+    b10: {}
+    b10_l64: {length: 64}
+    b10_l48: {length: 48}
+  eval: {length: 93, sigma: 5.0}
+  view_px: 320

@@ -1,0 +1,73 @@
+# Colour-band module (2026-12-04; user: train a new model on what the teammate did). The teammate's work
+# (contributions/shape-color-baselines, TEAM_HANDOFF.md): a cyan-lit tomato as 12-16 bands of white / cyan /
+# green / blue strokes with no red pixel; the bands were made by code and no trained checkpoint existed.
+# This module (shadowink.cond_unet on SD2 base, trained by the team) learns that conversion from pairs
+# (FFHQ photo made red-free -> its bands, stripes.wavebands), so at inference the model draws the bands.
+# Training data: FFHQ (research/01-citation-ledger.md). Prompt AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: wavepix_v2
+  data_dir: data/barface/faces          # under the project root; not committed
+  output_subdir: stripes/wavepix_v2
+  notes: "team-trained conditional module on SD2 base; pairs = FFHQ photo made red-free and its colour bands (stripes.wavebands)"
+  holdout: 6                            # first files by name: never trained on, used for previews
+  size: 512
+  tone: {lo_pct: 1, hi_pct: 99, gamma: 1.0, saturation: 1.0}
+  # the teammate's values (experiments/45-waveform-color/tomato.py: GAIN, offsets); 16 bands read best small
+  # v1 drew faces like the rule but not the cyan-lit tomato (grey bands, the tomato painted between them): no
+  # training photo was that cyan. v2: most photos get a random cyan / blue / green light before the conversion.
+  cast: {prob: 0.8, amount: [0.2, 0.75], green: [0.5, 1.0], blue: [0.5, 1.0]}
+  waveform: {bands: 16, gain: 0.76, offset_base: 0.13, offset_swing: 0.10, offset_scale: 0.26}
+  prompt: "white, cyan, green and blue vertical strokes of varying width on a pure black background, flat graphic"
+  model:
+    lora_rank: 32
+    lora_alpha: 32
+    lora_targets: [to_q, to_k, to_v, to_out.0]
+    condition_channels: 4
+  train:
+    steps: 2000                         # v2 continues v1 (3000 steps in all, no cast) with the cast below
+    init: stripes/wavepix_v1/checkpoint.safetensors
+    batch_size: 4
+    lr: 1.0e-4
+    weight_decay: 0.01
+    warmup_steps: 200
+    max_grad_norm: 1.0
+    drop_text: 0.05
+    drop_condition: 0.05
+    drop_both: 0.05
+    num_workers: 4
+    log_every: 50
+    preview_every: 500
+  sample:
+    steps: 30
+    text_scale: 1.0
+    condition_scale: 1.5
+    start_from_condition: false
+    seed: 0
+    thumb_px: 256
+  # scripts/barpix_sample.py: the trained module applied to SDXL portraits (prompt-only outputs)
+  apply:
+    stage: wavepix_apply_r4
+    output_subdir: stripes/wavepix_apply_r4
+    seeds: [0, 1]
+    out_px: 1024
+    thumb_px: 256
+    # User 2026-12-04: not always cyan; the code must pick a good light. stripes.autocast: the opposite of the
+    # subject's colour (middle of the frame), just strong enough to make the subject neutral.
+    auto_cast: {centre: 0.5, floor: 0.5, amounts: [0.2, 0.7], extra: 0.08}
+    faces:
+      # the teammate's SDXL tomato before their cyan guidance (red tomato), lit by our code instead
+      tomato: {path: contributions/shape-color-baselines/runs/e17-memory-color/final/tomato-113-baseline.png, box: [415, 192, 658, 430], cast: auto}
+      tomatoes: {path: contributions/shape-color-baselines/runs/e17-memory-color/final/tomato-113-baseline.png, box: [250, 110, 750, 510], cast: auto}
+      trump: {path: outputs/stripes/faces_r1/trump/s1.png, cast: auto}
+      trump2: {path: outputs/stripes/faces_trump2_r1/trump/s2.png, cast: auto}
+      musk: {path: outputs/stripes/faces_musk_r1/musk/s0.png, cast: auto}
+      soldier: {path: outputs/stripes/faces_soldier_r1/soldier/s2.png, cast: auto}
+  # held-out preview scores and scripts/barpix_score.py (definitions in stripes.barscore)
+  score:
+    size: 512
+    tone_sizes: [16, 24, 32, 48]
+    sizes: [24, 32, 48, 64, 96, 128, 256, 512]
+    small_sizes: [32, 48, 64]
+    clip: {model: ViT-L-14-quickgelu, pretrained: openai}

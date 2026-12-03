@@ -23,8 +23,11 @@ def prepared_face(path: Path, size: int, tone_cfg: Mapping, align_cfg: Mapping) 
     return tone(g, tone_cfg["lo_pct"], tone_cfg["hi_pct"], tone_cfg["gamma"])
 
 
-def prepared_colour(path: Path, size: int, tone_cfg: Mapping) -> np.ndarray:
-    c = np.asarray(Image.open(path).convert("RGB").resize((size, size), Image.LANCZOS), dtype=np.float32) / 255.0
+def prepared_colour(path: Path, size: int, tone_cfg: Mapping, box=None) -> np.ndarray:
+    """``box`` = (left, top, right, bottom) px cropped from the file before the resize (crop and resize only)."""
+    im = Image.open(path).convert("RGB")
+    im = im if box is None else im.crop(tuple(int(v) for v in box))
+    c = np.asarray(im.resize((size, size), Image.LANCZOS), dtype=np.float32) / 255.0
     lo, hi = np.percentile(c, [tone_cfg["lo_pct"], tone_cfg["hi_pct"]])
     c = np.clip((c - lo) / max(hi - lo, 1e-6), 0.0, 1.0) ** tone_cfg["gamma"]
     grey = c.mean(2, keepdims=True)

@@ -157,3 +157,22 @@ SD2 base UNet 위에 팀이 직접 학습한 모듈이다(입력 채널 4개 추
 | MultiDiffusion: Fusing Diffusion Paths for Controlled Image Generation | Bar-Tal et al., ICML 2023 | https://arxiv.org/abs/2302.08113 | | 영역별 프롬프트의 잡음 예측을 마스크로 결합, 초반 bootstrapping(전경을 잡음 섞인 단색 배경 위에서 예측) (`soldier.sampler`) |
 | SDXL, DDIM, Classifier-Free Diffusion Guidance | 위 표 참고 | | | 생성 모델, 샘플러(eta=0), guidance |
 | SDEdit: Guided Image Synthesis and Editing with Stochastic Differential Equations | Meng et al., ICLR 2022 | https://arxiv.org/abs/2108.01073 | | 배치 후 다듬기 경로: 생성한 배경 위에 원마다 생성한 군인 그림을 코드가 얹은 중간 그림을 잡음 섞어 다시 그림 (`soldier.collage`, `soldier.sampler` `init`/`strength`) |
+
+## 줄무늬 착시 막대 초상 LoRA (2026-12-03)
+
+SDXL base UNet 위에 팀이 직접 학습한 LoRA다(`configs/stripes/barface_lora.yaml`, 학습기는 `shadowgen.soldier.lora_train`). 내려받은 LoRA는 없다.
+
+| 이름 | 저자/출처 | 링크 | 라이선스 | 쓰임 |
+|---|---|---|---|---|
+| Flickr-Faces-HQ (FFHQ) | Karras, Laine, Aila (NVIDIA), CVPR 2019 "A Style-Based Generator Architecture for Generative Adversarial Networks" | https://github.com/NVlabs/ffhq-dataset | 데이터셋 CC BY-NC-SA 4.0, 개별 사진 CC BY 2.0 / CC BY-NC 2.0 / Public Domain / U.S. Government Works | 미세조정 학습 데이터. 256px 사본 5,000장 묶음(Hugging Face 미러 `pravsels/FFHQ_256`의 `shard_1_of_14.zip`) 중 이름순 800장을 선 하프톤(`stripes.bars`)으로 바꿔 막대 그림을 만들고(변경 사항), 그 막대 그림만 학습에 씀. 쓴 파일 목록은 `data/barface/manifest.jsonl`. 추론 입력으로는 쓰지 않음 |
+
+## 막대 그림 변환 모듈과 평가 지표 (2026-12-04)
+
+SD2 base 위에 팀이 직접 학습한 조건부 모듈이다(`configs/stripes/barpix.yaml`, `scripts/barpix_train.py`, 모델 코드는 `shadowgen.shadowink.cond_unet`). 학습 쌍은 FFHQ 256px 사본 중 이름순 2,000장(앞 6장은 미리보기 전용)과 그 사진의 선 하프톤(`stripes.bars`)이다. 내려받은 모듈은 없다.
+
+| 이름 | 저자·출처 | 링크 | 용도 |
+|---|---|---|---|
+| Structure-Aware Halftoning | Pang, Qu, Wong, Cohen-Or, Heng, SIGGRAPH 2008 | https://ttwong12.github.io/papers/structurehalftone/texhalftone.pdf | 하프톤 평가 관례(흐린 그림끼리의 톤 일치, SSIM 구조 일치)를 `stripes.barscore`의 tone·structure 정의에 참고. 코드는 직접 작성 |
+| Image Quality Assessment: From Error Visibility to Structural Similarity (SSIM) | Wang, Bovik, Sheikh, Simoncelli, IEEE TIP 2004 | https://doi.org/10.1109/TIP.2003.819861 | `stripes.barscore.structure`의 식과 상수. 코드는 직접 작성 |
+| Visual Anagrams | Geng, Park, Owens, CVPR 2024 | https://arxiv.org/abs/2311.17919 | CLIP 유사도 행렬의 softmax로 "어느 그림인지 맞히는 확률"을 재는 방식(concealment score)을 `stripes.barscore.identify`에 참고 |
+| Factorized Diffusion (보충 자료) | Geng, Park, Owens, ECCV 2024 | https://www.ecva.net/papers/eccv_2024/papers_ECCV/papers/07469-supp.pdf | 하이브리드 이미지를 여러 축소 배율에서 CLIP으로 재는 방식을 `identify`의 보는 크기 축에 참고 |

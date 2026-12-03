@@ -1,0 +1,51 @@
+# Stripe illusion, face and stripes generated together (2026-12-03; user: it must be generated, not an image that
+# already exists). One run, two prompts and a seed: SDXL generates the portrait and the stripe picture side by
+# side; at every step the stripe picture's coarse brightness follows the portrait as far as it is generated at
+# that step, and its bright stripes take the portrait's coarse colour (stripes.cogen). No stored face, no
+# face-made layout; early steps are held to plain even stripes (a simple input). Sample settings from
+# bars_ai.yaml round 6. Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  # Round 6: r5 erased the bars (dark portrait on black: the pull asked for almost no brightness). The portrait's
+  # brightness is now stretched inside the run and mapped to 0.12-0.6 (bars never vanish); grey backdrop.
+  # Round 5: r4 bars are simple (white, red, yellow on black) but hardly change width: the face is a red head
+  # shape with no features. The band held is now the shake view (coarse across the bars, fine along them), as in
+  # the earlier bar pictures, so bar widths follow the face row by row.
+  # Round 4: r3 filled the face area solid red (a red bar is darker than a white one, so the pull closed the
+  # gaps). The brightness asked for is now scaled by the bar colour's own brightness (stripes.cogen).
+  # Round 3 (user: simple, a plain colour set as in the earlier bar pictures). r2 had orange gradients and bars
+  # broken into dashes. Now the bars take flat primaries only (hue_cut: white / yellow / red / blue), weaker pull
+  # and a longer even-stripe hold keep the bars whole, 12-20 bars.
+  # Round 2 (user: r1 shows the face at normal size, the picture is already there). 48 thin stripes blend in the
+  # eye at normal size. Now 16-24 thick bars, the held band is coarser than one bar period (the face can only
+  # sit in bar widths), harder two-value push (black gaps), close-up face on a plain dark background (no flag).
+  stage: stripe_bars_cogen_r6
+  output_subdir: stripes/bars_cogen_r6
+  seeds: [0, 1]
+  sample:
+    steps: 40
+    guidance_scale: 7.5
+    strength: 1.5
+    stop_frac: 1.0
+    length: 90
+    sigma: 5.0
+    motion: shake
+    full_until: 0.2
+    binarize: 16.0
+    tint: 1.0
+    stripes: {count: 20, frac: 0.3}
+    target_range: [0.12, 0.6]
+    saturation: 2.0
+    hue_px: 51
+    hue_cut: 0.6
+    face_prompt: "close-up portrait photo of Donald Trump, front view, looking at the camera, the face fills the frame, dark suit, red tie, plain light grey background, strong studio lighting, highly detailed"
+    face_negative: "cartoon, painting, drawing, blurry, deformed, text, watermark, sunglasses, hat, hands, side view"
+    prompt: "op art, white vertical stripes of varying thickness on a pure black background, smooth stripe edges, flat graphic, high contrast"
+    negative: "gray background, text, watermark, frame, face, person, portrait, diagonal lines, zebra, swirl, perspective, grid, horizontal lines, pastel, soft gradient, blurry"
+  scenes:                          # each overrides sample
+    n12: {stripes: {count: 12, frac: 0.3}, length: 85}
+    n16: {stripes: {count: 16, frac: 0.3}, length: 64}
+    n12_k1: {stripes: {count: 12, frac: 0.3}, length: 85, strength: 1.0}
+    n12_soft: {stripes: {count: 12, frac: 0.3}, length: 85, hue_cut: 0.0}
+    n12_b10: {stripes: {count: 12, frac: 0.3}, length: 85, binarize: 10.0}

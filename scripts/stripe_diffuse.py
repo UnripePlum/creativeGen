@@ -49,8 +49,13 @@ def main() -> None:
         prompts = {k: str(v) for k, v in ex["prompts"].items()}
         for name, seed in jobs:
             t0 = time.monotonic()
-            img = sample_factor(sdxl, prompts, str(ex["negative"]), FactorSampleSpec.from_mapping(settings[name]),
-                                torch.Generator().manual_seed(seed))
+            if str(ex.get("mode", "latent")) == "pixel":      # split on decoded pictures (stripes.factor_pixel)
+                from shadowgen.stripes.factor_pixel import PixelFactorSpec, sample_factor_pixel
+                img = sample_factor_pixel(sdxl, prompts, str(ex["negative"]),
+                                          PixelFactorSpec.from_mapping(settings[name]), torch.Generator().manual_seed(seed))
+            else:
+                img = sample_factor(sdxl, prompts, str(ex["negative"]),
+                                    FactorSampleSpec.from_mapping(settings[name]), torch.Generator().manual_seed(seed))
             path = save_png(img.cpu(), out / name / f"s{seed}.png")
             dt = time.monotonic() - t0
             append_record(cfg.paths.manifest, RunRecord(ex["stage"], seed, {"run": snapshot, "setting": name},

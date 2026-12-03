@@ -1,0 +1,26 @@
+# Stripe illusion, prompt-only (2026-12-03): no face picture and no code-made bar layout. SDXL makes the picture
+# from two prompts by Factorized Diffusion with a directional split: what survives a left-right shake (low
+# x-frequency) follows the portrait prompt, the rest (bar edges) follows the stripes prompt. Reason: the bars.yaml
+# pictures only trace a code-made layout, which the user judged rule-based (no impact). One face, so the two-face
+# fusion of diffuse r1-r3 does not arise. Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  # Round 2: r1 (latent noise split) gave zebra stripes and no face. Now the split is made on decoded pictures
+  # (mode: pixel, stripes.factor_pixel): low x-frequency from the portrait prompt, the rest from the stripes prompt.
+  stage: stripe_diffuse_one_r2
+  output_subdir: stripes/diffuse_one_r2
+  mode: pixel
+  seeds: [0, 1]
+  prompts:
+    low: "close-up portrait photo of Donald Trump, front view, head and shoulders, dark suit, plain dark background, studio lighting"
+    high: "thick white vertical stripes on a pure black background, op art, flat graphic, high contrast"
+  negative: "blurry, text, watermark, frame, side view, sunglasses, hat"
+  sample: {steps: 40, guidance_scale: 7.5, cutoff_px: 93, stop_frac: 1.0}
+  settings:                       # overrides of sample
+    c93: {}
+    c60: {cutoff_px: 60}
+    c140: {cutoff_px: 140}
+    c93_s08: {stop_frac: 0.8}
+  eval: {length: 93, sigma: 5.0}
+  view_px: 320

@@ -1,0 +1,17 @@
+# Training set for the bar-portrait LoRA (2026-12-03, approved by the user): real face photos from FFHQ turned
+# into bar pictures by the line halftone of configs/stripes/bars.yaml (round 7 look: 10 bars, face fills the
+# frame). Course rule: fine-tuning data must be free, properly licensed and not made by another model; FFHQ
+# photos are Flickr photos under CC BY 2.0 / CC BY-NC 2.0 / public domain, the dataset is CC BY-NC-SA 4.0
+# (non-commercial use and adaptation allowed, credit and changes to be stated in the write-up).
+# The 256 px copy was downloaded from a Hugging Face mirror (pravsels/FFHQ_256, shard_1_of_14.zip).
+dataset:
+  source_dir: data/barface/download/extracted
+  source_name: "Flickr-Faces-HQ (FFHQ), 256 px copy"
+  source_url: "https://github.com/NVlabs/ffhq-dataset"
+  source_licence: "CC BY-NC-SA 4.0 (dataset); photos CC BY 2.0 / CC BY-NC 2.0 / Public Domain"
+  data_dir: data/barface
+  start: 0
+  count: 800
+  size: 1024
+  tone: {lo_pct: 1, hi_pct: 99, gamma: 1.0, saturation: 2.0}
+  layout: {count: 10, min_frac: 0.02, max_frac: 0.8, anchor: left, sampling: pixel, grain: 14}

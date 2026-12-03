@@ -66,6 +66,7 @@ def train_lora(sdxl, images: Sequence, caption: str, spec: LoraTrainSpec, genera
     unet.enable_gradient_checkpointing()
     unet.train()
     opt = torch.optim.AdamW(params, lr=spec.lr, weight_decay=1e-2)
+    scaler = torch.cuda.amp.GradScaler()
     sched = sdxl.scheduler()
     abar = sched.alphas_cumprod.to(sdxl.device)
     rng = random.Random(int(torch.randint(0, 2**31 - 1, (1,), generator=generator)))
@@ -82,9 +83,13 @@ def train_lora(sdxl, images: Sequence, caption: str, spec: LoraTrainSpec, genera
                         added_cond_kwargs={"text_embeds": pooled, "time_ids": ids}).sample
         loss = F.mse_loss(pred.float(), noise)
         opt.zero_grad(set_to_none=True)
-        loss.backward()
+        # The UNet runs in half precision: without loss scaling its small gradients underflow to zero or noise,
+        # and Adam turns that noise into a random walk of the adapters (barface_lora_v1: pictures of pure noise).
+        scaler.scale(loss).backward()
+        scaler.unscale_(opt)
         torch.nn.utils.clip_grad_norm_(params, 1.0)
-        opt.step()
+        scaler.step(opt)
+        scaler.update()
         if step % 50 == 0:
             log(f"step {step} loss {loss.item():.4f}")
         if step % spec.save_every == 0 or step == spec.steps:

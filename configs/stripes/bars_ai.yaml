@@ -1,0 +1,61 @@
+# Stripe illusion where SDXL does the change (2026-12-03; user: a picture made by SDXL and then changed by a rule
+# is meaningless; the AI must do the change and beat the rule: seen when shrunk, not seen when enlarged).
+# No face-made layout. Early steps: the whole picture is held to plain even stripes (a simple input with no face;
+# sets the stripe grid). After that only the coarse brightness (what a shrunk picture shows) is held to the SDXL
+# portrait, and every step pushes the picture to two values per channel, so brightness can only be carried by
+# how SDXL widens, thins, breaks or bends the stripes. Colour is not held: the prompt asks for colour bands.
+# Compared with the rule (stripes.bars line halftone, same stripe count) by scripts/stripe_compare.py.
+# Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  # Round 6: r5 put colour on the stripes, but the brightness range (up to 0.9) made the stripes merge into a
+  # solid painted face. Range capped (0.4-0.5) so black gaps always remain.
+  # Round 5: r4 (colour held per channel) matched the rule's shrunk view but painted a red face between the
+  # stripes, plain at full size. Now only brightness is held (as r3, which hid the face) and colour is put on the
+  # bright stripes only (tint: brightness x coarse hue of the face), gaps stay black.
+  # Round 4: r3 hid the face at full size better than the rule (contour 0.69-0.86 vs 0.96) with the same shrunk
+  # brightness, but the shrunk view was grey with random colour patches while the rule's shows skin and a red
+  # tie. Now each colour channel's coarse band is held (grey_target off) and the prompt no longer asks for colours.
+  # Round 3: between r1 (hidden large, faint small) and r2 (face painted between the stripes). Shrunk view is
+  # now judged at 48 px (the project's hidden-image standard), so only a coarser band is held (40-56 px).
+  # Round 2: r1 kept straight stripes that hide the face at full size (rule: bar edges trace the face), but the
+  # shrunk view was fainter than the rule's (small 0.75 vs 0.88 at 48 stripes). Stronger pull, wider brightness
+  # range, finer held band, more stripes.
+  stage: stripe_bars_ai_r6
+  output_subdir: stripes/bars_ai_r6
+  face: outputs/stripes/faces_trump2_r1/trump/s2.png
+  colour: true
+  grey_target: true
+  hue_sigma: 12.0
+  tone: {lo_pct: 1, hi_pct: 99, gamma: 0.8, saturation: 1.6}
+  align: {top_frac: 0.02, width_frac: 0.9, backdrop: 0.1}
+  target_range: [0.02, 0.45]
+  seeds: [0, 1]
+  negative: "gray background, text, watermark, frame, face, person, portrait, diagonal lines, zebra, swirl, perspective, grid, horizontal lines, pastel, soft gradient, blurry"
+  sample:
+    steps: 40
+    guidance_scale: 7.5
+    strength: 1.0
+    stop_frac: 1.0
+    length: 48
+    sigma: 5.0
+    motion: coarse
+    full_until: 0.15
+    binarize: 10.0
+    tint: 1.0
+    stripes: {count: 48, frac: 0.35}
+    prompt: "op art, white vertical stripes of varying thickness on a pure black background, smooth stripe edges, flat graphic, high contrast"
+  scenes:                          # each overrides sample
+    r45: {strength: 1.5}
+    r40_k2_l56: {strength: 2.0, length: 56, target_range: [0.02, 0.4]}
+    r50_b16: {strength: 1.5, binarize: 16.0, target_range: [0.02, 0.5]}
+    r45_n40: {strength: 1.5, stripes: {count: 40, frac: 0.35}, length: 56}
+    r35_n32: {strength: 1.5, stripes: {count: 32, frac: 0.3}, length: 64, target_range: [0.02, 0.4]}
+  eval: {length: 48, sigma: 5.0}
+  view_px: 320
+  compare:                         # scripts/stripe_compare.py
+    small_px: 48
+    crop_px: 400
+    view_px: 230
+    rule_layout: {min_frac: 0.02, max_frac: 0.7, anchor: left, sampling: pixel, grain: 4}

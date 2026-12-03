@@ -1,0 +1,24 @@
+# Bar-portrait LoRA on SDXL base, trained by the team (2026-12-03): teaches the look of the stripe illusion
+# (white vertical bars on black whose widths carry a face, colour edges) so that SDXL draws it from a prompt
+# alone, with no stored portrait and no code-made layout at inference. Data: configs/stripes/barface_dataset.yaml.
+# Trained with scripts/rok_lora_train.py (the generic one-caption LoRA trainer). Caption AI-proposed,
+# PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  # v2: v1 gave pure noise at inference (adapter off = normal picture). Cause: half-precision training without
+  # loss scaling (fixed in soldier.lora_train). Checkpoints every 500 steps to look early.
+  stage: barface_lora_v2
+  data_dir: data/barface
+  output_subdir: stripes/barface_lora_v2
+  caption: "barface style, a portrait of a person made of thick white vertical bars of varying width on a pure black background, red, yellow and blue edges, flat graphic"
+  notes: "team-trained LoRA on line-halftone versions of FFHQ photos (see data/barface/manifest.jsonl)"
+  lora:
+    rank: 16
+    alpha: 16
+    targets: [to_q, to_k, to_v, to_out.0]
+    steps: 1500
+    lr: 1.0e-4
+    resolution: 1024
+    crop_min_frac: 1.0       # whole picture: the bar count stays the same
+    save_every: 500
