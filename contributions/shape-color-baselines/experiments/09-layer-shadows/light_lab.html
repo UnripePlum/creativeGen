@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빛을 겹치면</title>
+<style>
+  :root{color-scheme:dark;background:#121b1f;color:#efe1c5;font:16px "Malgun Gothic",sans-serif}
+  body{margin:0} main{max-width:1090px;margin:auto;padding:clamp(18px,5vw,58px)}
+  h1{font-size:clamp(31px,7vw,56px);font-weight:400;margin:0 0 21px;letter-spacing:-.05em}
+  figure{margin:0} figcaption{color:#d9cbb1;font-size:.9rem;margin-top:9px}
+  img,canvas{display:block;width:100%;border:1px solid #4b6063}
+  img{aspect-ratio:16/9;background:#18242a}
+  canvas{aspect-ratio:1;background:#eae1cc;image-rendering:pixelated}
+  .media{display:grid;grid-template-columns:2fr 1fr;gap:15px;align-items:start}
+  .control{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:21px}
+  .layer{border-top:2px solid var(--material);padding-top:11px}
+  label{display:block;padding-top:10px;color:#d4c6ac;font-size:.9rem}
+  input[type=range]{display:block;width:95%;margin:8px 0;accent-color:var(--material)}
+  button{min-height:43px;border:1px solid #557178;color:inherit;background:#24333a;padding:6px 10px;font:inherit;cursor:pointer}
+  button:hover{background:#364a50} button:focus-visible,input:focus-visible{outline:2px solid #f3c177;outline-offset:2px}
+  .bottom{margin:20px 0;display:flex;gap:12px;flex-wrap:wrap}
+  @media(max-width:670px){.media{grid-template-columns:1fr}.simulation{width:min(100%,330px)}.control{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+  <h1>빛을 겹치면</h1>
+  <div class="media">
+    <figure><img id="scene" alt="현재 자세의 조각과 벽 그림자"><figcaption id="state"></figcaption></figure>
+    <figure class="simulation"><canvas id="beam" aria-label="색 흡수를 계산한 그림자"></canvas><figcaption>같은 자세에서 색 흡수 계산</figcaption></figure>
+  </div>
+  <div class="control">
+    <div class="layer" style="--material:#72aeb0">
+      <button data-layer="0">앞층 90° ↻</button>
+      <label>청록 재료의 흡수 <input type="range" min="0" max="2.4" value="1" step=".05" data-filter="0"></label>
+    </div>
+    <div class="layer" style="--material:#ce915e">
+      <button data-layer="1">가운데층 90° ↻</button>
+      <label>주황 재료의 흡수 <input type="range" min="0" max="2.4" value="1" step=".05" data-filter="1"></label>
+    </div>
+    <div class="layer" style="--material:#aa84c4">
+      <button data-layer="2">뒷층 90° ↻</button>
+      <label>보라 재료의 흡수 <input type="range" min="0" max="2.4" value="1" step=".05" data-filter="2"></label>
+    </div>
+  </div>
+  <div class="bottom"><button id="reset">처음 자세</button><button id="toggle">흑백 차폐로 보기</button></div>
+</main>
+<script>
+const frames=__FRAMES__;
+const field=__FIELDS__;
+const canvas=document.getElementById('beam');
+const ctx=canvas.getContext('2d');
+const n=field.n;
+canvas.width=canvas.height=n;
+const turns=[0,0,0],factor=[1,1,1];
+const pigment=[[8.8,2.1,1.2],[1.2,4.4,9.6],[5.1,6.2,2.2]];
+const controls=[...document.querySelectorAll('[data-filter]')];
+let monochrome=false;
+function ray(layer,x,y){
+  for(let t=0;t<turns[layer];t++) [x,y]=[y,n-1-x];
+  return field.layers[layer][y*n+x];
+}
+function present(){
+  document.getElementById('scene').src='data:image/webp;base64,'+frames[turns[0]*16+turns[1]*4+turns[2]];
+  document.getElementById('state').textContent=turns.map(t=>t*90+'°').join(' · ');
+  const pixels=ctx.createImageData(n,n);
+  for(let y=0;y<n;y++) for(let x=0;x<n;x++){
+    const distances=[0,1,2].map(i=>ray(i,x,y));
+    const at=(y*n+x)*4;
+    for(let c=0;c<3;c++){
+      const energy=distances.reduce((a,length,i)=>a+length*pigment[i][c]*factor[i]/n,0);
+      pixels.data[at+c]=monochrome&&distances.some(v=>v>0)?29:Math.round(23+211*Math.exp(-energy));
+    }
+    pixels.data[at+3]=255;
+  }
+  ctx.putImageData(pixels,0,0);
+}
+document.querySelectorAll('[data-layer]').forEach(button=>button.addEventListener('click',event=>{
+  const j=Number(button.dataset.layer);
+  turns[j]=(turns[j]+(event.shiftKey?3:1))%4;
+  present();
+}));
+controls.forEach((slider,i)=>slider.addEventListener('input',()=>{
+  factor[i]=Number(slider.value);
+  present();
+}));
+document.getElementById('reset').addEventListener('click',()=>{
+  turns.fill(0);factor.fill(1);controls.forEach(s=>s.value=1);present();
+});
+document.getElementById('toggle').addEventListener('click',event=>{
+  monochrome=!monochrome;
+  event.currentTarget.textContent=monochrome?'색 흡수로 보기':'흑백 차폐로 보기';
+  present();
+});
+present();
+</script>
+</body>
+</html>

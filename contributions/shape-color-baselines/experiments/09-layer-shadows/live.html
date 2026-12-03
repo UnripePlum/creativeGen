@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>층을 돌리면 · 실시간 그림자</title>
+<style>
+:root{color-scheme:dark;background:#161b1d;color:#f6ecda;font:16px "Malgun Gothic","Inter",sans-serif}
+body{margin:0}main{max-width:1080px;margin:auto;padding:clamp(16px,4vw,44px)}
+header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+h1{margin:0 0 7px;font-size:clamp(25px,4vw,44px);letter-spacing:-.035em}
+p{color:#c4c1b7;line-height:1.55;margin:0}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#293638}
+.row{display:grid;grid-template-columns:minmax(96px,1fr) repeat(3,minmax(64px,1fr));align-items:center;gap:8px;margin:8px 0}
+button{background:#293538;color:inherit;padding:9px 12px;border:1px solid #53686a;border-radius:4px;font:inherit;cursor:pointer}
+button:focus-visible{outline:2px solid #ecc187}button:hover{background:#42565b}button:disabled{opacity:.55}
+#status{font-size:.875rem;margin:13px 0 17px}#tour{background:#40575a}
+@media(max-width:430px){.row{grid-template-columns:repeat(3,1fr)}.row span{grid-column:1/-1}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div><h1>층을 돌리면</h1><p>같은 조각이 만드는 실시간 벽 그림자</p></div>
+<div><button id="tour">작품 시연</button> <button id="reset">초기 자세</button></div>
+</header>
+<canvas id="room" width="1120" height="630" aria-label="조각과 그 조각이 만든 벽 그림자"></canvas>
+<p id="status" aria-live="polite">층 버튼을 누르면 90° 돌아가요. Shift를 같이 누르면 반대 방향으로 돌아가요.</p>
+<div id="controls"></div>
+</main>
+<script type="x-shader/x-vertex" id="shape">
+#version 300 es
+precision highp float;
+layout(location=0) in vec3 pos;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec3 center;
+layout(location=3) in float col;
+uniform int axis, mode;
+uniform float n, aspect, plane;
+uniform mat3 spin, camera;
+out vec3 facing;
+out float color;
+void main(){
+    bool rotating=axis>=0 && abs(center[max(axis,0)]-plane)<.01;
+    vec3 world=rotating?spin*pos:pos;
+    facing=rotating?spin*normal:normal;
+    color=col;
+    vec3 v=camera*world;
+    gl_Position=mode==0?vec4(world.xz/(.86*n),world.y/(3.*n),1.):
+        vec4((v.x-.61*n)/(.87*n*aspect),(v.y+.02*n)/(.87*n),v.z/(3.*n),1.);
+}
+</script>
+<script type="x-shader/x-fragment" id="surface">
+#version 300 es
+precision highp float;
+in vec3 facing;
+in float color;
+uniform int mode;
+out vec4 pixel;
+void main(){
+    vec3 palette[3]=vec3[3](vec3(.43,.68,.60),vec3(.84,.52,.32),vec3(.77,.79,.68));
+    vec3 normal=normalize(facing);
+    float light=.39+.43*max(0.,dot(normal,normalize(vec3(-.25,-.91,.32))))+.22*max(0.,normal.z);
+    vec3 lit=palette[int(color+.1)]*light;
+    pixel=mode==0?vec4(1.,0.,0.,1.):vec4(lit,1.);
+}
+</script>
+<script type="x-shader/x-vertex" id="quad">
+#version 300 es
+precision highp float;
+out vec2 uv;
+void main(){
+    uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+    gl_Position=vec4(2.*uv-1.,0.,1.);
+}
+</script>
+<script type="x-shader/x-fragment" id="plaster">
+#version 300 es
+precision highp float;
+in vec2 uv;
+uniform mat3 camera;
+uniform float n, aspect;
+uniform sampler2D shade;
+out vec4 pixel;
+void main(){
+    vec3 ray=camera[2];
+    vec3 start=(.61*n+(uv.x-.5)*1.74*n*aspect)*camera[0]+(-.02*n+(uv.y-.5)*1.74*n)*camera[1];
+    float wall=(2.30*n-start.y)/ray.y;
+    float floorDistance=(-.81*n-start.z)/ray.z;
+    vec3 position=start+wall*ray;
+    vec2 t=position.xz/(1.72*n)+.5;
+    float blocked=0.;
+    if(all(greaterThan(t,vec2(0.)))&&all(lessThan(t,vec2(1.)))){
+        for(int x=-2;x<=2;x++) for(int y=-2;y<=2;y++)
+            blocked+=texture(shade,t+.0011*vec2(x,y)).r/25.;
+    }
+    vec3 tint=vec3(.14,.18,.185);
+    vec3 plaster=tint+vec3(.68,.58,.45)*exp(-.74*dot(position.xz/n,position.xz/n));
+    vec3 ground=vec3(.145,.18,.183)+.075*exp(-.25*pow(floorDistance/n,2.));
+    pixel=vec4(floorDistance<wall?ground:mix(plaster,.65*tint,blocked*.98),1.);
+}
+</script>
+<script>
+"use strict";
+const config=__SCENE__;
+const initial=new Float32Array(Uint8Array.from(atob("__GEOMETRY__"), x=>x.charCodeAt(0)).buffer);
+const mesh=initial.slice();
+const canvas=document.getElementById("room");
+const status=document.getElementById("status");
+const gl=canvas.getContext("webgl2",{antialias:true,preserveDrawingBuffer:true});
+const N=config.n;
+const buttons=[];
+const layerLabels=[["좌우축","왼쪽","가운데","오른쪽"],["빛의 축","앞층","가운데","뒷층"],["상하축","아래층","가운데","위층"]];
+function makeProgram(vertex,fragment){
+    const p=gl.createProgram();
+    for(const [kind,id] of [[gl.VERTEX_SHADER,vertex],[gl.FRAGMENT_SHADER,fragment]]){
+        const shader=gl.createShader(kind);
+        gl.shaderSource(shader,document.getElementById(id).textContent.trim());gl.compileShader(shader);
+        if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+        gl.attachShader(p,shader);
+    }
+    gl.linkProgram(p);
+    if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    return p;
+}
+function rotation(axis,angle){
+    const matrix=[1,0,0,0,1,0,0,0,1];
+    const a=(axis+1)%3,b=(axis+2)%3,c=Math.cos(angle),s=Math.sin(angle);
+    matrix[3*a+a]=c;matrix[3*b+b]=c;matrix[3*a+b]=s;matrix[3*b+a]=-s;
+    return matrix;
+}
+function commit([axis,layer,sign]){
+    const a=(axis+1)%3,b=(axis+2)%3;
+    for(let i=0;i<mesh.length;i+=10){
+        if(Math.abs(mesh[i+6+axis]-layer*N/3)>.01) continue;
+        for(const j of [i,i+3,i+6]){
+            const v=mesh[j+a];
+            mesh[j+a]=-sign*mesh[j+b];mesh[j+b]=sign*v;
+        }
+    }
+}
+function run(){
+    if(!gl) throw Error("이 환경에서 실시간 3D를 사용할 수 없어요. 정지 화면 64개를 담은 뷰어를 열어주세요.");
+    const shape=makeProgram("shape","surface"), back=makeProgram("quad","plaster");
+    const vertices=gl.createVertexArray(),plane=gl.createVertexArray(),vbo=gl.createBuffer();
+    gl.bindVertexArray(vertices);gl.bindBuffer(gl.ARRAY_BUFFER,vbo);
+    gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.DYNAMIC_DRAW);
+    for(let i=0;i<4;i++){
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i,i===3?1:3,gl.FLOAT,false,40,i*12);
+    }
+    const target=gl.createFramebuffer(),texture=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,texture);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGBA8,1024,1024);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,texture,0);
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE) throw Error("벽 그림자를 계산할 수 없어요.");
+    const a=-32*Math.PI/180,e=5.5*Math.PI/180;
+    const s=Math.sin(a),c=Math.cos(a),h=Math.sin(e),k=Math.cos(e);
+    const right=[c,-s,0],up=[s*h,c*h,k],ray=[s*k,c*k,-h];
+    const camera=[...right,...up,...ray], transposed=right.flatMap((_,i)=>[right[i],up[i],ray[i]]);
+    const uni=(p,name)=>gl.getUniformLocation(p,name);
+    function view(p,matrix){
+        gl.uniformMatrix3fv(uni(p,"camera"),false,matrix);
+        gl.uniform1f(uni(p,"n"),N);
+        gl.uniform1f(uni(p,"aspect"),canvas.width/canvas.height);
+    }
+    function draw(action,angle){
+        const axis=action?action[0]:-1;
+        gl.bindFramebuffer(gl.FRAMEBUFFER,target);
+        gl.viewport(0,0,1024,1024);
+        gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.disable(gl.DEPTH_TEST);
+        gl.useProgram(shape);gl.bindVertexArray(vertices);
+        view(shape,transposed);gl.uniform1i(uni(shape,"axis"),axis);gl.uniform1i(uni(shape,"mode"),0);
+        gl.uniform1f(uni(shape,"plane"),action?action[1]*N/3:0);
+        gl.uniformMatrix3fv(uni(shape,"spin"),false,rotation(Math.max(0,axis),angle));
+        gl.drawArrays(gl.TRIANGLES,0,mesh.length/10);
+        gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+        gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.DEPTH_BUFFER_BIT);
+        gl.useProgram(back);gl.bindVertexArray(plane);view(back,camera);
+        gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,texture);
+        gl.uniform1i(uni(back,"shade"),0);gl.drawArrays(gl.TRIANGLES,0,3);
+        gl.useProgram(shape);gl.bindVertexArray(vertices);gl.enable(gl.DEPTH_TEST);
+        gl.uniform1i(uni(shape,"mode"),1);gl.drawArrays(gl.TRIANGLES,0,mesh.length/10);
+        if(gl.getError()!==gl.NO_ERROR) throw Error("GPU 그림자 렌더에 오류가 생겼어요.");
+    }
+    function upload(){gl.bindBuffer(gl.ARRAY_BUFFER,vbo);gl.bufferSubData(gl.ARRAY_BUFFER,0,mesh);}
+    function locked(value){buttons.forEach(button=>{button.disabled=value;});}
+    const pause=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+    let tally=0;
+    function reset(){mesh.set(initial);upload();draw(null,0);tally=0;}
+    async function turn(action,ms){
+        const angle=action[2]*Math.PI*.5;
+        await new Promise(resolve=>{
+            let start;
+            function tick(t){
+                if(start===undefined)start=t;
+                const p=Math.min(1,(t-start)/ms);
+                draw(action,angle*p*p*(3-2*p));
+                if(p<1)requestAnimationFrame(tick);else resolve();
+            }
+            requestAnimationFrame(tick);
+        });
+        commit(action);upload();draw(null,0);tally++;
+    }
+    const panel=document.getElementById("controls");
+    for(const [axis,labels] of layerLabels.entries()){
+        const row=document.createElement("div");row.className="row";
+        const heading=document.createElement("span");heading.textContent=labels[0];row.append(heading);
+        for(let layer=-1;layer<=1;layer++){
+            const button=document.createElement("button");button.textContent=labels[layer+2];row.append(button);
+            buttons.push(button);button.addEventListener("click",async event=>{
+                locked(true);
+                try{await turn([axis,layer,event.shiftKey?-1:1],510);status.textContent=tally+"번 회전";}
+                finally{locked(false);}
+            });
+        }
+        panel.append(row);
+    }
+    const tour=document.getElementById("tour"),home=document.getElementById("reset");buttons.push(tour,home);
+    home.addEventListener("click",()=>{reset();status.textContent="초기 자세";});
+    tour.addEventListener("click",async ()=>{
+        locked(true);
+        try{
+            reset();status.textContent="작품 시연";await pause(820);
+            for(const [i,action] of config.moves.entries()){
+                await turn(action,i===0?700:350);
+                if(config.checkpoints.includes(i+1))await pause(1150);
+            }
+            status.textContent=tally+"번 회전으로 시연 완료 · 다른 층을 이어서 돌려보세요";
+        }finally{locked(false);}
+    });
+    draw(null,0);document.body.dataset.ready="true";
+}
+try{run();}catch(error){status.textContent=error.message;document.body.dataset.ready="error";console.error(error);}
+</script>
+</body>
+</html>

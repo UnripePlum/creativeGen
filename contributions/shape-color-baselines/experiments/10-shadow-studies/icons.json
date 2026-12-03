@@ -1,0 +1,31 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "variant": "fp16",
+  "width": 512,
+  "height": 512,
+  "num_inference_steps": 25,
+  "guidance_scale": 7.0,
+  "eta": 0.0,
+  "negative_prompt": "photograph, gray, color, perspective, shadows, surface texture, border, frame around the image, letters, writing, gradients, tiny marks, scenery, composition with multiple unrelated objects",
+  "prompts": {
+    "key": "One large antique key angled upward to the right, wide ring-shaped bow, thick straight shaft and two clearly cut teeth. An isolated solid black stencil cutout on pure white paper, graphic pictogram, thick simple silhouette, no text",
+    "cage": "One old rounded birdcage with a loop at the crown, massive dome silhouette with three wide open white slots and black bars, wide flat base, black stencil cutout isolated on pure white, simple recognizable pictogram, no bird, no text",
+    "bird": "One swallow sweeping upward toward the right in flight, distinctly forked tail and two broad outstretched wings with bold sweep, large black silhouette cut from paper, single subject centered on plain white, flat ink, no text",
+    "door": "One open door, black rectangular frame and a thick black door leaf swung outward at an angle, a white wedge of the opening is visible between frame and leaf, simple bold wayfinding pictogram isolated on white, black ink, no text or room",
+    "moth": "One broad silk moth seen from directly above with four bold lobes of its spread wings, two short thick antennae, one readable full black silhouette on pure white background, flat stencil logo, no decoration, no patterns, no text",
+    "lantern": "One old hanging lantern with a loop at the top, solid black big graphic silhouette, distinctive shoulder and thick base, big white aperture through the glass visible inside the wide outline, front view, isolated on white, no text",
+    "fish": "One large fish swimming left, distinct broad tail and dorsal fin, stylized round belly and one white eye, simple black silhouette on pure white, cut-paper stencil, no water, no texture or letters",
+    "hand": "A single human hand reaching upward with palm facing the viewer, four widely separated fingers and a thumb, bold solid black cut-paper silhouette including a short wrist, white empty background, no lettering"
+  },
+  "seeds": {
+    "key": [31000,31001,31002,31003,31004,31005],
+    "cage": [31010,31011,31012,31013,31014,31015],
+    "bird": [31020,31021,31022,31023,31024,31025],
+    "door": [31030,31031,31032,31033,31034,31035],
+    "moth": [31040,31041,31042,31043,31044,31045],
+    "lantern": [31050,31051,31052,31053,31054,31055],
+    "fish": [31060,31061,31062,31063,31064,31065],
+    "hand": [31070,31071,31072,31073,31074,31075]
+  }
+}

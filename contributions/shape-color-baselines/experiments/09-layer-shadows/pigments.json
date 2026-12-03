@@ -1,0 +1,24 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 28,
+  "guidance_scale": 7.5,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "black ink, photograph, font, logo frame, border, many objects, scene, background color, surrounding landscape, floor, texture, neon, hard black outline, watermark, busy",
+  "prompts": {
+    "boat": "A single antique sailboat seen in side profile as a cut-paper silhouette, one full tall triangular sail and a thin wide hull. Artwork filled with 3 large overlapping sheets of translucent colored sea-glass in muted turquoise, burnt copper and purple smoke. Rich broad areas of each color, beautiful seams where the colors overlap. Flat graphic on pure white, centered by itself with wide margins.",
+    "wave": "One curling ocean wave silhouette, wide flat base and a curling crest pointing right. It is made with three overlapping layers of translucent colored stained-glass paper, muted turquoise, burnt copper, and purple smoke, on a pure white blank background. Broad color areas. A single isolated symbol, simple clear silhouette, no other scenery.",
+    "whale": "A single whale jumping diagonally, curving broad body, one fin and a clear forked tail. A centered stained-glass silhouette filled by three large translucent tinted shapes in muted turquoise, burnt copper and purple smoke. Plain white canvas, wide unpainted surrounding margin, flat graphic."
+  },
+  "seeds": {
+    "key": [0,0,0,0,0,0,0,0],
+    "boat": [8711,8712,8713,8714,8715,8716,8717,8718],
+    "wave": [8721,8722,8723,8724,8725,8726,8727,8728],
+    "whale": [8731,8732,8733,8734,8735,8736,8737,8738]
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "bird": ["runs/e01-prompt-retry/raw/bird-7023.png", "runs/e10-shadow-studies/icons/raw/bird-31022.png"],
+  "fish": ["runs/e09-layer-shadows/papercut/raw/fish-8681.png", "runs/e09-layer-shadows/iris-subjects/raw/fish-9985.png", "runs/e09-layer-shadows/iris-subjects/raw/fish-9989.png"],
+  "moon": ["runs/e09-layer-shadows/clean-sea/raw/moon-9206.png"]
+}

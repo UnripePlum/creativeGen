@@ -1,0 +1,21 @@
+{
+  "pilot_config": "experiments/01-shadow-pilot/pilot.json",
+  "pilot_sha256": "817f76e9a899f7f74dffeefc7b3c998058da4d43fde80df2d4d3930309c9352c",
+  "source": "runs/e02-shadow-matching/key-fixed-7012_bird-fixed-7023",
+  "source_sha256": {
+    "target-key.png": "49c423b4991095c0c57dd5d75af75bdf65c8c564f17e91101d11c03f1da0d815",
+    "target-bird.png": "9d89a43c086e901a8e4c94fd5f3f7a3fed74c088da12d001d33e8e86bc59bee4",
+    "baseline.obj": "e4e7d1610b0436b12551b5ba6f90fab7e9c96c1676375fe2df9d10415bace408",
+    "volumes.npz": "9e04d5a0b2cb2629aa92bf6726af3add73ad7b035df32723aace9c6815f4bfdd",
+    "mesh-angles.csv": "2a19d2dd48d6270f420a3751cc7d25cadb5bfbd61fb810f259af6220769e0fec"
+  },
+  "edit_seeds": [7301, 7302, 7303, 7304, 7305, 7306],
+  "strength": 0.40,
+  "expected_timesteps": [329, 288, 247, 206, 165, 124, 83, 42, 1],
+  "max_key_anchor_loss": 0.05,
+  "min_bird_anchor_iou": 0.95,
+  "max_bird_neighborhood_loss": 0.02,
+  "min_key_gain": 0.02,
+  "min_paired_wins": 4,
+  "production_key_anchor_iou": 0.95
+}

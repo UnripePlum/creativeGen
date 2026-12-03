@@ -1,0 +1,30 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 28,
+  "guidance_scale": 7,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "multiple examples, logos in grid, words, letters, diagrams, scenery, 3d textures, photo, gradients, colors, noise, lines, thin filigree, detached dots, clipped, watermark, double image",
+  "prompts": {
+    "bud": "A single closed lotus bud on a very short stem, straight upright and almost symmetrical, broad droplet profile with a pointed top, fat solid connected black silhouette in the center of a pure blank white square, minimalist graphic icon, no veins, filled black, bold silhouette, huge white margin.",
+    "bloom": "One open lotus flower, opened upwards, a fan of five pointed petals, one very short thick stem at bottom. Straight front view, almost symmetrical, a single solid connected black stencil shape against blank white. Bold thick silhouette, huge white margin, crisp outline, one object only.",
+    "moth": "A single moth with two large rounded wings spread upward, symmetrical and one thick body below, directly overhead, solid black filled outline only, one connected stencil shape on a white background, no markings, no legs, no eyes, minimal flat logo with generous white margin.",
+    "bird": "One small bird flying upwards directly toward the viewer, two wide wings raised in a V, compact connected body and small spread tail, simple solid filled black profile on a pure white blank square, one bold black silhouette, large white margins.",
+    "vessel": "A single ancient ceramic amphora upright, two small wide ear handles just below its mouth, an egg-shaped full belly and a short flat foot. Plain filled black silhouette with white handle holes only, single solid outline on a pure white background, centered extremely simple graphic symbol.",
+    "heart": "A single classic anatomical-free heart symbol, two rounded lobes on top and one slightly round point below, upright, broad pleasing shape, one solid black flat charcoal silhouette against pure white blank square, simple clean graphic stamp, generous white margin."
+  },
+  "seeds": {
+    "key": [0, 0, 0, 0, 0, 0],
+    "bud": [8511, 8512, 8513, 8514, 8515, 8516],
+    "bloom": [8521, 8522, 8523, 8524, 8525, 8526],
+    "moth": [8531, 8532, 8533, 8534, 8535, 8536],
+    "bird": [8541, 8542, 8543, 8544, 8545, 8546],
+    "vessel": [8551, 8552, 8553, 8554, 8555, 8556],
+    "heart": [8561, 8562, 8563, 8564, 8565, 8566]
+  }
+}

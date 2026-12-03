@@ -1,0 +1,24 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 28,
+  "guidance_scale": 7.2,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "text, logo, photograph, 3D, gradient, border, texture, multiple shapes, typography, watermark, shadows, internal detail, stippling, grain, thin lines, objects in scene",
+  "prompts": {
+    "sweep": "One bold asymmetric crescent of folded paper, with a broad outer sweep and a flared taper at one end. A flat solid black connected silhouette against white, crisp clean edge, large blank margins, single cutout.",
+    "kite": "A single tall asymmetric triangular paper sail in a bent gust, one point raised sharply and two curved lower edges, solid black filled silhouette. Flat stencil against white with a generous border. One continuous shape with a clear wide base.",
+    "seed": "One large almond shaped open loop, a thick black paper border surrounding a single white opening within it. A short curved solid black stem grows from one narrow end. One connected stencil, white background, large blank margins."
+  },
+  "seeds": {
+    "key": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    "sweep": [11310,11311,11312,11313,11314,11315,11316,11317,11318,11319,11320,11321,11322,11323,11324,11325],
+    "kite": [11340,11341,11342,11343,11344,11345,11346,11347,11348,11349,11350,11351,11352,11353,11354,11355],
+    "seed": [11370,11371,11372,11373,11374,11375,11376,11377,11378,11379,11380,11381,11382,11383,11384,11385]
+  }
+}

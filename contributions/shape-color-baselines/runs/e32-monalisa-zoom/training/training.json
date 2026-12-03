@@ -1,0 +1,17 @@
+{
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "source": "https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+  "media": "C2RMF public-domain reproduction",
+  "source_sha256": "5f223c31ba0a477eb7cbe5e5f959d822cbfc46081b19b96498cbd5601d9ac81d",
+  "caption": "Mona Lisa by Leonardo da Vinci",
+  "size": [
+    640,
+    960
+  ],
+  "seed": 20261202,
+  "learning_rate": 0.0001,
+  "rank": 8,
+  "batch_size": 1,
+  "steps": 400
+}

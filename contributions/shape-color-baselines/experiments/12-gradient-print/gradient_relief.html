@@ -1,0 +1,220 @@
+<div id="gradient-relief-9271">
+  <div class="viz-controls relief-controls">
+    <label class="form-label">수정 목표
+      <select class="form-select" id="relief-goal">
+        <option value="moon">달을 밝히기</option>
+        <option value="reflection">물 위 반사를 밝히기</option>
+      </select>
+    </label>
+    <label class="form-label">보기
+      <select class="form-select" id="relief-view">
+        <option value="orbit">3D 부조</option>
+        <option value="flat">기존 2D 등고선</option>
+        <option value="side">낮은 각도에서</option>
+      </select>
+    </label>
+  </div>
+  <canvas class="cursor-interaction" role="img" aria-label="SDXL 그래디언트 등고선과 같은 값으로 높인 단일 입체 지형. 드래그하면 시점이 돌아갑니다."></canvas>
+  <div class="text-small text-muted">높이 · 기존 등고선에 쓰인 그래디언트 크기</div>
+</div>
+<style>
+  #gradient-relief-9271 { display:grid; gap:calc(var(--font-size-base)*.55); }
+  #gradient-relief-9271 .relief-controls { justify-content:flex-start; gap:calc(var(--font-size-base)*.75); }
+  #gradient-relief-9271 canvas { display:block; width:100%; height:auto; aspect-ratio:1.64; touch-action:none; }
+  @media(max-width:550px) { #gradient-relief-9271 canvas { aspect-ratio:1.22; } }
+</style>
+<script type="application/json" id="gradient-relief-data">__RELIEF_DATA__</script>
+<script>
+(() => {
+  const root=document.getElementById('gradient-relief-9271');
+  const canvas=root.querySelector('canvas');
+  const ctx=canvas.getContext('2d');
+  const choices=root.querySelector('#relief-goal');
+  const views=root.querySelector('#relief-view');
+  const data=JSON.parse(document.getElementById('gradient-relief-data').textContent);
+  const {cols,rows,cap,interval}=data;
+  const x0=-1,x1=1,y0=-2/3,y1=2/3;
+  const zScale=.66/cap;
+  const baseWidth=.07;
+  const presets={orbit:[-.31,.65],side:[-.34,.29]};
+  let yaw=presets.orbit[0],pitch=presets.orbit[1],drag=null,queued=0;
+
+  function decode(entry) {
+    const bytes=Uint8Array.from(atob(entry.height),v=>v.charCodeAt(0));
+    const raw=new DataView(bytes.buffer);
+    const values=Array.from({length:cols*rows},(_,i)=>raw.getUint16(2*i,true)*cap/65535);
+    const vertices=values.map((value,i)=>[
+      x0+(x1-x0)*(i%cols)/(cols-1),y0+(y1-y0)*Math.floor(i/cols)/(rows-1),value*zScale
+    ]);
+    const faces=[];
+    function add(a,b,c) {
+      const [va,vb,vc]=[vertices[a],vertices[b],vertices[c]];
+      const u=vb.map((v,i)=>v-va[i]),v=vc.map((v,i)=>v-va[i]);
+      const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+      const lighting=Math.max(-.2,Math.min(1,(-.44*n[0]-.35*n[1]+.84*n[2])/Math.hypot(...n)));
+      const weights=[values[a],values[b],values[c]];
+      faces.push({idx:[a,b,c],heights:weights,lighting,mean:(weights[0]+weights[1]+weights[2])/3});
+    }
+    for(let r=0;r<rows-1;r++) for(let c=0;c<cols-1;c++) {
+      const i=r*cols+c;
+      add(i,i+1,i+cols+1);
+      add(i,i+cols+1,i+cols);
+    }
+    const ring=[];
+    for(let i=0;i<cols;i++) ring.push(i);
+    for(let j=1;j<rows;j++) ring.push(j*cols+cols-1);
+    for(let i=cols-2;i>=0;i--) ring.push((rows-1)*cols+i);
+    for(let j=rows-2;j>0;j--) ring.push(j*cols);
+    const flat=new Image();
+    flat.onload=schedule;
+    flat.src=entry.flat;
+    return {vertices,faces,ring,flat};
+  }
+  const fields=Object.fromEntries(Object.entries(data.targets).map(([name,entry])=>[name,decode(entry)]));
+
+  function schedule() {
+    if(!queued) queued=requestAnimationFrame(()=>{queued=0; draw();});
+  }
+
+  function polygon(points) {
+    ctx.beginPath();
+    points.forEach(([x,y],i)=>i===0?ctx.moveTo(x,y):ctx.lineTo(x,y));
+    ctx.closePath();
+  }
+
+  function relative(a,b,f) {
+    return a.map((value,i)=>value+(b[i]-value)*f);
+  }
+
+  function palette() {
+    const style=getComputedStyle(root);
+    const pixel=document.createElement('canvas');
+    pixel.width=1; pixel.height=1;
+    const sample=pixel.getContext('2d');
+    function read(key,alternative) {
+      sample.clearRect(0,0,1,1);
+      sample.fillStyle=style.getPropertyValue(key).trim()||style.getPropertyValue(alternative).trim()||style.color;
+      sample.fillRect(0,0,1,1);
+      return Array.from(sample.getImageData(0,0,1,1).data).slice(0,3);
+    }
+    return {base:read('--background','--card'),ink:read('--foreground','--muted-foreground'),
+            cool:read('--blue','--foreground'),warm:read('--orange','--foreground'),
+            muted:read('--muted','--card')};
+  }
+  const css=rgba=>`rgb(${rgba.map(n=>Math.round(n)).join(',')})`;
+
+  function draw() {
+    const fit=canvas.getBoundingClientRect();
+    if(!fit.width || !fit.height) return;
+    const w=fit.width,h=fit.height,d=Math.min(2,window.devicePixelRatio||1);
+    if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)) {
+      canvas.width=Math.round(w*d); canvas.height=Math.round(h*d);
+    }
+    ctx.setTransform(d,0,0,d,0,0);
+    ctx.clearRect(0,0,w,h);
+    const {vertices,faces,ring,flat}=fields[choices.value];
+    if(views.value==='flat') {
+      if(flat.complete && flat.naturalWidth) {
+        const scale=Math.min((w-22)/flat.width,(h-20)/flat.height);
+        ctx.drawImage(flat,(w-flat.width*scale)/2,(h-flat.height*scale)/2,flat.width*scale,flat.height*scale);
+      }
+      return;
+    }
+    const colors=palette();
+    const ca=Math.cos(yaw),sa=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+    function project([x,y,z]) {
+      const forward=x*sa+y*ca;
+      return [x*ca-y*sa,forward*sp-z*cp,forward*cp+z*sp];
+    }
+    const corners=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+    const envelope=[...corners.map(([x,y])=>[x,y,-baseWidth]),...corners.map(([x,y])=>[x,y,.66])].map(project);
+    const lowX=Math.min(...envelope.map(v=>v[0])),highX=Math.max(...envelope.map(v=>v[0]));
+    const lowY=Math.min(...envelope.map(v=>v[1])),highY=Math.max(...envelope.map(v=>v[1]));
+    const s=Math.min((w-30)/(highX-lowX),(h-24)/(highY-lowY));
+    const offX=(w-(highX-lowX)*s)/2-lowX*s;
+    const offY=(h-(highY-lowY)*s)/2-lowY*s;
+    function toScreen(v) {
+      const [u,vv,depth]=project(v);
+      return [offX+s*u,offY+s*vv,depth];
+    }
+    const placed=vertices.map(toScreen);
+    const items=faces.map(f=>{
+      const p=f.idx.map(i=>placed[i]);
+      return {p,f,depth:(p[0][2]+p[1][2]+p[2][2])/3};
+    });
+    for(let i=0;i<ring.length;i++) {
+      const a=ring[i],b=ring[(i+1)%ring.length];
+      const lowA=toScreen([vertices[a][0],vertices[a][1],-baseWidth]);
+      const lowB=toScreen([vertices[b][0],vertices[b][1],-baseWidth]);
+      const p=[placed[a],placed[b],lowB,lowA];
+      items.push({p,f:null,depth:p.reduce((total,v)=>total+v[2],0)/4});
+    }
+    items.sort((a,b)=>a.depth-b.depth);
+    const bed=relative(colors.base,colors.cool,.12);
+    const edge=css(relative(colors.ink,colors.muted,.48));
+    for(const {p,f} of items) {
+      polygon(p);
+      if(!f) {
+        ctx.fillStyle=edge;
+        ctx.fill();
+        continue;
+      }
+      const t=Math.min(1,f.mean/cap);
+      const mineral=relative(colors.cool,colors.warm,Math.max(0,2.15*t-1.12));
+      const tinted=relative(bed,mineral,Math.min(.92,.13+1.1*t));
+      const darkened=relative(tinted,colors.ink,.30*(1-f.lighting));
+      ctx.fillStyle=css(darkened);
+      ctx.fill();
+      ctx.strokeStyle=ctx.fillStyle;
+      ctx.lineWidth=.61;
+      ctx.stroke();
+
+      const [a,b,c]=f.heights;
+      const start=Math.max(2,Math.ceil(Math.min(a,b,c)/interval));
+      const stop=Math.floor(Math.max(a,b,c)/interval);
+      if(start<=stop) {
+        const shade=relative(colors.ink,colors.cool,.35+.24*t);
+        ctx.lineWidth=.76;
+        ctx.strokeStyle=css(shade);
+        ctx.beginPath();
+        for(let band=start;band<=stop;band++) {
+          const level=band*interval;
+          const hits=[];
+          for(let i=0;i<3;i++) {
+            const j=(i+1)%3, v=f.heights[i],w=f.heights[j];
+            if ((v<level && w>=level)||(w<level && v>=level)) {
+              const fraction=(level-v)/(w-v);
+              hits.push(relative(p[i],p[j],fraction));
+            }
+          }
+          if(hits.length===2) { ctx.moveTo(hits[0][0],hits[0][1]); ctx.lineTo(hits[1][0],hits[1][1]); }
+        }
+        ctx.stroke();
+      }
+    }
+  }
+
+  choices.addEventListener('change',schedule);
+  views.addEventListener('change',()=>{
+    if(presets[views.value]) [yaw,pitch]=presets[views.value];
+    schedule();
+  });
+  canvas.addEventListener('pointerdown',e=>{
+    if(views.value==='flat') {views.value='orbit'; [yaw,pitch]=presets.orbit;}
+    drag=[e.clientX,e.clientY,yaw,pitch];
+    canvas.setPointerCapture(e.pointerId);
+    schedule();
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!drag) return;
+    yaw=Math.min(1.57,Math.max(-1.57,drag[2]+(e.clientX-drag[0])*.008));
+    pitch=Math.min(1.43,Math.max(.18,drag[3]+(drag[1]-e.clientY)*.007));
+    schedule();
+  });
+  canvas.addEventListener('pointerup',()=>{drag=null;});
+  canvas.addEventListener('pointercancel',()=>{drag=null;});
+  new ResizeObserver(schedule).observe(canvas);
+  new MutationObserver(schedule).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+  schedule();
+})();
+</script>

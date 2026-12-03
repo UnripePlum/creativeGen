@@ -1,0 +1,30 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 29,
+  "guidance_scale": 7.7,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "multiple designs, vignette, multiple objects, shadows, lettering, kerning, border, repeated pattern, gallery, gradient, gray, pencil, photograph, face, frame, grayscale background",
+  "prompts": {
+    "moth": "A single unmistakable front-facing moth as a solid black paper cutout. Four bold broad wings, a narrow small body and two short antennae. Distinct clean white notches separate upper and lower wings. Pure white blank surrounding square, nothing else.",
+    "flame": "A single solid black cut-paper silhouette of a candle flame without the candle. Flame bends gently to the right with one smaller pointed tongue on its left, broad rounded base and clear white negative space in the center. Crisp edge and generous blank white margins. One object.",
+    "flower": "A single black flat silhouette of an open five petal flower, with five broad round petals and one narrow central stem below it. Clearly distinct petals, simple rounded leaves extending from the stem, entirely plain white background. Large margin around the whole plant.",
+    "fish": "A simple black paper-cut silhouette of exactly one tropical fish pointing left and slightly upwards, with a large broad body and bold triangular tail. Clear empty white margins around all sides. Single flat opaque black silhouette on bright white. No scene or tiny aquatic features.",
+    "eye": "One simple graphic eye emblem in flat black cut paper. Two long smooth gently rounded eyelid strokes join each other on both sides to make an almond shape. One round black pupil, clean large white interior. Black on pure white, ample margin, no face and no eyelashes.",
+    "moon": "A single smooth thin crescent moon, a solid black paper cutout with two narrow expressive tips facing upward and slightly right. The inner arc is wide and perfectly clear. Entire figure isolated on bright blank white, centered with ample margins."
+  },
+  "seeds": {
+    "key": [0,0,0,0,0,0,0,0,0,0,0,0],
+    "moth": [9921,9922,9923,9924,9925,9926,9927,9928,9929,9930,9931,9932],
+    "flame": [9941,9942,9943,9944,9945,9946,9947,9948,9949,9950,9951,9952],
+    "flower": [9961,9962,9963,9964,9965,9966,9967,9968,9969,9970,9971,9972],
+    "fish": [9981,9982,9983,9984,9985,9986,9987,9988,9989,9990,9991,9992],
+    "eye": [10001,10002,10003,10004,10005,10006,10007,10008,10009,10010,10011,10012],
+    "moon": [10021,10022,10023,10024,10025,10026,10027,10028,10029,10030,10031,10032]
+  }
+}

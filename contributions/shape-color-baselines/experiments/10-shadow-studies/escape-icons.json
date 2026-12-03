@@ -1,0 +1,13 @@
+{
+  "key": ["runs/e01-prompt-retry/raw/key-7014.png", "runs/e10-shadow-studies/clean-icons/raw/key-31200.png"],
+  "bird": ["runs/e01-prompt-retry/raw/bird-7023.png", "runs/e10-shadow-studies/icons/raw/bird-31022.png"],
+  "cage": [
+    {"path":"runs/e10-shadow-studies/clean-icons/raw/cage-31211.png","crop":[0.29,0.01,0.75,0.96]},
+    {"path":"runs/e10-shadow-studies/clean-icons/raw/cage-31213.png","crop":[0.18,0.08,0.85,0.94]}
+  ],
+  "door": [
+    {"path":"runs/e10-shadow-studies/clean-icons/raw/door-31221.png","crop":[0.235,0.08,0.75,0.88]},
+    {"path":"runs/e10-shadow-studies/clean-icons/raw/door-31220.png","crop":[0.245,0.095,0.766,0.91]}
+  ],
+  "lock": ["runs/e10-shadow-studies/clean-icons/raw/lock-31241.png", "runs/e10-shadow-studies/clean-icons/raw/lock-31240.png"]
+}

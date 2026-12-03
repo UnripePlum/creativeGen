@@ -1,0 +1,16 @@
+{
+  "source": "step-400-391",
+  "denoising_steps": [
+    8,
+    15,
+    22
+  ],
+  "gain": 0.35,
+  "variants": [
+    {
+      "count": 12,
+      "signal_fraction": 0.21679036458333334,
+      "column_rms_motion": 0.04100054721651611
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림자 작업대</title>
+<style>
+  :root{color-scheme:dark;background:#121b24;color:#eee3cc;font:16px/1.55 system-ui,sans-serif;--edge:#46555d;--gold:#efc88c;--muted:#c5c4b9}
+  *{box-sizing:border-box}
+  body{margin:0}
+  main{max-width:1120px;margin:auto;padding:clamp(14px,5vw,48px)}
+  header,.toolbar,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px}
+  header{justify-content:space-between;align-items:baseline}
+  h1{margin:0;font:400 clamp(37px,6vw,66px)/1.11 Georgia,"Malgun Gothic",serif}
+  p{max-width:59ch;color:var(--muted);margin:10px 0 20px}
+  a{color:var(--gold);text-underline-offset:4px}
+  button,select{min-height:38px;padding:6px 11px;border:1px solid var(--edge);color:inherit;font:inherit;border-radius:4px;background:#22323d;cursor:pointer}
+  button:hover{background:#324451}
+  button[aria-pressed="true"]{border-color:#e3b777;background:#354249}
+  button:disabled{opacity:.52;cursor:default}
+  button:focus-visible,select:focus-visible,canvas:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+  .toolbar{margin:18px 0 10px}
+  .targets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .tile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.53fr);gap:5px;align-items:start}
+  .tile header{grid-column:1/-1;font-size:.91rem}
+  .tile label{font-size:.8rem;color:var(--muted)}
+  canvas{display:block;border:1px solid var(--edge);width:100%;height:auto}
+  .tile canvas{aspect-ratio:1;background:#e2d6bd;image-rendering:pixelated}
+  .drawing{touch-action:none;cursor:crosshair}
+  .build-strip{margin:16px 0 9px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+  button.primary{background:#d4b681;color:#17222a;border-color:#d4b681}
+  #status{color:var(--muted);font-size:.91rem;min-height:1.4em}
+  #room{background:#1b2633;aspect-ratio:16/9}
+  .controls{margin-top:8px}
+  #pose{margin-left:auto;color:var(--gold);font-variant-numeric:tabular-nums}
+  @media(max-width:670px){.targets{grid-template-columns:1fr;gap:19px}.tile{grid-template-columns:minmax(0,1fr) minmax(0,.38fr)}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>그림자 작업대</h1><a href="../VIEW.html">작품 영상</a></header>
+  <p>세 칸에 그림자를 그려 보세요. 한 조각을 층별로 돌려 그 그림자에 가까운 배열을 찾습니다.</p>
+  <div class="toolbar">
+    <label for="presets">예시</label><select id="presets"></select>
+    <button type="button" id="draw" aria-pressed="true">그리기</button>
+    <button type="button" id="erase" aria-pressed="false">지우기</button>
+    <button type="button" id="clear">세 칸 비우기</button>
+  </div>
+  <div class="targets" id="targets" aria-label="왼쪽에 그린 그림과 오른쪽 실제 투영 비교"></div>
+  <div class="build-strip">
+    <button type="button" class="primary" id="build">조각 만들기</button>
+    <output id="status" aria-live="polite"></output>
+  </div>
+  <canvas id="room" width="960" height="540" role="img" aria-label="고정된 빛과 벽 앞에서 돌리는 조각"></canvas>
+  <div class="controls">
+    <button type="button" id="play">전체 순서 재생</button>
+    <button type="button" id="previous" aria-label="이전 90도 회전">↶ 이전</button>
+    <button type="button" id="next" aria-label="다음 90도 회전">다음 ↷</button>
+    <span id="pose"></span>
+  </div>
+</main>
+__SHADERS__
+<script>
+__CORE__
+__SCENE__
+const presets=__PRESETS__;
+const n=27;
+const names=["첫 그림","둘째 그림","셋째 그림"];
+const layers=["왼쪽·가운데·오른쪽","앞·가운데·뒤","아래·중간·위"];
+const controls=Object.fromEntries(["presets","build","play","previous","next","draw","erase","clear","status","pose"]
+  .map(id=>[id,document.querySelector("#"+id)]));
+const inputs=[],outputs=[];
+let copied,model,drawScene,paintFallback,busy=false,current=0,ink=1;
+const camera={azimuth:-41,elevation:7,wall:1.92,x:.51,z:-.027,span:1.43};
+
+function fill(canvas,mask,cursor=null){
+  const ctx=canvas.getContext("2d");
+  ctx.fillStyle="#e2d6bd";ctx.fillRect(0,0,canvas.width,canvas.height);
+  if(mask){
+    const size=canvas.width/n;
+    ctx.fillStyle="#263442";
+    mask.forEach((value,i)=>{if(value) ctx.fillRect(i%n*size,Math.floor(i/n)*size,size,size);});
+    if(cursor){
+      ctx.strokeStyle="#b7762e";ctx.lineWidth=2;
+      ctx.strokeRect(cursor[0]*size+.5,cursor[1]*size+.5,size-1,size-1);
+    }
+  }
+}
+
+function label(text,name){
+  const element=document.createElement(name);
+  element.textContent=text;
+  return element;
+}
+
+function markDirty(){
+  if(model){
+    model=null;
+    current=0;
+    controls.pose.textContent="";
+    outputs.forEach(({cast,percentage})=>{fill(cast,null);percentage.textContent="";});
+    if(drawScene){
+      drawScene.upload(new Float32Array(0),new Uint32Array(0));
+      drawScene(poses,camera);
+    }
+    if(paintFallback) paintFallback(-1);
+    lock(false);
+  }
+  controls.status.textContent="그림을 수정했어요. 조각 만들기를 누르면 새로 맞춰요.";
+}
+
+function drawing(view,index){
+  const cursor=[13,13];
+  let previousStroke=null;
+  function paint(x,y){
+    for(const [dx,dy] of [[0,0],[-1,0],[1,0],[0,-1],[0,1]]){
+      if(x+dx>=0 && x+dx<n && y+dy>=0 && y+dy<n) copied[index][(y+dy)*n+x+dx]=ink;
+    }
+  }
+  function drag(event){
+    const rect=view.getBoundingClientRect();
+    const coordinate=value=>Math.max(0,Math.min(n-1,Math.floor(value*n)));
+    const x=coordinate((event.clientX-rect.left)/rect.width);
+    const y=coordinate((event.clientY-rect.top)/rect.height);
+    const [ax,ay]=previousStroke??[x,y];
+    const ticks=Math.max(1,Math.abs(x-ax),Math.abs(y-ay));
+    for(let i=0;i<=ticks;i++) paint(Math.round(ax+(x-ax)*i/ticks),Math.round(ay+(y-ay)*i/ticks));
+    previousStroke=[x,y];fill(view,copied[index]);markDirty();
+  }
+  view.addEventListener("pointerdown",event=>{
+    if(busy) return;
+    view.setPointerCapture(event.pointerId);drag(event);
+  });
+  view.addEventListener("pointermove",event=>{if(!busy && view.hasPointerCapture(event.pointerId)) drag(event);});
+  view.addEventListener("lostpointercapture",()=>{previousStroke=null;});
+  view.addEventListener("focus",()=>fill(view,copied[index],cursor));
+  view.addEventListener("blur",()=>fill(view,copied[index]));
+  view.addEventListener("keydown",event=>{
+    const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+    if(busy || (!(event.key in arrows) && event.key!==" ")) return;
+    event.preventDefault();
+    if(event.key===" "){paint(...cursor);markDirty();}
+    else arrows[event.key].forEach((step,i)=>cursor[i]=Math.max(0,Math.min(n-1,cursor[i]+step)));
+    fill(view,copied[index],cursor);
+  });
+}
+
+function makeCards(){
+  const region=document.querySelector("#targets");
+  names.forEach((name,i)=>{
+    const tile=document.createElement("div");tile.className="tile";
+    const header=document.createElement("header");header.append(label(name,"span"));
+    const percentage=label("","output");header.append(percentage);tile.append(header);
+    const surface=document.createElement("canvas"),cast=document.createElement("canvas");
+    [surface,cast].forEach(one=>{one.width=one.height=n*8;});
+    surface.className="drawing";surface.tabIndex=0;
+    surface.setAttribute("aria-label",name+" 그리기. 화살표로 칸 이동, 스페이스바로 칠하기.");
+    cast.setAttribute("aria-label",name+"의 조각 투영");
+    const left=document.createElement("div"),right=document.createElement("div");
+    left.append(label("그린 그림","label"),surface);right.append(label("투영","label"),cast);
+    drawing(surface,i);tile.append(left,right);region.append(tile);
+    inputs.push(surface);outputs.push({cast,percentage});
+  });
+}
+
+function loadPreset(index){
+  copied=presets[index].masks.map(encoded=>Uint8Array.from(atob(encoded),character=>character.charCodeAt(0)));
+  inputs.forEach((one,i)=>fill(one,copied[i]));
+  markDirty();
+}
+
+function lock(value){
+  busy=value;
+  ["presets","build","draw","erase","clear"].forEach(name=>controls[name].disabled=value);
+  controls.play.disabled=value||!model;
+  controls.previous.disabled=value||!model||current===0;
+  controls.next.disabled=value||!model||current===model.route.sequence.length;
+}
+
+function position(){
+  const held=model.route.stops.indexOf(current);
+  const suffix=held>=0?` · ${names[held]}`:"";
+  controls.pose.textContent=`${current} / ${model.route.sequence.length}회 회전${suffix}`;
+  if(paintFallback) paintFallback(held);
+}
+
+function initializeRenderer(){
+  if(drawScene || paintFallback) return;
+  const gl=canvas.getContext("webgl2",{antialias:true,alpha:false,depth:true});
+  if(gl){
+    try{
+      drawScene=renderer(gl,new Float32Array(0),new Uint32Array(0));
+      return;
+    }catch{
+      const substitute=canvas.cloneNode(false);
+      canvas.replaceWith(substitute);
+      canvas=substitute;
+    }
+  }
+  paintFallback=held=>{
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#192633";ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#efd8af";ctx.font="21px system-ui";
+    ctx.fillText("이 화면에서 3D가 꺼져 있어 정지 자세의 벽 투영을 보여 줍니다.",30,46);
+    if(held<0 || !model) return;
+    const size=15,x0=canvas.width/2-n*size/2,y0=canvas.height/2-n*size/2+25;
+    ctx.fillStyle="#e2d6bd";ctx.fillRect(x0,y0,n*size,n*size);
+    ctx.fillStyle="#263442";
+    model.casts[held].forEach((bit,i)=>{if(bit)ctx.fillRect(x0+i%n*size,y0+Math.floor(i/n)*size,size,size);});
+  };
+}
+
+async function build(){
+  if(busy) return;
+  lock(true);controls.status.textContent="회전 경로를 계산하는 중";
+  await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+  try{
+    const revision=ShadowWorkbench.fit(copied,n);
+    initializeRenderer();
+    const geometry=drawScene?ShadowWorkbench.mesh(revision.body,n):null;
+    if(drawScene) drawScene.upload(geometry.vertices,geometry.indices);
+    model=revision;
+    current=0;poses=settings.group_centers.map(identity);
+    outputs.forEach(({cast,percentage},i)=>{
+      fill(cast,model.casts[i]);percentage.textContent=Math.round(100*model.scores[i])+"% 겹침";
+    });
+    controls.status.textContent=`${model.route.sequence.length}회의 90° 회전 경로를 골랐어요.`;
+    if(drawScene) drawScene(poses,camera);
+    position();
+  }catch(error){controls.status.textContent=error.message;}
+  finally{lock(false);}
+}
+
+async function moveOne(direction){
+  const [axis,layer,sign]=model.route.sequence[direction===1?current:current-1];
+  const action=[axis,layer,direction*sign];
+  const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(drawScene && !reduced){
+    await new Promise(resolve=>{
+      let beginning;
+      const update=time=>{
+        beginning??=time;
+        const u=Math.min(1,(time-beginning)/650);
+        drawScene(turned(action,action[2]*Math.PI/2*u*u*(3-2*u)),camera);
+        if(u<1) requestAnimationFrame(update);else resolve();
+      };
+      requestAnimationFrame(update);
+    });
+  }
+  commit(action);current+=direction;
+  if(drawScene) drawScene(poses,camera);
+  controls.status.textContent=`${layers[axis].split("·")[layer+1]} 층을 돌렸어요.`;
+  position();
+}
+
+async function operate(direction=null){
+  if(!model || busy || (direction===1 && current===model.route.sequence.length) || (direction===-1 && current===0)) return;
+  lock(true);
+  try{
+    if(direction!==null){await moveOne(direction);return;}
+    current=0;poses=settings.group_centers.map(identity);
+    if(drawScene) drawScene(poses,camera);
+    position();
+    const pause=()=>new Promise(resolve=>setTimeout(resolve,640));
+    await pause();
+    while(current<model.route.sequence.length){
+      await moveOne(1);
+      if(paintFallback || model.route.stops.includes(current))await pause();
+    }
+  }catch(error){controls.status.textContent=error.message;}
+  finally{lock(false);}
+}
+
+makeCards();
+presets.forEach(({label:name},i)=>{const option=label(name,"option");option.value=i;controls.presets.append(option);});
+controls.presets.onchange=()=>loadPreset(Number(controls.presets.value));
+controls.draw.onclick=controls.erase.onclick=event=>{
+  ink=Number(event.target.id==="draw");
+  controls.draw.setAttribute("aria-pressed",String(!!ink));
+  controls.erase.setAttribute("aria-pressed",String(!ink));
+};
+controls.clear.onclick=()=>{copied.forEach(mask=>mask.fill(0));inputs.forEach(one=>fill(one,null));markDirty();};
+controls.build.onclick=build;
+controls.play.onclick=()=>operate();
+controls.previous.onclick=()=>operate(-1);
+controls.next.onclick=()=>operate(1);
+loadPreset(0);build();
+</script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 24,
+  "guidance_scale": 6.5,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "photograph, shadows, gradient, textures, grey, horizon, scenery, sky, letters, watermarks, multiple objects, detached lines, background details, islands, detached shapes",
+  "prompts": {
+    "boat": "A single small paper origami sailboat with two full triangular sails and a low wide hull, seen exactly in side profile. Bold solid black papercut silhouette with a simple clean contour. One connected shape, isolated and centered on a completely blank white background. No ripples, no markings.",
+    "wave": "A single large ocean wave curling sharply toward the left, like a crest that breaks over a wide solid base of water. Seen exactly in side profile. One connected bold solid black papercut silhouette with a clean strong contour. Centered on a completely blank white background. No droplets, no foam texture.",
+    "lighthouse": "A single coastal lighthouse with a tall slightly tapered round tower, a recognizable wide lantern room and a pointed roof, standing on one short wide base of rock. Viewed straight on. One connected bold solid black papercut silhouette with crisp outer edges. Centered and isolated on a completely blank white background."
+  },
+  "seeds": {
+    "key": [0, 0, 0, 0, 0, 0],
+    "boat": [
+      8101,
+      8102,
+      8103,
+      8104,
+      8105,
+      8106
+    ],
+    "wave": [
+      8111,
+      8112,
+      8113,
+      8114,
+      8115,
+      8116
+    ],
+    "lighthouse": [
+      8121,
+      8122,
+      8123,
+      8124,
+      8125,
+      8126
+    ]
+  }
+}

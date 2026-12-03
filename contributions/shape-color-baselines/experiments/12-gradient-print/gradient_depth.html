@@ -1,0 +1,212 @@
+<div id="gradient-depth-9271">
+  <div class="viz-controls depth-controls">
+    <label class="form-label">수정 목표
+      <select class="form-select" id="gradient-depth-target">
+        <option value="crescent">보름달을 초승달로</option>
+        <option value="broken-reflection">둥근 반사를 물결로</option>
+      </select>
+    </label>
+    <label class="form-label">시점
+      <select class="form-select" id="gradient-depth-view">
+        <option value="orbit">입체로 보기</option>
+        <option value="side">옆에서 층 보기</option>
+        <option value="top">위에서 보기</option>
+      </select>
+    </label>
+  </div>
+  <canvas class="cursor-interaction" role="img" aria-label="원본 풍경과 실제 SDXL 그래디언트를 여섯 개 층에 펼친 입체 비교. 드래그로 회전할 수 있습니다."></canvas>
+  <div class="depth-key text-small text-muted">
+    <span>층 사이 높이 · 모델에서 측정한 위치</span>
+    <span>각 표면의 돌출과 색 · 층 내 상대 그래디언트 크기</span>
+  </div>
+</div>
+<style>
+  #gradient-depth-9271 { display:grid; gap:calc(var(--font-size-base)*.55); }
+  #gradient-depth-9271 .depth-controls { justify-content:flex-start; gap:calc(var(--font-size-base)*.75); }
+  #gradient-depth-9271 .depth-controls label { min-width:0; }
+  #gradient-depth-9271 canvas { display:block; width:100%; height:auto; aspect-ratio: 1.62; touch-action:none; }
+  #gradient-depth-9271 .depth-key { display:flex; flex-wrap:wrap; gap:.25em 1.1em; }
+  @media(max-width:550px) { #gradient-depth-9271 canvas { aspect-ratio:1.13; } }
+</style>
+<script type="application/json" id="gradient-depth-data">__DEPTH_DATA__</script>
+<script>
+(() => {
+  const root = document.getElementById('gradient-depth-9271');
+  const canvas = root.querySelector('canvas');
+  const ctx = canvas.getContext('2d');
+  const choices = root.querySelector('#gradient-depth-target');
+  const views = root.querySelector('#gradient-depth-view');
+  const source = JSON.parse(document.getElementById('gradient-depth-data').textContent);
+  const {cols, rows, labels} = source;
+  const presets = {orbit:[-.37,.55],side:[-.17,.26],top:[0,1.34]};
+  let yaw=presets.orbit[0], pitch=presets.orbit[1], active=choices.value, held=null;
+  let requested=0;
+  const original = new Image();
+  original.src=source.original;
+  original.onload=drawSoon;
+  const x0=-1, x1=1, y0=-.67, y1=.67;
+  const step=.245, base=.13;
+  const points=[];
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++) points.push([x0+(x1-x0)*c/(cols-1),y0+(y1-y0)*r/(rows-1)]);
+
+  function geometry(blob) {
+    return blob.map((encoded, layer) => {
+      const values=Uint8Array.from(atob(encoded), t=>t.charCodeAt(0));
+      const verts=points.map(([x,y],i)=>[x,y,base+layer*step+.155*(values[i]/255)**.92]);
+      const cells=[];
+      for(let r=0;r<rows-1;r++) for(let c=0;c<cols-1;c++) {
+        const j=r*cols+c;
+        const idx=[j,j+1,j+1+cols,j+cols];
+        const top=Math.max(...idx.map(i=>values[i]))/255;
+        if(top<.10) continue;
+        const mean=idx.reduce((a,i)=>a+values[i],0)/1020;
+        cells.push({idx, top, mean});
+      }
+      return {verts,cells};
+    });
+  }
+  const grids=Object.fromEntries(Object.entries(source.fields).map(([name,blob])=>[name,geometry(blob)]));
+
+  function theme(name,fallback) {
+    return getComputedStyle(root).getPropertyValue(name).trim() || fallback;
+  }
+
+  function drawSoon() {
+    if(!requested) requested=requestAnimationFrame(()=>{requested=0; draw();});
+  }
+
+  function polygon(corners) {
+    ctx.beginPath();
+    corners.forEach(([x,y],i)=>i===0?ctx.moveTo(x,y):ctx.lineTo(x,y));
+    ctx.closePath();
+  }
+
+  function draw() {
+    const rect=canvas.getBoundingClientRect();
+    if(!rect.width || !rect.height) return;
+    const w=rect.width, h=rect.height, d=Math.min(2,window.devicePixelRatio || 1);
+    if(canvas.width!==Math.round(w*d) || canvas.height!==Math.round(h*d)) {
+      canvas.width=Math.round(w*d); canvas.height=Math.round(h*d);
+    }
+    ctx.setTransform(d,0,0,d,0,0);
+    ctx.clearRect(0,0,w,h);
+    const ink=theme('--foreground','currentColor');
+    const muted=theme('--muted-foreground',ink);
+    const border=theme('--border',ink);
+    const tile=theme('--muted',ink);
+    const cool=theme('--blue',ink);
+    const warm=theme('--orange',ink);
+    const ca=Math.cos(yaw), sa=Math.sin(yaw), ch=Math.cos(pitch), sh=Math.sin(pitch);
+    function raw([x,y,z]) {
+      const turn=sa*x+ca*y;
+      return [ca*x-sa*y, sh*turn-ch*z, ch*turn+sh*z];
+    }
+    const corners=z=>[[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z]];
+    const upper=base+(labels.length-1)*step+.17;
+    const frame=[...corners(0),...corners(upper)].map(raw);
+    const minx=Math.min(...frame.map(p=>p[0])), maxx=Math.max(...frame.map(p=>p[0]));
+    const miny=Math.min(...frame.map(p=>p[1])), maxy=Math.max(...frame.map(p=>p[1]));
+    const narrow=w<570;
+    const textWidth=narrow?17:157;
+    const scale=Math.min((w-textWidth-30)/(maxx-minx),(h-32)/(maxy-miny));
+    const left=(w-textWidth-(maxx-minx)*scale)/2;
+    const top=(h-(maxy-miny)*scale)/2;
+    function project(v) {
+      const [x,y,z]=raw(v);
+      return [left+(x-minx)*scale,top+(y-miny)*scale,z];
+    }
+    const originalPlane=corners(0).map(project);
+    if(original.complete && original.naturalWidth) {
+      const [a,b,,d]=originalPlane;
+      ctx.save();
+      ctx.globalAlpha=.88;
+      ctx.transform((b[0]-a[0])/original.width,(b[1]-a[1])/original.width,
+                    (d[0]-a[0])/original.height,(d[1]-a[1])/original.height,a[0],a[1]);
+      ctx.drawImage(original,0,0);
+      ctx.restore();
+    }
+    polygon(originalPlane);
+    ctx.strokeStyle=border;
+    ctx.lineWidth=1;
+    ctx.stroke();
+    const anchors=[{label:'원본 그림',point:originalPlane[2]}];
+
+    grids[active].forEach((layer,i)=>{
+      const plane=corners(base+i*step).map(project);
+      polygon(plane);
+      ctx.fillStyle=tile;
+      ctx.globalAlpha=.15;
+      ctx.fill();
+      ctx.globalAlpha=.78;
+      ctx.strokeStyle=border;
+      ctx.stroke();
+      const vertices=layer.verts.map(project);
+      const cells=layer.cells.map(cell=>{
+        const poly=cell.idx.map(j=>vertices[j]);
+        return {poly, score:cell.mean, top:cell.top, depth:poly.reduce((v,p)=>v+p[2],0)/4};
+      }).sort((a,b)=>a.depth-b.depth);
+      for(const {poly,score,top} of cells) {
+        polygon(poly);
+        ctx.fillStyle=cool;
+        ctx.globalAlpha=Math.min(.77,.07+score*.91)*(top<.18?.55:1);
+        ctx.fill();
+        if(score>.57) {
+          ctx.fillStyle=warm;
+          ctx.globalAlpha=(score-.57)*.95;
+          ctx.fill();
+        }
+        if(score>.22) {
+          ctx.strokeStyle=cool;
+          ctx.globalAlpha=.07;
+          ctx.lineWidth=.66;
+          ctx.stroke();
+        }
+      }
+      anchors.push({label:labels[i],point:plane[2]});
+    });
+    ctx.globalAlpha=1;
+    if(!narrow) {
+      const fontSize=Math.max(12,parseFloat(getComputedStyle(root).fontSize)*.89);
+      ctx.font=`${fontSize}px ${getComputedStyle(root).fontFamily}`;
+      ctx.textBaseline='middle';
+      const labelX=w-137;
+      const ordered=[...anchors].sort((a,b)=>a.point[1]-b.point[1]);
+      let previous=12;
+      ordered.forEach((mark,i)=>{
+        const max=h-11-(ordered.length-i-1)*19;
+        mark.textY=Math.min(max,Math.max(mark.point[1],previous+19));
+        previous=mark.textY;
+      });
+      for(const {point,textY,label} of ordered) {
+        ctx.beginPath();
+        ctx.moveTo(point[0],point[1]);
+        ctx.lineTo(labelX-18,textY);
+        ctx.lineTo(labelX-6,textY);
+        ctx.strokeStyle=border;
+        ctx.lineWidth=1;
+        ctx.stroke();
+        ctx.fillStyle=label==='원본 그림'?ink:muted;
+        ctx.fillText(label,labelX,textY);
+      }
+    }
+  }
+
+  choices.addEventListener('change',()=>{active=choices.value; drawSoon();});
+  views.addEventListener('change',()=>{[yaw,pitch]=presets[views.value]; drawSoon();});
+  canvas.addEventListener('pointerdown',e=>{
+    held=[e.clientX,e.clientY,yaw,pitch];
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener('pointermove',e=>{
+    if(!held) return;
+    yaw=Math.min(1.25,Math.max(-1.25,held[2]+(e.clientX-held[0])*.008));
+    pitch=Math.max(.15,Math.min(1.35,held[3]+(held[1]-e.clientY)*.007));
+    drawSoon();
+  });
+  canvas.addEventListener('pointerup',()=>{held=null;});
+  canvas.addEventListener('pointercancel',()=>{held=null;});
+  new ResizeObserver(drawSoon).observe(canvas);
+  new MutationObserver(drawSoon).observe(document.documentElement,{attributes:true,attributeFilter:['class','style','data-theme']});
+  drawSoon();
+})();
+</script>

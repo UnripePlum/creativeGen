@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>눈높이</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#ece7dc;--ink:#242923;--blue:#314f93;--line:#c7c1b2}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:30px 32px 38px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:16px;flex-wrap:wrap}
+h1{font:500 clamp(2rem,6vw,3.4rem)/1.1 Georgia,serif;font-family:"Malgun Gothic",serif;margin:0;letter-spacing:-.085em}
+nav,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;background:#f5f1e7;border:1px solid var(--line);padding:9px 14px;min-height:41px;cursor:pointer}
+button[aria-pressed=true],button.primary{background:var(--blue);border-color:var(--blue);color:#fcf9f1}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,input:focus-visible{outline:2px solid #244e9c;outline-offset:3px}
+figure{margin:0}
+canvas{width:100%;height:auto;aspect-ratio:16/9;display:block;background:#a29c8a;border:1px solid #666151;touch-action:none;cursor:ew-resize}
+.controls{display:grid;grid-template-columns:minmax(210px,1fr) auto;align-items:center;gap:9px 24px;margin-top:14px}
+.ranges{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.range{display:flex;gap:8px;align-items:center;white-space:nowrap}
+input{accent-color:var(--blue);width:min(14vw,155px)}
+#status{margin:9px 0 0;color:#55564a;min-height:1.5rem}
+#dimensions{margin:0;color:#55564a;justify-self:end;font-variant-numeric:tabular-nums}
+@media(max-width:800px){main{padding:18px}.controls{grid-template-columns:1fr}.range input{width:125px}#dimensions{justify-self:start}}
+</style>
+<main>
+<header><h1>눈높이</h1><nav aria-label="장면">
+<button data-scene="ring" aria-pressed="true">흩어진 고리</button>
+<button data-scene="bob" aria-pressed="false">멀어지는 추</button>
+</nav></header>
+<figure><canvas id="view" width="864" height="486" aria-label="마우스로 좌우로 끌 수 있는 3D 장면"></canvas></figure>
+<div class="controls">
+<div class="ranges">
+<label class="range">시점 <input id="angle" type="range" min="-2.6" max="2.6" step=".01" value="2.35"></label>
+<label id="depthControl" class="range" hidden>놓을 거리 <input id="depth" type="range" min="3.35" max="7.8" step=".01" value="3.35" disabled></label>
+</div>
+<div class="actions">
+<button id="front">정면으로</button>
+<button id="commit" class="primary">고리로 확정</button>
+<button id="demo">자동 시연</button>
+<button id="reset">초기화</button>
+</div>
+<p id="status" aria-live="polite"></p>
+<p id="dimensions"></p>
+</div>
+</main>
+<script>
+'use strict';
+const ui=Object.fromEntries(['view','angle','depth','depthControl','front','commit','demo','reset','status','dimensions'].map(id=>[id,document.getElementById(id)]));
+const gl=ui.view.getContext('webgl2',{antialias:false,alpha:false});
+if(!gl){ui.status.textContent='WebGL 2가 필요한 시안입니다.';throw Error('WebGL 2 unavailable');}
+const vertex=`#version 300 es
+in vec2 point;
+void main(){gl_Position=vec4(point,0.,1.);}
+`;
+const fragment=`#version 300 es
+precision highp float;
+uniform vec2 resolution;
+uniform vec3 eye;
+uniform vec3 look;
+uniform float joined;
+uniform float reach;
+uniform int scene;
+out vec4 color;
+const vec3 eye0=vec3(0.,1.62,-6.40);
+const vec3 ringCenter=vec3(0.,1.47,0.);
+const vec3 bobCenter=vec3(0.,1.55,-3.05);
+const vec3 lamp=vec3(-3.,4.7,-3.8);
+const float tau=6.2831853;
+vec2 nearest(vec2 a,vec2 b){return a.x<b.x?a:b;}
+float box(vec3 p,vec3 b){
+    vec3 q=abs(p)-b;
+    return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);
+}
+float cappedCylinder(vec3 p,float r,float h){
+    vec2 d=abs(vec2(length(p.xz),p.y))-vec2(r,h);
+    return min(max(d.x,d.y),0.)+length(max(d,0.));
+}
+float annulus(vec3 q,float centerAngle){
+    vec2 local=q.xy;
+    float radial=length(local);
+    float ring=max(abs(radial-1.02)-.143,abs(q.z)-.088);
+    if(centerAngle<0.)return ring;
+    // Each section is a radial sector of the same authored silhouette.
+    float sector=cos(1.054)*radial-dot(local,vec2(cos(centerAngle),sin(centerAngle)));
+    return max(ring,sector);
+}
+vec2 ringModel(vec3 p){
+    if(joined>.9999)return vec2(annulus(p-ringCenter,-1.),2.);
+    vec2 hit=vec2(100.,2.);
+    for(int i=0;i<3;i++){
+        float original=i==0?.73:(i==1?1.0:1.25);
+        float k=mix(original,1.,joined);
+        vec3 q=eye0+(p-eye0)/k-ringCenter;
+        hit.x=min(hit.x,annulus(q,.51+float(i)*tau/3.)*k);
+    }
+    return hit;
+}
+vec2 bobModel(vec3 p){
+    float k=reach/3.35;
+    vec3 q=eye0+(p-eye0)/k-bobCenter;
+    float taper=.055+.210*clamp((q.y+.49)/.55,0.,1.);
+    float body=max((length(q.xz)-taper)*.92,max(-q.y-.475,q.y-.147));
+    vec2 hit=vec2(body*k,3.);
+    hit=nearest(hit,vec2(cappedCylinder(q-vec3(0.,.168,0.),.245,.029)*k,4.));
+    hit=nearest(hit,vec2(cappedCylinder(q-vec3(0.,.233,0.),.078,.045)*k,3.));
+    vec3 center=eye0+(bobCenter-eye0)*k;
+    float cap=center.y+.264*k;
+    float top=3.71;
+    vec3 tether=p-vec3(center.x,(cap+top)*.5,center.z);
+    return nearest(hit,vec2(cappedCylinder(tether,.010,(top-cap)*.5),5.));
+}
+vec2 world(vec3 p){
+    vec2 hit=vec2(p.y,0.);
+    hit=nearest(hit,vec2(4.35-p.z,1.));
+    hit=nearest(hit,vec2(4.15-p.y,1.));
+    hit=nearest(hit,vec2(5.7-abs(p.x),1.));
+    if(scene==0){
+        hit=nearest(hit,ringModel(p));
+    }else{
+        hit=nearest(hit,bobModel(p));
+        // The two suspended ceramic measures are identical in world space.
+        hit=nearest(hit,vec2(box(p-vec3(.89,1.44,-3.05),vec3(.047,.38,.046)),6.));
+        hit=nearest(hit,vec2(box(p-vec3(-1.74,1.44,1.40),vec3(.047,.38,.046)),6.));
+        hit=nearest(hit,vec2(cappedCylinder(p-vec3(.89,2.765,-3.05),.006,.945),5.));
+        hit=nearest(hit,vec2(cappedCylinder(p-vec3(-1.74,2.765,1.40),.006,.945),5.));
+    }
+    return hit;
+}
+vec3 normal(vec3 p){
+    vec2 e=vec2(.004,0.);
+    return normalize(vec3(world(p+e.xyy).x-world(p-e.xyy).x,
+                          world(p+e.yxy).x-world(p-e.yxy).x,
+                          world(p+e.yyx).x-world(p-e.yyx).x));
+}
+float softShadow(vec3 p,vec3 direction,float maxDist){
+    float shadow=1.;
+    float t=.026;
+    for(int i=0;i<26;i++){
+        float d=world(p+direction*t).x;
+        shadow=min(shadow,9.*d/t);
+        t+=clamp(d,.022,.37);
+        if(t>maxDist || shadow<.02)break;
+    }
+    return clamp(shadow,0.,1.);
+}
+vec3 material(vec3 p,float id){
+    if(id<.5){
+        vec3 floor=vec3(.49,.466,.402);
+        float hair=.018*sin(52.*p.x)*sin(61.*p.z);
+        vec2 grid=abs(fract((p.xz+vec2(0.,.45))*.5)-.5);
+        float line=1.-smoothstep(.001,.003,min(grid.x,grid.y));
+        return floor+hair-line*.038;
+    }
+    if(id<1.5){
+        float seam=(1.-smoothstep(.002,.005,abs(abs(p.x)-2.12)))*smoothstep(4.29,4.35,p.z);
+        return vec3(.84,.809,.733)-seam*.052;
+    }
+    if(id<2.5)return vec3(.096,.24,.64);
+    if(id<3.5)return vec3(.81,.42,.12);
+    if(id<4.5)return vec3(.59,.30,.111);
+    if(id<5.5)return vec3(.21,.19,.155);
+    return vec3(.16,.27,.50);
+}
+void main(){
+    vec3 f=normalize(look-eye), r=normalize(cross(vec3(0.,1.,0.),f)), u=cross(f,r);
+    vec2 screen=(gl_FragCoord.xy*2.-resolution)/resolution.y*.48;
+    vec3 ray=normalize(f+screen.x*r+screen.y*u);
+    float t=0.;
+    vec2 hit=vec2(0.);
+    for(int i=0;i<112;i++){
+        hit=world(eye+ray*t);
+        if(hit.x<.003 || t>25.)break;
+        t+=clamp(hit.x*.85,.003,1.2);
+    }
+    if(t>25.){color=vec4(.35,.34,.30,1.);return;}
+    vec3 p=eye+t*ray;
+    vec3 n=normal(p);
+    vec3 lighting=lamp-p;
+    float d=length(lighting);
+    vec3 light=lighting/d;
+    float lambert=max(dot(n,light),0.);
+    float tint=.68+.12*n.y;
+    float shadow=softShadow(p+n*.017,light,d);
+    float diffus=lambert*shadow*.48/(1.+.015*d*d);
+    vec3 albedo=material(p,hit.y);
+    float shine=pow(max(dot(normalize(light-ray),n),0.),38.)*
+                (hit.y>2.5 && hit.y<4.5?.27:.075)*shadow;
+    float paper=.012*sin(dot(p,vec3(37.,27.,21.)))*sin(dot(p,vec3(39.,-17.,-24.)));
+    vec3 rgb=clamp(albedo*(tint+diffus)+shine+paper,0.,1.);
+    color=vec4(pow(rgb,vec3(.83)),1.);
+}`;
+function compile(type,code){
+    const shader=gl.createShader(type);
+    gl.shaderSource(shader,code);gl.compileShader(shader);
+    if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));
+    return shader;
+}
+const program=gl.createProgram();
+gl.attachShader(program,compile(gl.VERTEX_SHADER,vertex));gl.attachShader(program,compile(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);
+const buffer=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const position=gl.getAttribLocation(program,'point');
+gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+const uniform=Object.fromEntries(['resolution','eye','look','joined','reach','scene'].map(name=>[name,gl.getUniformLocation(program,name)]));
+gl.uniform2f(uniform.resolution,ui.view.width,ui.view.height);
+const near=3.35,far=7.8;
+const state={scene:'ring',angle:2.35,depth:near,joined:0,held:false,placed:false};
+const ease=t=>t*t*(3-2*t);
+let animation=0,demoing=false,drag=null;
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+function update(){
+    const ring=state.scene==='ring';
+    const aligned=Math.abs(state.angle)<.025;
+    ui.angle.value=state.angle;ui.depth.value=state.depth;
+    ui.depthControl.style.display=ring?'none':'flex';
+    ui.depth.disabled=ring||!state.held||demoing;
+    ui.angle.disabled=state.held||demoing;
+    ui.front.disabled=state.held||demoing;
+    ui.commit.textContent=ring?'고리로 확정':state.held?'이 위치에 놓기':'추 잡기';
+    ui.commit.disabled=demoing||(ring ? !aligned||state.joined>0 : !aligned||state.placed);
+    if(ring){
+        ui.dimensions.textContent='';
+        ui.status.textContent=state.joined>.999?'옆으로 움직여도 고리는 한 덩어리로 남습니다.'
+            :aligned?'세 조각이 고리 하나로 보입니다.':'좌우로 움직여 조각들의 깊이를 확인한 뒤 정면에 서 보세요.';
+    }else{
+        ui.dimensions.textContent='거리 '+state.depth.toFixed(2)+' m · 지름 '+(.53*state.depth/near).toFixed(2)+' m';
+        ui.status.textContent=state.held?'놓을 거리를 바꿔 보세요. 추의 화면 크기는 그대로입니다.'
+            :state.placed?'추를 놓았습니다. 옆으로 움직여 파란 막대와 크기를 비교해 보세요.'
+            :'파란 막대 두 개는 같은 높이입니다. 정면에서 추를 잡아 보세요.';
+    }
+}
+function draw(){
+    const centered=state.held ? 0:state.angle;
+    gl.uniform3f(uniform.eye,centered,1.62,-6.40);
+    gl.uniform3f(uniform.look,0.,state.scene==='ring'?1.40:1.39,-.10);
+    gl.uniform1f(uniform.joined,state.joined);
+    gl.uniform1f(uniform.reach,state.depth);
+    gl.uniform1i(uniform.scene,state.scene==='ring'?0:1);
+    gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function refresh(){update();draw();}
+function reset(scene=state.scene){
+    animation++;demoing=false;
+    Object.assign(state,{scene,angle:scene==='ring'?2.35:0.,depth:near,joined:0,held:false,placed:false});
+    document.querySelectorAll('[data-scene]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.scene===scene)));
+    refresh();
+}
+function tween(ms,change,token=animation){
+    return new Promise(resolve=>{
+        let start=null;
+        function tick(time){
+            if(token!==animation){resolve(false);return;}
+            if(start===null)start=time;
+            const t=clamp((time-start)/ms,0,1);
+            change(ease(t));refresh();
+            if(t<1)requestAnimationFrame(tick);else resolve(true);
+        }
+        requestAnimationFrame(tick);
+    });
+}
+function moveTo(value,ms=660){
+    const from=state.angle;
+    return tween(ms,t=>{state.angle=from+(value-from)*t;});
+}
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+async function play(){
+    const scene=state.scene;
+    reset(scene);const token=animation;demoing=true;refresh();
+    await wait(440);if(token!==animation)return;
+    if(scene==='ring'){
+        if(!await moveTo(0,950))return;
+        await wait(520);if(token!==animation)return;
+        if(!await tween(920,t=>{state.joined=t;},token))return;
+    }else{
+        state.held=true;refresh();
+        if(!await tween(1550,t=>{state.depth=near+(far-near)*t;},token))return;
+        state.held=false;state.placed=true;refresh();
+    }
+    await wait(520);if(token!==animation)return;
+    if(!await moveTo(2.35,1050))return;
+    demoing=false;refresh();
+}
+ui.angle.oninput=()=>{
+    if(state.held||demoing)return;
+    animation++;state.angle=Number(ui.angle.value);refresh();
+};
+ui.depth.oninput=()=>{if(state.held){state.depth=Number(ui.depth.value);refresh();}};
+ui.front.onclick=()=>{animation++;moveTo(0);};
+ui.commit.onclick=()=>{
+    if(ui.commit.disabled)return;
+    if(state.scene==='ring'){
+        state.angle=0;
+        animation++;tween(740,t=>{state.joined=t;});
+    }else{
+        state.angle=0;
+        state.held=!state.held;
+        state.placed=!state.held;
+        refresh();
+    }
+};
+ui.demo.onclick=play;
+ui.reset.onclick=()=>reset();
+document.querySelectorAll('[data-scene]').forEach(button=>{button.onclick=()=>reset(button.dataset.scene);});
+ui.view.onpointerdown=ev=>{
+    if(state.held||demoing)return;
+    animation++;drag={x:ev.clientX,angle:state.angle};ui.view.setPointerCapture(ev.pointerId);
+};
+ui.view.onpointermove=ev=>{
+    if(drag){state.angle=clamp(drag.angle-(ev.clientX-drag.x)*.011,-2.6,2.6);refresh();}
+};
+ui.view.onlostpointercapture=()=>{drag=null;};
+reset();
+</script>
+</html>

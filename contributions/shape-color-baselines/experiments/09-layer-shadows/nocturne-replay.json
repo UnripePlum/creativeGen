@@ -1,0 +1,105 @@
+{
+  "n": 69,
+  "moves": [
+    [
+      1,
+      -1,
+      1
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      2,
+      0,
+      1
+    ]
+  ],
+  "checkpoints": [
+    0,
+    3,
+    7
+  ],
+  "budget": 0.07,
+  "spill_margin": 1.4,
+  "sources": [
+    {
+      "config": "clean-sea.json",
+      "subject": "bat",
+      "seed": 9179,
+      "fit": 0.88,
+      "offset": [
+        6,
+        -2
+      ],
+      "sha256": "e087662c40e6ecf83be6f48cbc77ec8223c492018c62a89889f982797178aab9",
+      "archived_source": "runs/e09-layer-shadows/clean-sea/raw/bat-9179.png"
+    },
+    {
+      "config": "clean-sea.json",
+      "subject": "moon",
+      "seed": 9206,
+      "fit": 0.88,
+      "offset": [
+        -6,
+        0
+      ],
+      "sha256": "a1089e786eab05b8057ce35fc4f106bc6b7211f514564f3fb46d23d17ad54b7c",
+      "archived_source": "runs/e09-layer-shadows/clean-sea/raw/moon-9206.png"
+    },
+    {
+      "config": "clean-sea.json",
+      "subject": "octopus",
+      "seed": 9230,
+      "fit": 0.88,
+      "offset": [
+        -2,
+        2
+      ],
+      "sha256": "8b774e809f154de3cffc4db5a305cda22849f888f364088cf4da7c63d2b72240",
+      "archived_source": "runs/e09-layer-shadows/clean-sea/raw/octopus-9230.png"
+    }
+  ],
+  "reference_arrays": {
+    "fit": {
+      "points": "c3cde40051b8a8d32c0f01929ba59c0467d49479e992fe4effa1be9083effad2",
+      "targets": "65481ade64ec4bcef2f6f46f2217fb6321587c5d4c4233aa72cf731e14c144b2",
+      "shadows": "d014f1b21c888f81554f1e7cfbc0b44230ada9578b388f966cd91662994e3495",
+      "depth_shadows": "ccd542a96c618d96159e9dd5b31e85a1a2a3f5a7f05f99c5ac2d43afd36de683"
+    },
+    "clean": {
+      "points": "34f2728332e0d838c6679bac98845dbb893bfd99486cfce6cf44537cea33cbfc",
+      "targets": "65481ade64ec4bcef2f6f46f2217fb6321587c5d4c4233aa72cf731e14c144b2",
+      "shadows": "4fe87cd29b660aece88ac7428f749bf4cb5587f818a92b08156213685aac1ab6",
+      "depth_shadows": "7ebb5f2806060d7fcab74b71b507cc4f93686715631ce3eb5484240bfcd42226"
+    },
+    "shape": {
+      "points": "272392ad4e90de712be441d13ab796a60eb6c96ee19f49d0007a1cc66e25d9db",
+      "targets": "65481ade64ec4bcef2f6f46f2217fb6321587c5d4c4233aa72cf731e14c144b2",
+      "shadows": "4fe87cd29b660aece88ac7428f749bf4cb5587f818a92b08156213685aac1ab6",
+      "depth_shadows": "2e125ef8e1e8c56315006e36e0315904a2f78fc861bdbad5c74e203acdfac457"
+    }
+  }
+}

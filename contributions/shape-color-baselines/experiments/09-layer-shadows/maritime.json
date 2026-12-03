@@ -1,0 +1,61 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 26,
+  "guidance_scale": 7,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "multiple examples, collage, repeated seamless pattern, reflections, frame, photo, realistic, shading, gradient, background, scene, scenery, horizon, landscape, text, watermark, disconnected, intricate lines",
+  "prompts": {
+    "lighthouse": "Lighthouse symbol, black stencil art. One solid black compact tower with a solid black pointed cap and a flared foundation against WHITE. Centered logo with wide white margin. Simple pictogram, bold shapes.",
+    "wave": "Simple surfing wave logo, one solid black shape, curling crest above a flat base. Isolated vector silhouette. Centered in white square, wide white margin.",
+    "whale": "One whale, side profile swimming to the right, single solid black silhouette on pure white background. Solid connected vector silhouette with broad body and tail curled upward, one wide flipper. Black pictogram. Empty white margin.",
+    "anchor": "One nautical anchor, solid black centered isolated silhouette, black vector pictogram with one ring, crossbar and broad hooked flukes on a pure white background. White empty margin."
+  },
+  "seeds": {
+    "key": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "lighthouse": [
+      8161,
+      8162,
+      8163,
+      8164,
+      8165,
+      8166
+    ],
+    "wave": [
+      8171,
+      8172,
+      8173,
+      8174,
+      8175,
+      8176
+    ],
+    "whale": [
+      8181,
+      8182,
+      8183,
+      8184,
+      8185,
+      8186
+    ],
+    "anchor": [
+      8191,
+      8192,
+      8193,
+      8194,
+      8195,
+      8196
+    ]
+  }
+}

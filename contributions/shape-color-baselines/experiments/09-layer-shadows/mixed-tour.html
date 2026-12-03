@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reef · 64가지 벽 그림자</title>
+  <style>
+    :root{color-scheme:dark;background:#121c22;color:#f2e7ce;font:16px "Malgun Gothic",system-ui,sans-serif}
+    *{box-sizing:border-box}
+    body{margin:0}
+    main{max-width:1350px;margin:auto;padding:clamp(16px,4vw,58px)}
+    h1{font:400 clamp(32px,6vw,76px)/1.04 Georgia,"Malgun Gothic",serif;margin:0 0 20px}
+    .layout{display:grid;grid-template-columns:minmax(0,4fr) minmax(168px,1.13fr);gap:22px}
+    figure{margin:0}
+    #scene{display:block;aspect-ratio:16/9;width:100%;background:#17262a}
+    #caption{margin:0;padding:12px 0;line-height:1.6;min-height:52px}
+    nav{display:flex;flex-wrap:wrap;gap:8px}
+    button{font:inherit;color:inherit;background:#243238;border:1px solid #60716b;padding:8px 13px;cursor:pointer}
+    button:hover{background:#34484d}
+    button:focus-visible{outline:2px solid #f3c179;outline-offset:3px}
+    #tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;align-content:start}
+    #tiles button{display:block;padding:0;aspect-ratio:1;opacity:.65;border:1px solid transparent}
+    #tiles button[aria-current="true"]{opacity:1;border-color:#efd39a}
+    #tiles img{display:block;width:100%}
+    @media(max-width:830px){.layout{grid-template-columns:1fr} #tiles{grid-template-columns:repeat(8,minmax(0,1fr))}}
+  </style>
+</head>
+<body><main>
+  <h1>Reef · 64가지 벽 그림자</h1>
+  <div class="layout">
+    <figure>
+      <img id="scene" width="896" height="504" alt="회전 조각과 오른쪽 벽의 그림자">
+      <figcaption id="caption" aria-live="polite"></figcaption>
+      <nav aria-label="회전 조작">
+        <button id="prev" type="button">이전</button>
+        <button id="next" type="button">다음</button>
+        <button id="play" type="button" aria-pressed="false">자동 재생</button>
+      </nav>
+    </figure>
+    <div id="tiles" role="group" aria-label="64가지 자세"></div>
+  </div>
+</main>
+<script type="application/json" id="tour-data">__TOUR_DATA__</script>
+<script>
+const data = JSON.parse(document.getElementById('tour-data').textContent);
+const display = document.getElementById('scene');
+const caption = document.getElementById('caption');
+const play = document.getElementById('play');
+const board = document.getElementById('tiles');
+const tiles = [];
+let selected = 0;
+let loop = null;
+
+function show(index) {
+  const count = data.poses.length;
+  const state = ((index % count) + count) % count;
+  tiles[selected].removeAttribute('aria-current');
+  selected = state;
+  tiles[state].setAttribute('aria-current', 'true');
+  display.src = data.poses[state].scene;
+  const turn = data.turns[state];
+  const layer = (turn.layer === 0) ? '중간층' : ((turn.layer < 0) ? '음의 끝층' : '양의 끝층');
+  const sign = (turn.direction > 0) ? '+' : '−';
+  caption.textContent = `${state + 1} / ${count} · 다음 동작 ${turn.axis}축 ${layer} ${sign}90° · 그림자 ${turn.changed}% 변화`;
+}
+
+function toggle() {
+  if (loop === null) {
+    loop = setInterval(() => show(selected + 1), 720);
+    play.textContent = '일시 정지';
+  } else {
+    clearInterval(loop);
+    loop = null;
+    play.textContent = '자동 재생';
+  }
+  play.setAttribute('aria-pressed', String(loop !== null));
+  caption.setAttribute('aria-live', loop === null ? 'polite' : 'off');
+}
+
+data.poses.forEach((pose, i) => {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.setAttribute('aria-label', `자세 ${i + 1}`);
+  const thumb = document.createElement('img');
+  thumb.src = pose.shadow;
+  thumb.alt = '';
+  button.append(thumb);
+  button.addEventListener('click', () => show(i));
+  board.append(button);
+  tiles.push(button);
+});
+document.getElementById('prev').addEventListener('click', () => show(selected - 1));
+document.getElementById('next').addEventListener('click', () => show(selected + 1));
+play.addEventListener('click', toggle);
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey) return;
+  if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    event.preventDefault();
+    show(selected + (event.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+show(0);
+</script></body></html>

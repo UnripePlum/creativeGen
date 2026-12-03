@@ -1,0 +1,44 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 24,
+  "guidance_scale": 6.5,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "photograph, gradient, grey shading, drop shadow, lettering, watermark, frame, multiple objects, disconnected pieces",
+  "prompts": {
+    "key": "A single old-fashioned skeleton key in side profile, with a distinct open round bow and simple teeth. Solid black cut-paper silhouette on plain white paper. Crisp edges.",
+    "bird": "A single swallow in flight, recognizable forked tail and outstretched wings. Solid black cut-paper silhouette on plain white paper. Crisp edges."
+  },
+  "seeds": {
+    "key": [
+      7011,
+      7012,
+      7013,
+      7014
+    ],
+    "bird": [
+      7021,
+      7022,
+      7023,
+      7024
+    ]
+  },
+  "grid_side": 129,
+  "screen_width": 193,
+  "design_offset_deg": 6,
+  "carve_dilation_px": 2,
+  "heldout_offsets_deg": [
+    -9,
+    -3,
+    3,
+    9
+  ],
+  "max_endpoint_loss": 0.03,
+  "min_endpoint_iou": 0.95,
+  "min_worst_iou_gain": 0.02
+}

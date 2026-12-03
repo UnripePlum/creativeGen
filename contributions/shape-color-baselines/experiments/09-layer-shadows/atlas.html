@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>층을 돌리면</title>
+<style>
+  :root { color-scheme:dark; background:#151a1d; color:#f4ebd9; font:16px "Pretendard","Malgun Gothic","Inter",sans-serif; }
+  body { margin:0; }
+  main { max-width:940px; margin:auto; padding:clamp(18px,5vw,52px); }
+  header { display:grid; gap:8px; margin-bottom:20px; }
+  h1 { margin:0; font-size:clamp(25px,4.5vw,44px); line-height:1.15; letter-spacing:-.035em; }
+  p { margin:0; color:#c3bfb1; line-height:1.55; }
+  figure { margin:0; }
+  img { display:block; width:100%; aspect-ratio:16/9; background:#293638; border-radius:3px; }
+  figcaption { display:flex; justify-content:space-between; gap:16px; margin:10px 0 18px; color:#d5c9af; font-size:.86rem; }
+  .controls { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  button { background:#243034; border:1px solid #446065; color:inherit; padding:12px 9px; font:inherit; cursor:pointer; text-align:left; min-width:0; border-radius:3px; }
+  button:hover { background:#334448; }
+  button:focus-visible { outline:2px solid #f4bd77; outline-offset:2px; }
+  button span { display:block; font-size:.86rem; color:#e2b378; margin-top:4px; }
+  .foot { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; margin-top:16px; }
+  .foot button { padding:7px 14px; }
+  .hint { font-size:.86rem; }
+  @media(max-width:380px) { .controls { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>층을 돌리면</h1>
+    <p>층을 90°씩 돌려 벽에 어떤 그림자가 합쳐지는지 살펴보세요.</p>
+  </header>
+  <figure>
+    <img id="scene" alt="같은 조각들의 현재 자세와 오른쪽 벽의 그림자">
+    <figcaption><span id="state" aria-live="polite"></span><span id="area"></span></figcaption>
+  </figure>
+  <div class="controls">
+    <button data-layer="0">앞층 · 광원 쪽<span></span></button>
+    <button data-layer="1">가운데층<span></span></button>
+    <button data-layer="2">뒷층 · 벽 쪽<span></span></button>
+  </div>
+  <div class="foot">
+    <p class="hint">숫자 1·2·3으로 층 선택 · Shift를 함께 누르면 반대로 회전</p>
+    <button id="reset">처음으로</button>
+  </div>
+</main>
+<script>
+  const frames=__FRAMES__;
+  const areas=__COVERAGE__;
+  const rotations=[0,0,0];
+  const scene=document.getElementById("scene");
+  const state=document.getElementById("state");
+  const area=document.getElementById("area");
+  const controls=[...document.querySelectorAll("[data-layer]")];
+  function present(){
+    const ix=16*rotations[0]+4*rotations[1]+rotations[2];
+    scene.src="data:image/webp;base64,"+frames[ix];
+    state.textContent="상태 "+(ix+1)+" / "+frames.length;
+    area.textContent="그림자 "+areas[ix]+" 격자점";
+    controls.forEach((button,i)=>{button.querySelector("span").textContent=(rotations[i]*90)+"°";});
+  }
+  function turn(layer,backwards){
+    rotations[layer]=(rotations[layer]+(backwards?3:1))%4;
+    present();
+  }
+  controls.forEach((button,i)=>button.addEventListener("click",event=>turn(i,event.shiftKey)));
+  document.getElementById("reset").addEventListener("click",()=>{rotations.fill(0);present();});
+  window.addEventListener("keydown",event=>{
+    if(event.ctrlKey||event.altKey||event.metaKey||event.repeat) return;
+    if(/^Digit[1-3]$/.test(event.code)){
+      event.preventDefault();
+      turn(Number(event.code.slice(-1))-1,event.shiftKey);
+    }
+  });
+  present();
+</script>
+</body>
+</html>

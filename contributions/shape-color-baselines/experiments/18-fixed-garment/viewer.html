@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<style>
+:root{color-scheme:dark;--page:#202020;--paper:#edeae5;--muted:#c2bebb;--line:#595754}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{background:var(--page);color:var(--paper);font:15px/1.5 system-ui,sans-serif;margin:0}
+main{width:min(960px,100% - 40px);margin:26px auto 38px}
+header{display:flex;justify-content:space-between;gap:13px;align-items:end;flex-wrap:wrap;margin:0 0 16px}
+h1{font-size:clamp(2.6rem,7vw,4.4rem);font-weight:470;letter-spacing:-.10em;margin:0;line-height:1}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button,select{font:inherit;background:#303030;color:var(--paper);border:1px solid var(--line);padding:8px 12px}
+button{cursor:pointer}button:disabled{opacity:.55;cursor:default}
+button[aria-pressed=true],button.action{background:var(--paper);color:#282828;border-color:var(--paper)}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+figure{margin:0}
+canvas,img{display:block;width:100%;height:auto;background:#777}
+figcaption{font-size:.86rem;color:var(--muted);margin:6px 0 0}p{margin:10px 0 0;color:var(--muted)}
+details{margin-top:15px;border-top:1px solid var(--line);padding:9px 0 0}
+summary{cursor:pointer}
+.trace{display:flex;align-items:center;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;margin:12px 0}
+#probe-note{font-variant-numeric:tabular-nums;flex:1;margin:0}
+#probe-pair img{aspect-ratio:auto}
+@media(max-width:650px){main{width:calc(100% - 22px);margin-top:15px}.pair{gap:6px}header{align-items:center}}
+</style>
+<main>
+<header>
+<h1>__TITLE__</h1>
+<nav>
+<button id="cover" class="action" aria-pressed="false" disabled>__SUBJECT__만 남기기</button>
+<button id="light" aria-pressed="false" disabled>오른쪽 빛 약하게</button>
+</nav>
+</header>
+<div class="pair" id="portraits">
+<figure><canvas width="__WIDTH__" height="__HEIGHT__" role="img" aria-label="왼쪽 인물 사진"></canvas><figcaption>A</figcaption></figure>
+<figure><canvas width="__WIDTH__" height="__HEIGHT__" role="img" aria-label="오른쪽 인물 사진"></canvas><figcaption>B</figcaption></figure>
+</div>
+<p id="prompt" aria-live="polite">두 옷이 각각 무슨 색으로 보여?</p>
+<details id="probe">
+<summary>SDXL이 복원한 옷 보기</summary>
+<div class="trace">
+<label>노이즈 단계 <select id="step" aria-label="SDXL 노이즈 단계"></select></label>
+<p id="probe-note" aria-live="polite"></p>
+</div>
+<div class="pair" id="probe-pair">
+<figure><img width="__WIDTH__" height="__HEIGHT__" alt="왼쪽 사진의 SDXL 복원 추정"><figcaption>A의 중간 추정</figcaption></figure>
+<figure><img width="__WIDTH__" height="__HEIGHT__" alt="강한 조명의 오른쪽 사진을 SDXL로 복원한 추정"><figcaption>B의 중간 추정 (강한 조명)</figcaption></figure>
+</div>
+<p>두 사진에 같은 문장과 같은 노이즈를 넣고, SDXL이 그 단계에서 추정한 이미지를 꺼냈어. 값은 실제 옷의 중앙 부분에서 잰 적녹 색축 차이야.</p>
+</details>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const canvases=[...document.querySelectorAll('#portraits canvas')];
+const contexts=canvases.map(canvas=>canvas.getContext('2d',{willReadFrequently:true}));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const photo={};
+let amount=0,covered=false,soft=false,serial=0;
+function load(url){
+    return new Promise((resolve,reject)=>{
+        const image=new Image();
+        image.onload=()=>resolve(image);
+        image.onerror=reject;
+        image.src=url;
+    });
+}
+function draw(fade){
+    for(let i=0;i<2;i++){
+        const ctx=contexts[i];
+        ctx.drawImage(i===0?photo.neutral:soft?photo.soft:photo.cyan,0,0);
+        if(fade>0){
+            ctx.globalAlpha=fade;
+            ctx.drawImage(photo.overlay,0,0);
+            ctx.globalAlpha=1;
+        }
+    }
+}
+function animate(to){
+    const token=++serial,begin=amount;
+    if(reduce.matches){amount=to;draw(amount);return;}
+    let start;
+    function tick(now){
+        if(token!==serial)return;
+        start??=now;
+        const t=Math.min(1,(now-start)/540);
+        amount=begin+(to-begin)*t*t*(3-2*t);
+        draw(amount);
+        if(t<1)requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+}
+function reveal(){
+    covered=!covered;
+    $('cover').setAttribute('aria-pressed',String(covered));
+    $('cover').textContent=covered?'주변 되돌리기':data.subject+'만 남기기';
+    $('light').disabled=covered;
+    $('prompt').textContent=covered
+        ?'고정한 '+data.subject+' '+data.pixels.toLocaleString('ko-KR')+'픽셀의 RGB는 A와 B에서 같아.'
+        :'두 옷이 각각 무슨 색으로 보여?';
+    animate(Number(covered));
+}
+function pickProbe(){
+    const trace=data.probe[$('step').value];
+    const estimates=document.querySelectorAll('#probe-pair img');
+    estimates[0].src=trace.images[0];estimates[1].src=trace.images[1];
+    const value=trace.delta;
+    $('probe-note').textContent='옷 중앙의 B − A 평균 a* '+(value>=0?'+':'')+value.toFixed(2)+' (양수일수록 붉은 쪽)';
+}
+$('cover').onclick=reveal;
+$('light').onclick=()=>{
+    soft=!soft;
+    $('light').setAttribute('aria-pressed',String(soft));
+    $('light').textContent=soft?'오른쪽 빛 강하게':'오른쪽 빛 약하게';
+    draw(amount);
+};
+for(const t of Object.keys(data.probe)){
+    const option=document.createElement('option');option.value=t;option.textContent=t;$('step').append(option);
+}
+$('step').value='330';
+$('step').onchange=pickProbe;
+$('probe').ontoggle=()=>{if($('probe').open)pickProbe();};
+Promise.all(Object.entries(data.images).map(async ([key,url])=>{photo[key]=await load(url);}))
+    .then(()=>{draw(0);$('cover').disabled=false;$('light').disabled=false;})
+    .catch(()=>{$('prompt').textContent='사진을 불러올 수 없어.';});
+</script>
+</html>

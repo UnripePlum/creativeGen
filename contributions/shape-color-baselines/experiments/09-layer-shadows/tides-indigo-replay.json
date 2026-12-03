@@ -1,0 +1,124 @@
+{
+  "n": 69,
+  "moves": [
+    [
+      1,
+      -1,
+      1
+    ],
+    [
+      2,
+      1,
+      1
+    ],
+    [
+      0,
+      1,
+      1
+    ],
+    [
+      1,
+      1,
+      1
+    ],
+    [
+      0,
+      -1,
+      -1
+    ],
+    [
+      1,
+      1,
+      -1
+    ],
+    [
+      0,
+      0,
+      -1
+    ]
+  ],
+  "checkpoints": [
+    0,
+    3,
+    7
+  ],
+  "spill_margin": 1.28,
+  "budget": 0.07,
+  "sources": [
+    {
+      "subject": "boat",
+      "seed": 9104,
+      "config": "clean-sea.json",
+      "archived_source": "runs/e09-layer-shadows/clean-sea/raw/boat-9104.png",
+      "sha256": "edf56b8b61aa91adf794e02bfe4b54f17ae7d57a569c3e0a38a9001372966503",
+      "fit": 0.88,
+      "offset": [
+        -6,
+        0
+      ]
+    },
+    {
+      "subject": "wave",
+      "seed": 8176,
+      "config": "maritime.json",
+      "archived_source": "runs/e09-layer-shadows/maritime/raw/wave-8176.png",
+      "sha256": "5594b50b2a287b727d5062ef4bbb1361918dc4106d8fe4cd209e2591bcc14afd",
+      "fit": 0.76,
+      "offset": [
+        0,
+        0
+      ]
+    },
+    {
+      "subject": "whale",
+      "seed": 8185,
+      "config": "maritime.json",
+      "archived_source": "runs/e09-layer-shadows/maritime/raw/whale-8185.png",
+      "sha256": "82e9652691178d834673ab75ec01b50cdb8b269d50b9b9720916ce66b6cb108e",
+      "fit": 0.88,
+      "offset": [
+        -2,
+        0
+      ]
+    }
+  ],
+  "framing": "runs/e09-layer-shadows/clear-set/preserve-tails/camera-study/camera-1.json",
+  "reference_arrays": {
+    "fit": {
+      "points": "3d27f04b4917eff5b175dad6e7dff43e07f795b2b93bd8e19e7009119a6d8a57",
+      "targets": "840283dc08ce87e137aedacf6dbd50ca76b82e02fc5ea11db74d5dd5225cb1e7",
+      "shadows": "d5bad3e5cb246365a5fd29dc0dc32a72c2a99d698f03a9c71183c02cffbf7daf",
+      "depth_shadows": "3858d63eff055bb12c03d712f8916233cd4c449ba7bf36efef92b7feecb7ca3e"
+    },
+    "clean": {
+      "points": "3232450e84ecc5a75a67ce7a09173263a52bbd3d9a886905b80994538273629b",
+      "targets": "840283dc08ce87e137aedacf6dbd50ca76b82e02fc5ea11db74d5dd5225cb1e7",
+      "shadows": "dfbe0ac8d0ffb79d146f199ab35d7c6cb226c0a00d79cc87c340f835d1865ec3",
+      "depth_shadows": "32276a20d62dc13f1dc9b1663527c81b9094e35a828fd73733ee6e1e175c3b8e"
+    },
+    "connected": {
+      "points": "7d9d83e62aab81e6259c5d29c15aa9411fb781de208ce5327a3c9dddfed76a06",
+      "targets": "840283dc08ce87e137aedacf6dbd50ca76b82e02fc5ea11db74d5dd5225cb1e7",
+      "shadows": "dfbe0ac8d0ffb79d146f199ab35d7c6cb226c0a00d79cc87c340f835d1865ec3",
+      "depth_shadows": "f90ae50f1e7deec19f2db1f30a58be59e2891a814ada313c67d659983f30cb55"
+    },
+    "ribs": {
+      "points": "bd59928904762eff20647f8f995dbae6f9746c7ed1ba06f8e7a797f45387caa2",
+      "targets": "840283dc08ce87e137aedacf6dbd50ca76b82e02fc5ea11db74d5dd5225cb1e7",
+      "shadows": "db4828bd269f5a0cdb10cc6bfd348acff72a4021785247bd58614dab096e1a0a",
+      "depth_shadows": "e22278d7f21d434cf77b7da5aa4a704440dfe4532804c3aa95826f34a168d582"
+    },
+    "balanced": {
+      "points": "7bb77318dda59742addaae95a6691e56da81e382fdb897b8b023c163a27dac4b",
+      "targets": "840283dc08ce87e137aedacf6dbd50ca76b82e02fc5ea11db74d5dd5225cb1e7",
+      "shadows": "db4828bd269f5a0cdb10cc6bfd348acff72a4021785247bd58614dab096e1a0a",
+      "depth_shadows": "d54257287e0245d8fd03fdffaf82962f9351ebe9ced6955b7cfcea6078b49ac3"
+    },
+    "film": {
+      "points": "90d1e5c16336141942d380912d6e78f8b6172da589eebf95fc225703eaa7e277",
+      "targets": "840283dc08ce87e137aedacf6dbd50ca76b82e02fc5ea11db74d5dd5225cb1e7",
+      "shadows": "6b1925adb872fda356171dbacadcd6000a0e909e32609bb0bc9efff71d6d6be3",
+      "depth_shadows": "54151b7921d1dd441013e64b442bbdd7de5144e22d1477a26695b93b8a3a94cb"
+    }
+  }
+}

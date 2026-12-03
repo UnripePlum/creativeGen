@@ -1,0 +1,28 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 768,
+  "height": 768,
+  "num_inference_steps": 28,
+  "guidance_scale": 7.6,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "words, subtitles, labels, other letters, border, background pattern, landscape, gray background, carvings, shadows, texture, repetition, glossy, ornament, floral details, gradients, cut off edges, watermark, multicolor",
+  "prompts": {
+    "t": "One uppercase letter T centered on a completely white square, single black letter. Heavy modern geometric type specimen. A wide straight horizontal beam at the top joined to a straight solid vertical stem. Flat stencil ink. Pure black against pure white, big clean margins.",
+    "i": "One capital letter I, uppercase Latin capital eye, as a single bold black print on plain white square with big blank margins. Short horizontal bars on top and bottom, with one thick straight stem. Heavy block typeface. No other elements.",
+    "d": "One black uppercase D in a heavy geometric sans serif font, alone in the center of a plain white square with large margins. One vertical stem on the left and a broad right hand semicircle with one white opening inside. Vector stencil typography.",
+    "e": "One uppercase black letter E on blank white. The E has a single vertical stem at the left joined to three broad flat horizontal bars that point right. Strong plain black type with clean thick strokes. One character only.",
+    "s": "One uppercase black letter S in bold clean geometric type. A single legible S made of two smooth thick curves, centered on a pure white background with large margins. Black letter with no outline effects, no composition or extra elements."
+  },
+  "seeds": {
+    "key": [0,0,0,0,0,0,0,0],
+    "t": [21901,21902,21903,21904,21905,21906,21907,21908],
+    "i": [21921,21922,21923,21924,21925,21926,21927,21928],
+    "d": [21941,21942,21943,21944,21945,21946,21947,21948],
+    "e": [21961,21962,21963,21964,21965,21966,21967,21968],
+    "s": [21981,21982,21983,21984,21985,21986,21987,21988]
+  }
+}

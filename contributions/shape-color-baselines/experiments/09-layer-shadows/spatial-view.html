@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Grammar of Tides · 조각 작업대</title>
+<style>
+  :root { color-scheme:dark; background:#101822; color:#efe4ce; font:16px system-ui,sans-serif }
+  * { box-sizing:border-box }
+  body { margin:0 }
+  main { max-width:1240px; margin:auto; padding:clamp(16px,4vw,52px) }
+  header { display:flex; gap:12px 24px; align-items:baseline; justify-content:space-between; flex-wrap:wrap }
+  h1 { font:400 clamp(32px,6vw,65px)/1.05 Georgia,serif; margin:0 }
+  p { color:#c8c4b8; margin:8px 0 18px; line-height:1.55 }
+  a { color:#dfbd8a; text-underline-offset:4px }
+  canvas { display:block; width:100%; height:auto; border:1px solid #506071; touch-action:pan-y; cursor:grab; background:#1e2736 }
+  canvas:active { cursor:grabbing }
+  .panel { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px }
+  fieldset { padding:12px; margin:0; border:1px solid #415366; min-width:0 }
+  legend { padding:0 7px }
+  button { font:inherit; color:inherit; border:1px solid #52677a; background:#202d3c; cursor:pointer; padding:7px 12px; border-radius:4px }
+  button:hover { background:#304359 }
+  button:disabled { opacity:.55; cursor:default }
+  button:focus-visible,a:focus-visible { outline:2px solid #e2b66a; outline-offset:3px }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-top:7px }
+  .pair span { grid-column:1/-1; font-size:.84rem; color:#c5c5c2 }
+  .actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0 }
+  output { color:#d7bd95; font-size:.92rem }
+  @media (max-width:640px) { .panel { grid-template-columns:1fr } fieldset { padding:8px } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>A Grammar of Tides</h1>
+    <a href="turntable.html">앞·가운데·뒤만 돌리기</a>
+  </header>
+  <p>세 축의 층을 돌릴 수 있어요. 조각 위를 좌우로 끌면 보는 방향이 바뀌고, 빛과 벽은 같은 자리에 있어요.</p>
+  <canvas id="room" width="1152" height="648" aria-label="세 축으로 움직이는 조각과 그 벽 그림자"></canvas>
+  <div class="actions">
+    <button type="button" id="show">작품 순서 보기</button>
+    <button type="button" id="reset">처음 자세</button>
+    <button type="button" id="view">카메라 위치 복원</button>
+    <output id="status" aria-live="polite"></output>
+  </div>
+  <div id="controls" class="panel"></div>
+</main>
+<script type="x-shader/x-vertex" id="shape">
+#version 300 es
+precision highp float;
+precision highp int;
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 direction;
+layout(location=2) in float group;
+layout(location=3) in float material;
+uniform mat3 posing[27];
+uniform vec3 right,above,view;
+uniform vec2 focal,slope;
+uniform float span,aspect;
+uniform bool lightPass;
+out vec3 world;
+out vec3 normal;
+flat out int color;
+void main() {
+  mat3 orient=posing[int(group+.5)];
+  world=orient*position;
+  normal=orient*direction;
+  color=int(material+.5);
+  if(lightPass){
+    vec2 optical=world.xz-world.y*slope;
+    gl_Position=vec4(optical/.86,world.y*.40,1.0);
+  } else {
+    vec2 camera=vec2(dot(world,right),dot(world,above));
+    gl_Position=vec4((camera-focal)*2.0/vec2(span*aspect,span),dot(world,view)*.27,1.0);
+  }
+}
+</script>
+<script type="x-shader/x-vertex" id="room-vertex">
+#version 300 es
+precision highp float;
+out vec2 screen;
+void main() {
+  vec2 coordinates=vec2((gl_VertexID<<1)&2,gl_VertexID&2);
+  screen=coordinates;
+  gl_Position=vec4(coordinates*2.-1.,0.,1.);
+}
+</script>
+<script type="x-shader/x-fragment" id="only-depth">
+#version 300 es
+precision highp float;
+void main() {}
+</script>
+<script type="x-shader/x-fragment" id="body-surface">
+#version 300 es
+precision highp float;
+precision highp int;
+in vec3 world;
+in vec3 normal;
+flat in int color;
+uniform vec3 view;
+uniform vec2 slope;
+uniform sampler2D occlusion;
+out vec4 pixel;
+void main(){
+  vec3 N=normalize(normal);
+  vec3 light=normalize(vec3(-slope.x,-1.,-slope.y));
+  vec3 paints[3]=vec3[3](vec3(.50,.675,.694),vec3(.73,.604,.463),vec3(.588,.620,.71));
+  float direct=max(dot(N,light),0.);
+  vec2 target=(world.xz-world.y*slope)/1.72+.5;
+  float d=.5+.20*world.y;
+  float blocker=0.;
+  for(int u=-1;u<=1;u++) for(int v=-1;v<=1;v++){
+    float first=texture(occlusion,target+vec2(u,v)/1024.).r;
+    blocker+=smoothstep(.0006,.0036,d-first-.0024*(1.-direct))/9.;
+  }
+  float box=max(dot(N,normalize(vec3(-.48,-.14,.86))),0.);
+  float contour=pow(1.-clamp(dot(N,-view),0.,1.),3.);
+  float diffuse=.46+.13*N.z+.20*box+.20*direct*(1.-blocker);
+  vec3 surface=diffuse*paints[color]+pow(box,6.)*vec3(.07,.085,.09)+contour*.027;
+  pixel=vec4(surface,1.);
+}
+</script>
+<script type="x-shader/x-fragment" id="room-surface">
+#version 300 es
+precision highp float;
+in vec2 screen;
+uniform vec3 right,above,view;
+uniform vec2 focal,slope;
+uniform float span,aspect,wallDistance;
+uniform sampler2D occlusion;
+out vec4 pixel;
+void main(){
+  vec2 spot=focal+(screen-.5)*vec2(span*aspect,span);
+  vec3 origin=spot.x*right+spot.y*above;
+  float wall=(wallDistance-origin.y)/view.y;
+  float floor=(-.81-origin.z)/view.z;
+  vec3 point=origin+wall*view;
+  vec2 optical=point.xz-point.y*slope;
+  vec2 target=optical/1.72+.5;
+  float shade=0.;
+  float density=0.;
+  if(all(greaterThan(target,vec2(0.)))&&all(lessThan(target,vec2(1.)))){
+    for(int u=-2;u<=2;u++) for(int v=-2;v<=2;v++){
+      vec2 sampleVector=vec2(u,v);
+      float strength=exp(-dot(sampleVector,sampleVector)*.31);
+      shade+=strength*step(texture(occlusion,target+sampleVector*1.3/1024.).r,.5+.20*wallDistance);
+      density+=strength;
+    }
+  }
+  float radius=length((optical-vec2(0.,.015))/vec2(.68,.60));
+  vec3 navy=vec3(.1098,.1412,.2039);
+  vec3 paper=navy+vec3(.8235,.7373,.5137)*exp(-.85*pow(radius,4.));
+  float grain=sin(optical.x*230.+optical.y*49.)*sin(optical.y*167.)*.005;
+  vec3 walls=mix(paper,navy+vec3(.006,.008,.011),shade/max(1.,density));
+  vec3 ground=vec3(.075,.106,.153)+vec3(.03,.04,.049)*exp(-floor*floor*.29);
+  gl_FragDepth=clamp(.5+min(wall,floor)*.135,0.,1.);
+  pixel=vec4((floor<wall?ground:walls)+grain,1.);
+}
+</script>
+<script>
+"use strict";
+const settings = __SETTINGS__;
+const unpack = text => Uint8Array.from(atob(text), character => character.charCodeAt(0)).buffer;
+const vertex = new Float32Array(unpack("__VERTICES__"));
+const index = new Uint32Array(unpack("__INDICES__"));
+const canvas = document.querySelector("#room");
+const status = document.querySelector("#status");
+const control = document.querySelector("#controls");
+const buttons = [];
+const identity = () => [1,0,0,0,1,0,0,0,1];
+const transform = (M,p) => [0,1,2].map(i=>M[i]*p[0]+M[i+3]*p[1]+M[i+6]*p[2]);
+const multiply = (left,right) => [0,3,6].flatMap(i=>transform(left,right.slice(i,i+3)));
+let poses = settings.group_centers.map(identity);
+function turnMatrix(axis,angle,exact=false) {
+  const m = identity();
+  const a=(axis+1)%3,b=(axis+2)%3;
+  const snap = value => exact ? Math.round(value) : value;
+  m[a*3+a]=m[b*3+b]=snap(Math.cos(angle));
+  m[a*3+b]=snap(Math.sin(angle));
+  m[b*3+a]=-m[a*3+b];
+  return m;
+}
+function activeGroups(axis,layer) {
+  return settings.group_centers.map((p,i)=>transform(poses[i],p)[axis]===layer);
+}
+function turned(action,angle,exact=false) {
+  if (!action) return poses;
+  const active=activeGroups(action[0],action[1]);
+  const rotation=turnMatrix(action[0],angle,exact);
+  return poses.map((row,i)=>active[i]?multiply(rotation,row):row);
+}
+function commit(action) {
+  poses = turned(action,action[2]*Math.PI/2,true);
+}
+
+function renderer(gl, vertices=vertex, triangles=index) {
+  function program(vertexId,fragmentId) {
+    const p=gl.createProgram();
+    for (const [kind,selector] of [[gl.VERTEX_SHADER,vertexId],[gl.FRAGMENT_SHADER,fragmentId]]) {
+      const sh=gl.createShader(kind);
+      gl.shaderSource(sh,document.getElementById(selector).textContent.trim());
+      gl.compileShader(sh);
+      if (!gl.getShaderParameter(sh,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(sh));
+      gl.attachShader(p,sh);
+      gl.deleteShader(sh);
+    }
+    gl.linkProgram(p);
+    if (!gl.getProgramParameter(p,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p));
+    return {p,locations:new Map()};
+  }
+  const caster=program("shape","only-depth");
+  const ceramic=program("shape","body-surface");
+  const enclosure=program("room-vertex","room-surface");
+  const vao=gl.createVertexArray(),screen=gl.createVertexArray();
+  const vertexBuffer=gl.createBuffer(),indexBuffer=gl.createBuffer();
+  gl.bindVertexArray(vao);
+  gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
+  [[3,0],[3,12],[1,24],[1,28]].forEach(([count,offset],i)=>{
+    gl.enableVertexAttribArray(i);
+    gl.vertexAttribPointer(i,count,gl.FLOAT,false,32,offset);
+  });
+  let triangleCount=0;
+  function upload(positions,facets) {
+    gl.bindVertexArray(vao);
+    gl.bindBuffer(gl.ARRAY_BUFFER,vertexBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER,positions,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indexBuffer);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,facets,gl.STATIC_DRAW);
+    triangleCount=facets.length;
+  }
+  upload(vertices,triangles);
+  const texture=gl.createTexture(),map=gl.createFramebuffer();
+  gl.bindTexture(gl.TEXTURE_2D,texture);
+  gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,1024,1024);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,map);
+  gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,texture,0);
+  gl.drawBuffers([gl.NONE]);
+  gl.readBuffer(gl.NONE);
+  if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE) throw Error("광원 프레임을 만들 수 없어요.");
+
+  const slope=settings.light_tilt.map(v=>Math.tan(v*Math.PI/180));
+  function constant(stage,name,command,...values){
+    if(!stage.locations.has(name)) stage.locations.set(name,gl.getUniformLocation(stage.p,name));
+    const location=stage.locations.get(name);
+    if(location!==null)gl[command](location,...values);
+  }
+  function angle(rig,stage) {
+    const az=rig.azimuth*Math.PI/180,el=rig.elevation*Math.PI/180;
+    const s=Math.sin(az),c=Math.cos(az),y=Math.sin(el),z=Math.cos(el);
+    constant(stage,"right","uniform3f",c,-s,0);
+    constant(stage,"above","uniform3f",s*y,c*y,z);
+    constant(stage,"view","uniform3f",s*z,c*z,-y);
+    constant(stage,"focal","uniform2f",rig.x,rig.z);
+    constant(stage,"span","uniform1f",rig.span);
+    constant(stage,"aspect","uniform1f",canvas.width/canvas.height);
+    constant(stage,"wallDistance","uniform1f",rig.wall);
+    constant(stage,"slope","uniform2f",...slope);
+  }
+  const positions = new Float32Array(27*9);
+  function draw(arcs,rig){
+    arcs.forEach((one,i)=>positions.set(one,i*9));
+    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearDepth(1);
+    gl.activeTexture(gl.TEXTURE0);
+    gl.bindTexture(gl.TEXTURE_2D,null);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,map);
+    gl.viewport(0,0,1024,1024);gl.clear(gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(caster.p);gl.bindVertexArray(vao);
+    constant(caster,"posing[0]","uniformMatrix3fv",false,positions);
+    constant(caster,"slope","uniform2f",...slope);
+    constant(caster,"lightPass","uniform1i",1);
+    gl.drawElements(gl.TRIANGLES,triangleCount,gl.UNSIGNED_INT,0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+    gl.bindTexture(gl.TEXTURE_2D,texture);
+    gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(enclosure.p);gl.bindVertexArray(screen);
+    constant(enclosure,"occlusion","uniform1i",0);
+    angle(rig,enclosure);gl.drawArrays(gl.TRIANGLES,0,3);
+    gl.useProgram(ceramic.p);gl.bindVertexArray(vao);
+    constant(ceramic,"lightPass","uniform1i",0);
+    constant(ceramic,"occlusion","uniform1i",0);
+    constant(ceramic,"posing[0]","uniformMatrix3fv",false,positions);
+    angle(rig,ceramic);gl.drawElements(gl.TRIANGLES,triangleCount,gl.UNSIGNED_INT,0);
+  }
+  draw.upload=upload;
+  return draw;
+}
+
+function run() {
+  const gl=canvas.getContext("webgl2",{antialias:true,alpha:false,depth:true});
+  if(!gl) throw Error("이 기기에서 실시간 3D를 열 수 없어요. 위의 미리 렌더한 회전 화면을 열어 주세요.");
+  const draw=renderer(gl);
+  const c=settings.camera;
+  const original={azimuth:c.azimuth,elevation:c.elevation,wall:c.wall_widths,x:c.center_x_widths,z:c.center_z_widths,span:c.view_height_widths};
+  let camera={...original};
+  let currently=poses, busy=false, tally=0;
+  const pause = ms=>new Promise(resolve=>setTimeout(resolve,ms));
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  function lock(value){busy=value;buttons.forEach(button=>button.disabled=value);}
+  function restore(){poses=settings.group_centers.map(identity);currently=poses;tally=0;draw(currently,camera);}
+  async function execute(action,duration){
+    if(!activeGroups(action[0],action[1]).some(Boolean)){
+      status.textContent="현재 이 층에는 움직일 재료가 없어요.";
+      return false;
+    }
+    if(!reduced.matches){
+      await new Promise(resolve=>{
+        let beginning;
+        function frame(now){
+          beginning??=now;
+          const t=Math.min(1,(now-beginning)/duration);
+          currently=turned(action,action[2]*Math.PI/2*t*t*(3-2*t));
+          draw(currently,camera);
+          if(t<1)requestAnimationFrame(frame);else resolve();
+        }
+        requestAnimationFrame(frame);
+      });
+    }
+    commit(action);
+    currently=poses;
+    draw(currently,camera);
+    tally++;
+    return true;
+  }
+  const rows=[["좌우축","왼층","가운데","오른층"],["빛 방향","앞층","가운데","뒷층"],["상하축","아래층","가운데","위층"]];
+  rows.forEach((row,axis)=>{
+    const group=document.createElement("fieldset");
+    const title=document.createElement("legend");title.textContent=row[0];group.append(title);
+    for(let layer=-1;layer<=1;layer++){
+      const pair=document.createElement("div");pair.className="pair";
+      const label=document.createElement("span");label.textContent=row[layer+2];pair.append(label);
+      for(const sign of [-1,1]){
+        const button=document.createElement("button");button.type="button";
+        button.textContent=sign>0?"↷ 90°":"↶ 90°";
+        button.setAttribute("aria-label",row[0]+" "+label.textContent+" "+button.textContent);
+        button.addEventListener("click",async()=>{
+          if(busy)return;
+          lock(true);
+          try{if(await execute([axis,layer,sign],540))status.textContent=tally+"번 회전";}
+          finally{lock(false);}
+        });
+        pair.append(button);buttons.push(button);
+      }
+      group.append(pair);
+    }
+    control.append(group);
+  });
+  const start=document.querySelector("#show"),reset=document.querySelector("#reset");
+  buttons.push(start,reset);
+  start.addEventListener("click",async()=>{
+    if(busy)return;
+    lock(true);
+    try{
+      restore();status.textContent="작품 순서를 재생하는 중";
+      await pause(700);
+      for(const [i,move] of settings.moves.entries()){
+        await execute(move,i<2?700:490);
+        if(settings.checkpoints.includes(i+1))await pause(1020);
+      }
+      status.textContent=tally+"번 회전 · 층을 직접 이어서 돌릴 수 있어요.";
+    }finally{lock(false);}
+  });
+  reset.addEventListener("click",()=>{if(!busy){restore();status.textContent="처음 자세";}});
+  document.querySelector("#view").addEventListener("click",()=>{camera={...original};draw(currently,camera);});
+  let drag=null;
+  canvas.addEventListener("pointerdown",event=>{
+    drag={px:event.clientX,az:camera.azimuth};
+    canvas.setPointerCapture(event.pointerId);
+  });
+  canvas.addEventListener("pointermove",event=>{
+    if(!drag)return;
+    camera.azimuth=Math.min(-12,Math.max(-62,drag.az+(event.clientX-drag.px)*.22));
+    camera.x=c.center_x_widths+(.0122*(c.azimuth-camera.azimuth));
+    draw(currently,camera);
+  });
+  canvas.addEventListener("lostpointercapture",()=>drag=null);
+  canvas.addEventListener("pointercancel",()=>drag=null);
+  canvas.addEventListener("webglcontextlost",event=>{event.preventDefault();lock(true);status.textContent="그래픽 연결이 끊겼어요. 페이지를 다시 열어 주세요."});
+  draw(currently,camera);
+}
+
+try {run();}
+catch(error){status.textContent=error.message;console.error(error);}
+</script>
+</body>
+</html>

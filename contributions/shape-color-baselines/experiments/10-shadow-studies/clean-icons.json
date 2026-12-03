@@ -1,0 +1,25 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "variant": "fp16",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 24,
+  "guidance_scale": 6.5,
+  "eta": 0.0,
+  "negative_prompt": "photograph, gradients, gray shading, drop shadow, lettering, text, watermark, illustration layout, page, border, grid, repeated objects, clutter, disconnected pieces, room, scenery",
+  "prompts": {
+    "key": "A single simple skeleton key slanting diagonally, with a distinct open round bow and two fat teeth. Solid black cut-paper silhouette on plain white paper. Crisp edges. Large object in the center.",
+    "cage": "An empty black domed birdcage with three black vertical bars, broad white gaps, one small ring on top, and one broad solid black base. A single black cut-paper silhouette on blank white paper. Crisp edges. Large object in the center.",
+    "door": "An open door, front view, black doorframe and one thick black door slab turned part of the way open, big white opening. One black silhouette cut from paper on a blank white background, large and centered. Crisp edges.",
+    "bird": "A single flying swallow, recognizable forked tail and open swept wings. Thick black cut-paper silhouette on plain white paper, crisp edges. Large object in the center.",
+    "lock": "One single closed padlock, round thick U-shaped black shackle with white hole, bold rectangular body with a small white keyhole. Black cut-paper silhouette on plain white paper, crisp edges. Large object in the center."
+  },
+  "seeds": {
+    "key": [31200,31201,31202,31203],
+    "cage": [31210,31211,31212,31213],
+    "door": [31220,31221,31222,31223],
+    "bird": [31230,31231,31232,31233],
+    "lock": [31240,31241,31242,31243]
+  }
+}

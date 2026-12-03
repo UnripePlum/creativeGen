@@ -1,0 +1,64 @@
+{
+  "model": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "prompts": {
+    "banana": "Editorial still life photo of a recognizable bunch of ripe yellow bananas on a matte white stoneware plate, white linen on a plain cream table, soft diffuse overcast daylight, natural banana peel texture, dark tips, fruit occupies the center, little background clutter, calm food photography",
+    "tomato": "Still life food photograph of three ripe red heirloom tomatoes on the vine, one cut tomato half in front showing vivid red flesh and seeds, matte ivory ceramic dish and pale kitchen linen, soft diffused daylight across the whole table, beautiful natural textures, close frame"
+  },
+  "seeds": {
+    "banana": [
+      371
+    ],
+    "tomato": [
+      113
+    ]
+  },
+  "steps": 30,
+  "palette": true,
+  "guidance_start": 22,
+  "guidance": 6.5,
+  "resolution": [
+    768,
+    512
+  ],
+  "results": {
+    "banana-371": {
+      "baseline": {
+        "hue_sector_pixels_sat_gte_0.10": 108570,
+        "forbidden_channel_order_pixels": 263963,
+        "max_forbidden_channel_excess": 85
+      },
+      "during_denoising": {
+        "hue_sector_pixels_sat_gte_0.10": 0,
+        "forbidden_channel_order_pixels": 0,
+        "max_forbidden_channel_excess": -27
+      },
+      "final": {
+        "hue_sector_pixels_sat_gte_0.10": 0,
+        "forbidden_channel_order_pixels": 0,
+        "max_forbidden_channel_excess": -27
+      },
+      "final_projection_mean_channel_delta": 0.0,
+      "final_projection_max_channel_delta": 0
+    },
+    "tomato-113": {
+      "baseline": {
+        "hue_sector_pixels_sat_gte_0.10": 109905,
+        "forbidden_channel_order_pixels": 310156,
+        "max_forbidden_channel_excess": 169
+      },
+      "during_denoising": {
+        "hue_sector_pixels_sat_gte_0.10": 0,
+        "forbidden_channel_order_pixels": 0,
+        "max_forbidden_channel_excess": -11
+      },
+      "final": {
+        "hue_sector_pixels_sat_gte_0.10": 0,
+        "forbidden_channel_order_pixels": 0,
+        "max_forbidden_channel_excess": -11
+      },
+      "final_projection_mean_channel_delta": 0.0,
+      "final_projection_max_channel_delta": 0
+    }
+  }
+}

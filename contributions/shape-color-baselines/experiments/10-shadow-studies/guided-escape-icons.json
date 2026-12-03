@@ -1,0 +1,7 @@
+{
+  "key": ["runs/e01-prompt-retry/raw/key-7014.png", "runs/e10-shadow-studies/clean-icons/raw/key-31200.png"],
+  "bird": ["runs/e01-prompt-retry/raw/bird-7023.png", "runs/e10-shadow-studies/icons/raw/bird-31022.png"],
+  "cage": ["runs/e10-shadow-studies/guided-icons/cage-31211.png", "runs/e10-shadow-studies/guided-icons/cage-31212.png"],
+  "door": ["runs/e10-shadow-studies/guided-icons/door-31221.png", "runs/e10-shadow-studies/guided-icons/door-31222.png"],
+  "lock": ["runs/e10-shadow-studies/guided-icons/lock-31241.png", "runs/e10-shadow-studies/guided-icons/lock-31240.png"]
+}

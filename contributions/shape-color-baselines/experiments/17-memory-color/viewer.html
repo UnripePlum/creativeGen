@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>기억의 색</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}
+body{margin:0;background:#191a1c;color:#eeedf0;font:16px/1.5 system-ui,sans-serif}
+main{width:min(100% - 36px,940px);margin:28px auto 38px}
+header{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1{font-size:33px;margin:0;font-weight:580;letter-spacing:-.06em}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+button{background:#27282c;color:#ebeaf0;font:inherit;border:1px solid #52535a;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true],#toggle{background:#dbdce2;color:#23242a;border-color:#dbdce2}
+button:focus-visible,canvas:focus-visible{outline:2px solid #b1c4f8;outline-offset:3px}
+figure{margin:17px 0 10px;border:1px solid #414246}
+canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#686868;cursor:crosshair;touch-action:manipulation}
+footer{display:flex;align-items:baseline;gap:8px 18px;flex-wrap:wrap}
+#help{margin:0;color:#c3c3c7}#reading{margin:0 0 0 auto;color:#c3c3c7;font-size:.94rem;font-variant-numeric:tabular-nums}
+@media(max-width:600px){main{margin-top:16px}#reading{margin-left:0}}
+</style>
+<main>
+<header><h1>기억의 색</h1><nav aria-label="사진">
+<button data-image="0" aria-pressed="true">사진 A</button><button data-image="1" aria-pressed="false">사진 B</button>
+</nav></header>
+<figure><canvas id="view" width="768" height="512" tabindex="0" aria-label="사진 또는 분리한 색 조각"></canvas></figure>
+<footer><button id="toggle" aria-pressed="false">색 조각 꺼내기</button>
+<p id="help">과일이 무슨 색으로 보여? 사진에서 다른 지점을 골라도 돼.</p><p id="reading" aria-live="polite"></p></footer>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById('data').textContent);
+const canvas=document.getElementById('view');
+const ctx=canvas.getContext('2d',{willReadFrequently:true});
+const raw=document.createElement('canvas');
+raw.width=canvas.width;raw.height=canvas.height;
+const source=raw.getContext('2d',{willReadFrequently:true});
+const button=document.getElementById('toggle');
+const help=document.getElementById('help');
+const reading=document.getElementById('reading');
+const SIZE=24;
+const clamp=(value,lo,hi)=>Math.max(lo,Math.min(hi,value));
+let isolated=false,marked=false,ready=false,x=0,y=0,ticket=0;
+function draw(){
+  if(!ready)return;
+  button.setAttribute('aria-pressed',String(isolated));
+  button.textContent=isolated?'장면으로 돌아가기':'색 조각 꺼내기';
+  ctx.imageSmoothingEnabled=false;
+  if(!isolated){
+    ctx.drawImage(raw,0,0);
+    if(marked){
+      ctx.lineWidth=2;ctx.strokeStyle='#f5f4ed';ctx.shadowColor='#222';ctx.shadowBlur=3;
+      ctx.strokeRect(x-SIZE/2-.5,y-SIZE/2-.5,SIZE+1,SIZE+1);
+      ctx.shadowBlur=0;
+    }
+    help.textContent='과일이 무슨 색으로 보여? 사진에서 다른 지점을 골라도 돼.';
+    reading.textContent='';
+    return;
+  }
+  const tile=source.getImageData(x-SIZE/2,y-SIZE/2,SIZE,SIZE);
+  const totals=[0,0,0];
+  for(let i=0;i<tile.data.length;i+=4){
+    for(let c=0;c<3;c++)totals[c]+=tile.data[i+c];
+  }
+  const rgb=totals.map(sum=>Math.round(sum/(SIZE*SIZE)));
+  const level=Math.round(.2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]);
+  ctx.fillStyle='rgb('+[level,level,level].join(',')+')';
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+  const display=168;
+  ctx.drawImage(raw,x-SIZE/2,y-SIZE/2,SIZE,SIZE,(canvas.width-display)/2,(canvas.height-display)/2,display,display);
+  help.textContent='사진에서 가져온 픽셀을 그대로 확대했어. 지금은 무슨 색으로 보여?';
+  reading.textContent='조각의 평균 RGB '+rgb.join(' · ');
+}
+function load(index){
+  isolated=false;marked=false;ready=false;
+  const image=new Image(), key=++ticket;
+  image.onload=()=>{
+    if(ticket!==key)return;
+    source.drawImage(image,0,0);
+    [x,y]=data[index].point;
+    ready=true;draw();
+  };
+  image.src=data[index].url;
+  document.querySelectorAll('[data-image]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.dataset.image)===index)));
+}
+button.onclick=()=>{isolated=!isolated;draw();};
+canvas.onclick=ev=>{
+  if(!ready||isolated)return;
+  const rect=canvas.getBoundingClientRect();
+  x=clamp(Math.floor((ev.clientX-rect.left)*canvas.width/rect.width),SIZE/2,canvas.width-SIZE/2);
+  y=clamp(Math.floor((ev.clientY-rect.top)*canvas.height/rect.height),SIZE/2,canvas.height-SIZE/2);
+  marked=true;draw();
+};
+canvas.onkeydown=ev=>{
+  if(isolated||!ready)return;
+  const arrows={ArrowUp:[0,-4],ArrowDown:[0,4],ArrowLeft:[-4,0],ArrowRight:[4,0]};
+  const delta=arrows[ev.key];
+  if(!delta)return;
+  ev.preventDefault();
+  x=clamp(x+delta[0],SIZE/2,canvas.width-SIZE/2);y=clamp(y+delta[1],SIZE/2,canvas.height-SIZE/2);
+  marked=true;draw();
+};
+document.querySelectorAll('[data-image]').forEach(el=>{el.onclick=()=>load(Number(el.dataset.image));});
+load(0);
+</script>
+</html>

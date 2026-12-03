@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>그림자 맞추기</title>
+<style>
+  :root { color-scheme:dark; background:#11181b; color:#efe7d5; font:16px "Malgun Gothic",sans-serif; }
+  body { margin:0; }
+  main { max-width:1120px; margin:auto; padding:clamp(18px,5vw,58px); }
+  h1 { font-size:clamp(29px,5vw,48px); margin:0 0 18px; letter-spacing:-.06em; }
+  p { color:#d2c9b7; line-height:1.55; }
+  figure { margin:0; }
+  img { display:block; width:100%; background:#283638; }
+  figcaption { color:#dfd5c3; margin-top:8px; font-size:.9rem; }
+  .gallery { display:grid; grid-template-columns:4fr 1fr; align-items:start; gap:14px; }
+  .gallery figure:first-child img { aspect-ratio:16/9; }
+  .gallery figure:last-child img { aspect-ratio:1/1; }
+  .turns { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin:20px 0 10px; }
+  .pair { display:grid; grid-template-columns:1fr auto; gap:1px; }
+  button { min-height:42px; border:1px solid #42606a; background:#24323a; color:inherit; padding:8px 12px; font:inherit; cursor:pointer; }
+  button:hover:not(:disabled) { background:#32454c; }
+  button:disabled { opacity:.45; cursor:default; }
+  button:focus-visible { outline:2px solid #edc08b; outline-offset:2px; }
+  button.reverse { color:#edc08b; }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; }
+  #message { min-height:1.6em; margin:12px 0 18px; }
+  #count { color:#edc08b; }
+  @media(max-width:650px) { .gallery {grid-template-columns:minmax(0,3fr) minmax(84px,1fr);} .turns{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<main>
+  <h1>그림자 맞추기</h1>
+  <div class="gallery">
+    <figure>
+      <img id="sculpture" alt="움직이는 조각과 벽에 생기는 그림자">
+      <figcaption id="count"></figcaption>
+    </figure>
+    <figure>
+      <img id="goal" alt="벽에 만들어야 하는 그림자">
+      <figcaption id="goal-caption"></figcaption>
+    </figure>
+  </div>
+  <div class="turns">
+    <div class="pair"><button data-turn="0">앞층 ↻</button><button class="reverse" data-turn="0" data-back aria-label="앞층 반대 방향">↶</button></div>
+    <div class="pair"><button data-turn="1">가운데층 ↻</button><button class="reverse" data-turn="1" data-back aria-label="가운데층 반대 방향">↶</button></div>
+    <div class="pair"><button data-turn="2">뒷층 ↻</button><button class="reverse" data-turn="2" data-back aria-label="뒷층 반대 방향">↶</button></div>
+  </div>
+  <p id="message" aria-live="polite"></p>
+  <div class="actions">
+    <button id="undo">되돌리기</button>
+    <button id="hint">한 번 힌트</button>
+    <button id="reset">처음 자세</button>
+    <button id="next">다음 그림자</button>
+  </div>
+</main>
+<script>
+const frames=__FRAMES__;
+const goals=__GOALS__;
+const rotations=[0,0,0];
+const steps=[];
+const names=['앞층','가운데층','뒷층'];
+let round=0;
+const element=id=>document.getElementById(id);
+const activeIndex=()=>16*rotations[0]+4*rotations[1]+rotations[2];
+function show(){
+    const index=activeIndex(),g=goals[round];
+    element('sculpture').src='data:image/webp;base64,'+frames[index];
+    element('goal').src='data:image/png;base64,'+g.preview;
+    element('goal-caption').textContent='목표 '+(round+1)+' / '+goals.length;
+    element('count').textContent=steps.length+'번 회전 · 최소 '+g.minimum+'번';
+    element('undo').disabled=!steps.length;
+    element('hint').disabled=index===g.target;
+    element('message').textContent=index===g.target?'벽의 그림자가 목표와 같아졌어요.':'세 층을 각각 90°씩 돌려보세요.';
+}
+function move(layer,delta){
+    rotations[layer]=(rotations[layer]+delta+4)%4;
+}
+function turn(layer,delta){
+    move(layer,delta);
+    steps.push([layer,delta]);
+    show();
+}
+function reset(){
+    rotations.fill(0);
+    steps.length=0;
+    show();
+}
+function undo(){
+    if(steps.length){
+        const [layer,delta]=steps.pop();
+        move(layer,-delta);
+        show();
+    }
+}
+function hint(){
+    const target=goals[round].target;
+    const required=[Math.floor(target/16),Math.floor(target/4)%4,target%4];
+    const layer=required.findIndex((q,i)=>q!==rotations[i]);
+    if(layer<0) return;
+    const backwards=(required[layer]-rotations[layer]+4)%4===3;
+    element('message').textContent=names[layer]+' '+(backwards?'↶':'↻')+' 방향으로 한 번 돌려보세요.';
+}
+document.querySelectorAll('[data-turn]').forEach(button=>button.addEventListener('click',()=>{
+    turn(Number(button.dataset.turn),button.hasAttribute('data-back')?-1:1);
+}));
+element('undo').addEventListener('click',undo);
+element('hint').addEventListener('click',hint);
+element('reset').addEventListener('click',reset);
+element('next').addEventListener('click',()=>{round=(round+1)%goals.length;reset();});
+window.addEventListener('keydown',event=>{
+    if(event.ctrlKey||event.altKey||event.metaKey||event.repeat) return;
+    if(/^Digit[1-3]$/.test(event.code)){
+        turn(Number(event.code.slice(-1))-1,event.shiftKey?-1:1);
+    }
+});
+show();
+</script>
+</body>
+</html>

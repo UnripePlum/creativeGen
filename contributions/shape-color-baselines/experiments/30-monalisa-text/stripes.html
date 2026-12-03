@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>세로줄 초상 비교</title>
+  <style>
+    :root { color-scheme: dark; font: 1rem system-ui, sans-serif; background: #18191c; color: #f4f4f6; }
+    body { margin: 0; }
+    main { max-width: 42rem; margin: auto; padding: 1.25rem; }
+    h1 { font-size: 1.3rem; margin: 0 0 1rem; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+    button, select { font: inherit; padding: .36rem .65rem; }
+    #caption { min-width: 2.8rem; text-align: center; }
+    figure { display: grid; place-items: start center; margin: 1rem 0 0; padding: 1.5rem; min-height: 15rem; background: #101114; }
+    img { display: block; max-width: 100%; height: auto; }
+    img.large { width: min(100%, 28rem); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>세로줄 초상 비교</h1>
+    <nav aria-label="이미지 선택">
+      <label for="portrait">초상</label>
+      <select id="portrait">
+        <option value="94">94번</option>
+        <option value="391">391번</option>
+      </select>
+      <button id="back" type="button">이전</button>
+      <output id="caption" aria-live="polite">7줄</output>
+      <button id="forward" type="button">다음</button>
+      <button id="size" type="button" aria-pressed="false">크게 보기</button>
+    </nav>
+    <figure><img id="image" src="94-07-small.png" alt="94번 초상의 7줄 버전"></figure>
+  </main>
+  <script>
+    const counts = [7, 10, 13, 16, 19, 21];
+    const portrait = document.querySelector("#portrait");
+    const back = document.querySelector("#back");
+    const forward = document.querySelector("#forward");
+    const size = document.querySelector("#size");
+    const caption = document.querySelector("#caption");
+    const image = document.querySelector("#image");
+    let index = 0;
+    let large = false;
+
+    function show() {
+      const count = counts[index];
+      const padded = String(count).padStart(2, "0");
+      image.src = `${portrait.value}-${padded}${large ? "" : "-small"}.png`;
+      image.alt = `${portrait.value}번 초상의 ${count}줄 버전`;
+      image.classList.toggle("large", large);
+      caption.textContent = `${count}줄`;
+      size.textContent = large ? "작게 보기" : "크게 보기";
+      size.setAttribute("aria-pressed", String(large));
+      back.disabled = index === 0;
+      forward.disabled = index === counts.length - 1;
+    }
+
+    portrait.addEventListener("change", () => { index = 0; large = false; show(); });
+    back.addEventListener("click", () => { index -= 1; large = false; show(); });
+    forward.addEventListener("click", () => { index += 1; large = false; show(); });
+    size.addEventListener("click", () => { large = !large; show(); });
+    show();
+  </script>
+</body>
+</html>

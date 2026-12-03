@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>믿는 방향</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#171914;color:#efebd9;font:15px system-ui,sans-serif}
+main{max-width:1180px;margin:auto;padding:30px 28px 36px}h1{font-size:38px;margin:0 0 22px;font-weight:550;letter-spacing:-.05em}
+#views{display:grid;grid-template-columns:minmax(0,1fr) 210px;gap:20px;align-items:start}
+canvas{display:block;width:100%;aspect-ratio:16/10;background:#20211a;border:1px solid #4b4a38}
+#map{aspect-ratio:1/1}aside p{margin:0 0 10px;color:#d7cfb3}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+button,select{font:inherit;background:#292b23;color:#efebd9;min-height:40px;border:1px solid #555546;padding:7px 11px;cursor:pointer}
+button[aria-pressed=true]{background:#ceb484;color:#242015;border-color:#ceb484}
+button:focus-visible,select:focus-visible,canvas:focus-visible{outline:2px solid #e4cda0;outline-offset:3px}
+#note{margin:14px 0 0;color:#bdb9a4;line-height:1.55}
+.action{margin-left:auto}.action button{background:#534635}
+@media(max-width:800px){#views{grid-template-columns:1fr}aside{max-width:230px}.action{margin-left:0}main{padding:18px}}
+</style>
+<main>
+<h1>믿는 방향</h1>
+<div class="controls" aria-label="인식 조건과 이동">
+<button data-room="recess" aria-pressed="true">얕은 벽감</button>
+<button data-room="left" aria-pressed="false">왼쪽 통로</button>
+<button data-room="right" aria-pressed="false">오른쪽 통로</button>
+<button data-room="straight" aria-pressed="false">긴 복도</button>
+<select id="seed" aria-label="생성 시드"></select>
+<div class="action"><button id="walk">걸어 들어가기</button> <button id="reset">입구로</button></div>
+</div>
+<div id="views">
+<canvas id="view" width="800" height="500" tabindex="0" aria-label="3D 공간"></canvas>
+<aside><p>생성된 평면도</p><canvas id="map" width="240" height="240" aria-label="통과 가능 영역과 현재 위치"></canvas></aside>
+</div>
+<p id="note">해석을 고른 뒤 걸어 들어가 보세요. 직접 이동은 W·A·S·D, 시점 회전은 ←·→ 키를 사용합니다.</p>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const data = JSON.parse(document.getElementById('data').textContent);
+const view = document.getElementById('view');
+const map = document.getElementById('map');
+const note = document.getElementById('note');
+const selector = document.getElementById('seed');
+const gl = view.getContext('webgl2', {antialias:false});
+if(!gl) {
+  note.textContent = '이 브라우저에서 WebGL 2를 불러오지 못했습니다.';
+  throw new Error('WebGL 2 unavailable');
+}
+const vertex = `#version 300 es
+in vec2 point;
+void main(){gl_Position=vec4(point,0.,1.);}
+`;
+const frag = `#version 300 es
+precision highp float;
+precision highp sampler3D;
+uniform sampler3D field;
+uniform vec3 eye;
+uniform vec3 forward;
+uniform vec3 aperture;
+uniform vec2 resolution;
+out vec4 color;
+float air(vec3 p){
+    float exterior=min(min(3.2-abs(p.x),min(p.y,3.25-p.y)),min(-p.z,p.z+7.));
+    float jamb=min(min(aperture.y*.5-abs(p.x-aperture.x),min(p.y,aperture.z-p.y)),min(p.z+.36,.54-p.z));
+    vec3 ext=vec3(8.,4.,8.);
+    vec3 uv=(p-vec3(-4.,-.5,0.))/ext;
+    vec3 bounds=(.5-abs(uv-.5))*ext;
+    float interior=min(min(min(bounds.x,bounds.y),bounds.z),min(p.z-.28,(texture(field,uv).r*2.-1.)*.75));
+    return max(max(exterior,jamb),interior);
+}
+void main(){
+    vec3 right=normalize(cross(vec3(0.,1.,0.),forward));
+    vec3 up=cross(forward,right);
+    vec2 xy=(2.*gl_FragCoord.xy-resolution)/resolution.y*.56;
+    vec3 ray=normalize(forward+xy.x*right+xy.y*up);
+    float dist=0.;
+    vec3 p=eye;
+    float d=0.;
+    for(int i=0;i<105;i++){
+        p=eye+ray*dist;
+        d=air(p);
+        if(d<.006)break;
+        dist+=d*.82;
+    }
+    if(d>.045){color=vec4(0.,0.,0.,1.);return;}
+    vec2 e=vec2(.016,0.);
+    vec3 n=normalize(vec3(air(p+e.xyy)-air(p-e.xyy),air(p+e.yxy)-air(p-e.yxy),air(p+e.yyx)-air(p-e.yyx)));
+    float coarse=sin(dot(p,vec3(3.4,2.1,-9.6)))*sin(dot(p,vec3(7.3,-4.7,8.3)));
+    float fine=sin(dot(p,vec3(44.,12.6,31.)))*sin(dot(p,vec3(20.1,-26.,17.8)));
+    float grit=fract(sin(dot(p,vec3(291.,361.9,193.2)))*1024.716)*.010;
+    vec3 wall=mix(vec3(.70,.65,.53),vec3(.56,.54,.45),clamp(p.z*4.,0.,1.))+(coarse*.023+fine*.009+grit);
+    vec3 floor=vec3(.34,.33,.28)+(coarse*.019+fine*.007+grit);
+    vec3 material=mix(wall,floor,pow(max(n.y,0.),8.));
+    float seam=((abs(p.z)<.025 && n.z<-.7) ? exp(-290.*min(abs(p.y-2.67),abs(abs(p.x)-1.26))) : 0.);
+    material*=1.-.21*seam;
+    vec3 light=vec3(-1.20,2.89,-2.56)-p;
+    float gallery=(.43+.52*max(dot(normalize(light),n),0.)/(1.+dot(light,light)*.115))*(1.-.22*exp(-7.8*max(p.y,0.)));
+    float lamp=.25+.38*max(dot(n,vec3(-.42,.55,-.39)),0.)+.72*pow(max(dot(ray,forward),0.),3.6)*max(dot(-ray,n),0.)/(1.+.37*dist*dist);
+    float reveal=clamp((eye.z+1.45)/1.65,0.,1.);
+    float lux=mix(gallery,.001+reveal*lamp,clamp(p.z/.16,0.,1.));
+    if(p.z>=.034 && reveal<=0.)lux=.0008;
+    float stripe=(p.y-.105)/.012;
+    float strip=exp(-stripe*stripe)*(1.-abs(n.y))*reveal*step(.38,p.z)*.44;
+    color=vec4(pow(clamp(material*lux+strip*vec3(1.,.78,.49),0.,1.),vec3(.85)),1.);
+}`;
+function shader(type, src){
+  const id=gl.createShader(type);
+  gl.shaderSource(id,src); gl.compileShader(id);
+  if(!gl.getShaderParameter(id,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(id));
+  return id;
+}
+const program=gl.createProgram();
+gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,frag));
+gl.linkProgram(program);
+if(!gl.getProgramParameter(program,gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+gl.useProgram(program);
+const buf=gl.createBuffer();
+gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+const position=gl.getAttribLocation(program,'point');
+gl.enableVertexAttribArray(position); gl.vertexAttribPointer(position,2,gl.FLOAT,false,0,0);
+const uniforms=Object.fromEntries(['field','eye','forward','aperture','resolution'].map(key=>[key,gl.getUniformLocation(program,key)]));
+const texture=gl.createTexture();
+gl.bindTexture(gl.TEXTURE_3D,texture);
+gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+gl.texParameteri(gl.TEXTURE_3D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T,gl.TEXTURE_WRAP_R])gl.texParameteri(gl.TEXTURE_3D,axis,gl.CLAMP_TO_EDGE);
+gl.uniform1i(uniforms.field,0);
+gl.uniform3fv(uniforms.aperture,data.aperture);
+gl.uniform2f(uniforms.resolution,view.width,view.height);
+gl.viewport(0,0,view.width,view.height);
+
+let room='recess', seed=data.initialSeed, current, pixels, path, distances;
+let eye=[0,1.43,-3.15], yaw=0, animation=null, last=performance.now();
+const keys=new Set();
+for(const key of Object.keys(data.samples).sort((a,b)=>Number(a)-Number(b))){
+  const choice=document.createElement('option');
+  choice.value=key;choice.textContent='시드 '+key;selector.append(choice);
+}
+selector.value=String(seed);
+function load(){
+  current=data.samples[seed][room];
+  pixels=Uint8Array.from(atob(current.field), byte=>byte.charCodeAt(0));
+  gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,32,16,32,0,gl.RED,gl.UNSIGNED_BYTE,pixels);
+  path=current.path;
+  distances=[0];
+  for(let i=1;i<path.length;i++){
+    distances.push(distances[i-1]+Math.hypot(path[i][0]-path[i-1][0],path[i][1]-path[i-1][1]));
+  }
+  reset();
+}
+function reset(){eye=[0,1.43,-3.15];yaw=0;animation=null;redraw();}
+function redraw(){
+  const f=[Math.sin(yaw)*.991,-.134,Math.cos(yaw)*.991];
+  gl.uniform3fv(uniforms.eye,eye);gl.uniform3fv(uniforms.forward,f);
+  gl.drawArrays(gl.TRIANGLES,0,3);
+  const ctx=map.getContext('2d');const s=map.width/32;
+  for(let z=0;z<32;z++)for(let x=0;x<32;x++){
+    ctx.fillStyle=current.air[z][x]==='1'?'#b9a16f':((x>>2)+(z>>2))%2?'#303329':'#292d24';
+    ctx.fillRect(x*s,(31-z)*s,s+.2,s+.2);
+  }
+  const x=(eye[0]+4)*map.width/8;
+  const z=Math.min(map.height-4,(8-eye[2])*map.height/8);
+  ctx.fillStyle='#f5e5ae';ctx.strokeStyle='#f5e5ae';ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(x,z,4,0,2*Math.PI);ctx.fill();
+  ctx.beginPath();ctx.moveTo(x,z);ctx.lineTo(x+12*Math.sin(yaw),z-12*Math.cos(yaw));ctx.stroke();
+}
+function rawAt(x,y,z){
+  const q=[(x+4)*4-.5,(y+.5)*4-.5,z*4-.5];
+  const i=q.map(Math.floor), a=q.map((v,k)=>v-i[k]);
+  let value=0;
+  for(let j=0;j<8;j++){
+    const dx=j&1,dy=(j>>1)&1,dz=(j>>2)&1;
+    const u=Math.max(0,Math.min(31,i[0]+dx)), v=Math.max(0,Math.min(15,i[1]+dy)), w=Math.max(0,Math.min(31,i[2]+dz));
+    value+=pixels[(w*16+v)*32+u]*(dx?a[0]:1-a[0])*(dy?a[1]:1-a[1])*(dz?a[2]:1-a[2]);
+  }
+  return (value/255*2-1)*.75;
+}
+function clearance(x,y,z){
+  const [cx,w,h]=data.aperture;
+  const outside=Math.min(3.2-Math.abs(x),y,3.25-y,-z,z+7);
+  const jamb=Math.min(w/2-Math.abs(x-cx),y,h-y,z+.36,.54-z);
+  const inside=Math.min(rawAt(x,y,z), z-.28, 8-z, 4-Math.abs(x),y+.5,3.5-y);
+  return Math.max(outside,jamb,inside);
+}
+function move(x,z){
+  if([.42,1.43,1.67].every(y=>clearance(x,y,z)>.10)){eye[0]=x;eye[2]=z;}
+}
+function pointAt(distance){
+  const i=distances.findIndex(value=>value>=distance);
+  if(i<0) return path.at(-1);
+  if(i===0) return path[0];
+  const fraction=(distance-distances[i-1])/(distances[i]-distances[i-1]);
+  return path[i].map((coordinate,k)=>coordinate*fraction+path[i-1][k]*(1-fraction));
+}
+const used=new Set(['w','a','s','d','ArrowLeft','ArrowRight','ArrowUp','ArrowDown']);
+document.addEventListener('keydown',ev=>{
+  const key=ev.key.length===1?ev.key.toLowerCase():ev.key;
+  if(!used.has(key)||ev.target===selector)return;
+  ev.preventDefault();keys.add(key);animation=null;
+});
+document.addEventListener('keyup',ev=>keys.delete(ev.key.length===1?ev.key.toLowerCase():ev.key));
+window.addEventListener('blur',()=>keys.clear());
+function tick(now){
+  const dt=Math.min(.045,(now-last)/1000);last=now;
+  if(animation!==null){
+    const t=Math.min(1,(now-animation)/6500);
+    const eased=t*t*(3-2*t);
+    const reach=distances.at(-1)-(['left','right'].includes(room)?1.03:.19);
+    const distance=eased*reach;
+    const p=pointAt(distance), look=pointAt(distance+.84);
+    eye=[p[0],1.43,p[1]];
+    const a=Math.atan2(look[0]-p[0],look[1]-p[1]);
+    yaw+=Math.atan2(Math.sin(a-yaw),Math.cos(a-yaw))*Math.min(1,dt*9);
+    redraw();
+    if(t===1)animation=null;
+  }else if(keys.size){
+    yaw+=((keys.has('ArrowRight')?1:0)-(keys.has('ArrowLeft')?1:0))*dt*1.75;
+    const front=((keys.has('w')||keys.has('ArrowUp'))?1:0)-((keys.has('s')||keys.has('ArrowDown'))?1:0);
+    const side=(keys.has('d')?1:0)-(keys.has('a')?1:0);
+    move(eye[0]+dt*(front*Math.sin(yaw)+side*Math.cos(yaw))*1.67,
+         eye[2]+dt*(front*Math.cos(yaw)-side*Math.sin(yaw))*1.67);
+    redraw();
+  }
+  requestAnimationFrame(tick);
+}
+for(const button of document.querySelectorAll('[data-room]')){
+  button.onclick=()=>{
+    room=button.dataset.room;
+    document.querySelectorAll('[data-room]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    load();view.focus();
+  };
+}
+selector.onchange=()=>{seed=Number(selector.value);load();view.focus();};
+document.getElementById('walk').onclick=()=>{reset();animation=performance.now();view.focus();};
+document.getElementById('reset').onclick=()=>{reset();view.focus();};
+load();
+requestAnimationFrame(tick);
+</script>
+</html>

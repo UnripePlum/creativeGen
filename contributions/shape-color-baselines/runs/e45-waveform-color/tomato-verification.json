@@ -1,0 +1,61 @@
+{
+  "source": "runs\\e17-memory-color\\final\\tomato-113.png",
+  "stricter_source_changes": 67,
+  "cases": {
+    "12": {
+      "width": 480,
+      "height": 768,
+      "red_channel_violations": 0,
+      "reduction_violations": 0
+    },
+    "16": {
+      "width": 640,
+      "height": 768,
+      "red_channel_violations": 0,
+      "reduction_violations": 0
+    },
+    "24": {
+      "width": 960,
+      "height": 768,
+      "red_channel_violations": 0,
+      "reduction_violations": 0
+    }
+  },
+  "single_variants": {
+    "Original crop": 0,
+    "12 \u00b7 Black gaps": 0,
+    "12 \u00b7 Cyan gaps": 0
+  },
+  "single_counts": {
+    "12": {
+      "filename": "tomato-single-12.png",
+      "full_size_violations": 0,
+      "displayed_views": {
+        "242": 0,
+        "90": 0,
+        "60": 0,
+        "32": 0
+      }
+    },
+    "14": {
+      "filename": "tomato-single-14.png",
+      "full_size_violations": 0,
+      "displayed_views": {
+        "242": 0,
+        "90": 0,
+        "60": 0,
+        "32": 0
+      }
+    },
+    "16": {
+      "filename": "tomato-single-16.png",
+      "full_size_violations": 0,
+      "displayed_views": {
+        "242": 0,
+        "90": 0,
+        "60": 0,
+        "32": 0
+      }
+    }
+  }
+}

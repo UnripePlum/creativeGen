@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한 점의 색</title>
+<style>
+:root{color-scheme:dark;--paper:#171717;--text:#efede9;--soft:#c4c0ba;--line:#4d4b46;--fill:#e9e4d8;--ink:#211f1b}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--text);font:15px/1.55 system-ui,sans-serif}
+main{width:min(1180px,100% - 64px);margin:40px auto 44px}
+h1{font-size:clamp(2.4rem,6vw,4.9rem);font-weight:500;letter-spacing:-.105em;line-height:1.05;margin:0 0 28px}
+.exhibit{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,308px);gap:28px;align-items:start}
+figure{margin:0;min-width:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:3/2;background:#777}
+aside{border-top:1px solid var(--line);padding:17px 0 0}
+h2{font-size:1.18rem;line-height:1.4;font-weight:610;margin:0 0 13px}
+p{margin:0 0 13px;color:var(--soft)}
+label{display:block;margin:0 0 6px;color:var(--soft)}
+input,button{font:inherit}
+input{width:100%;padding:10px 12px;color:var(--text);background:transparent;border:1px solid var(--line);border-radius:0}
+button{color:var(--text);background:none;border:1px solid var(--line);padding:10px 14px;text-align:left;cursor:pointer}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--fill);outline-offset:3px}
+.action{margin-top:15px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.primary{background:var(--fill);color:var(--ink);border-color:var(--fill);font-weight:600}
+.sample{display:flex;align-items:center;gap:12px;margin:0 0 16px}
+#chip{width:36px;height:36px;border:1px solid #ffffff22}
+.measure{font:14px ui-monospace,Consolas,monospace;color:var(--text)}
+#choices{display:grid;grid-template-columns:1fr 1fr;margin:0 0 10px}
+#choices button{padding:8px 9px;text-align:center;font-size:.86rem}
+#choices button+button{border-left:0}
+#choices button[aria-pressed=true]{background:var(--fill);color:var(--ink)}
+dl{margin:0 0 10px}
+.scores{display:grid;grid-template-columns:1fr auto;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.scores dt,.scores dd{margin:0}.scores dd{font:14px ui-monospace,Consolas,monospace;align-self:center}
+.scores[data-best=true]{color:var(--text);font-weight:650}.scores[data-best=false]{color:var(--soft)}
+details{margin-top:13px;color:var(--soft);font-size:.88rem}
+summary{cursor:pointer}details p{margin-top:7px}
+#answers{white-space:pre-line;font-size:.91rem;margin:0 0 12px}
+figcaption{margin-top:10px;color:var(--soft);font-size:.9rem}
+@media(max-width:810px){main{width:calc(100% - 34px);margin-top:24px}.exhibit{grid-template-columns:1fr;gap:17px}h1{margin-bottom:17px}aside{max-width:480px}}
+</style>
+<main>
+<h1>한 점의 색</h1>
+<div class="exhibit">
+<figure>
+<canvas id="painting" width="768" height="512" role="img" aria-label="접시 위의 토마토 사진"></canvas>
+<figcaption id="foot" hidden>앞쪽 토마토의 같은 자리에서 가져온 24×24픽셀.</figcaption>
+</figure>
+<aside id="panel">
+<form id="observe">
+<h2>앞쪽 토마토가 무슨 색으로 보여?</h2>
+<label for="seen">처음 보인 색 (선택)</label>
+<input id="seen" maxlength="35" autocomplete="off">
+<div class="action"><button class="primary" id="hide" type="submit" disabled>주변 가리기</button></div>
+</form>
+<form id="sample" hidden>
+<h2>이제 이 조각은 무슨 색으로 보여?</h2>
+<div class="sample"><span id="chip" aria-hidden="true"></span><span id="rgb" class="measure"></span></div>
+<label for="isolated">조각에서 보인 색 (선택)</label>
+<input id="isolated" maxlength="35" autocomplete="off">
+<div class="action"><button type="submit" class="primary">SDXL의 비교 보기</button><button type="button" id="restore">장면 다시 보기</button></div>
+</form>
+<section id="model" hidden>
+<h2>같은 사진을 두 설명으로 묻기</h2>
+<p id="answers" hidden></p>
+<div id="choices" aria-label="SDXL에 준 조명 단서">
+<button id="plain" type="button" data-light="plain" aria-pressed="true">조명 언급 없음</button>
+<button type="button" data-light="lit" aria-pressed="false">청록 조명을 명시</button>
+</div>
+<dl id="scores"></dl>
+<p id="ranking" aria-live="polite"></p>
+<details><summary>픽셀과 비교 기준</summary>
+<p id="method"></p>
+<p>다섯 색 후보 중에는 회색 설명의 오차가 가장 낮았고, 빨간 토마토 대조군에서도 그랬어. 여기서는 빨강과 청록의 상대 순위만 보여줘.</p>
+</details>
+<div class="action"><button id="restart" type="button">처음으로</button></div>
+</section>
+</aside>
+</div>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id);
+const canvas=$('painting');
+const ctx=canvas.getContext('2d',{willReadFrequently:true});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const photo=new Image();
+const {x,y,side}=data.patch;
+let progress=0,animation=0,stage='observe';
+const duration=950;
+function draw(amount){
+    ctx.imageSmoothingEnabled=false;
+    if(amount===0){
+        ctx.drawImage(photo,0,0);
+        return;
+    }
+    const width=Math.ceil(canvas.width*(1-amount)+side/2);
+    const height=Math.ceil(canvas.height*(1-amount)+side/2);
+    ctx.fillStyle='rgb('+[data.level,data.level,data.level].join(',')+')';
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(x-width,y-height,width*2,height*2);
+    ctx.clip();
+    ctx.drawImage(photo,0,0);
+    ctx.restore();
+}
+function transition(to){
+    const token=++animation,origin=progress;
+    if(reduce.matches){progress=to;draw(to);return Promise.resolve(true);}
+    return new Promise(resolve=>{
+        let start;
+        function next(time){
+            if(token!==animation){resolve(false);return;}
+            start??=time;
+            const t=Math.min(1,(time-start)/duration);
+            const smooth=t*t*(3-2*t);
+            progress=origin+(to-origin)*smooth;draw(progress);
+            if(t<1)requestAnimationFrame(next);else resolve(true);
+        }
+        requestAnimationFrame(next);
+    });
+}
+function change(next){
+    stage=next;
+    for(const id of ['observe','sample','model'])$(id).hidden=id!==next;
+    $('foot').hidden=next!=='sample';
+    canvas.setAttribute('aria-label',next==='sample'?'토마토에서 분리한 색 조각':'접시 위의 토마토 사진');
+}
+function updateScores(key){
+    const row=data.scores[key];
+    const redFirst=row.red<row.cyan;
+    const names=key==='plain'?['빨간 토마토','청록색 토마토']:['붉은 껍질','청록색 껍질'];
+    $('scores').replaceChildren();
+    [row.red,row.cyan].forEach((value,index)=>{
+        const pair=document.createElement('div');pair.className='scores';
+        pair.dataset.best=String((index===0)===redFirst);
+        const label=document.createElement('dt');label.textContent=names[index];
+        const error=document.createElement('dd');error.textContent=value.toFixed(6);
+        pair.append(label,error);$('scores').append(pair);
+    });
+    $('ranking').textContent=(redFirst?names[0]:names[1])+' 쪽의 예측 오차가 조금 더 낮았어.';
+    for(const button of document.querySelectorAll('[data-light]')){
+        button.setAttribute('aria-pressed',String(button.dataset.light===key));
+    }
+}
+const color='rgb('+data.rgb.join(',')+')';
+$('chip').style.backgroundColor=color;
+$('rgb').textContent='RGB '+data.rgb.join(' · ');
+$('method').textContent=
+    '사진 '+data.count.toLocaleString('ko-KR')+'픽셀 중 빨강 채널이 가장 높은 픽셀은 '+data.redCount+
+    '개였어. SDXL 수치는 같은 사진에 노이즈를 '+data.repeats+'번 넣어 비교한 평균 예측 오차야.';
+photo.onload=()=>{draw(0);$('hide').disabled=false;};
+photo.onerror=()=>{$('observe').querySelector('h2').textContent='원본 사진을 불러올 수 없어.';};
+photo.src=data.url;
+$('observe').onsubmit=async event=>{
+    event.preventDefault();
+    if(stage!=='observe'||$('hide').disabled)return;
+    $('hide').disabled=true;
+    if(await transition(1)){change('sample');$('isolated').focus();}
+};
+$('restore').onclick=async ()=>{
+    if(stage!=='sample')return;
+    change('observe');
+    if(await transition(0)){$('hide').disabled=false;$('hide').focus();}
+};
+$('sample').onsubmit=async event=>{
+    event.preventDefault();
+    if(stage!=='sample')return;
+    const whole=$('seen').value.trim(), part=$('isolated').value.trim();
+    const recorded=[];
+    if(whole)recorded.push('장면에서 본 색 · '+whole);
+    if(part)recorded.push('조각에서 본 색 · '+part);
+    $('answers').textContent=recorded.join('\n');$('answers').hidden=!recorded.length;
+    updateScores('plain');change('model');$('plain').focus();
+    await transition(0);
+};
+$('restart').onclick=async ()=>{
+    $('observe').reset();$('sample').reset();change('observe');
+    if(await transition(0)){$('hide').disabled=false;$('seen').focus();}
+};
+document.querySelectorAll('[data-light]').forEach(button=>{button.onclick=()=>updateScores(button.dataset.light);});
+</script>
+</html>

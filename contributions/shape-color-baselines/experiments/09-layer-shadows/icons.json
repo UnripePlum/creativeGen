@@ -1,0 +1,52 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 24,
+  "guidance_scale": 8,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "seascape, landscape, scene, sky, sun, shore, water, waves around the icon, painting, woodcut illustration, linocut, engraving, repeated pattern, wallpaper, shading, grey, texture, outlines, line art, photograph, reflections, another object, text, watermark",
+  "prompts": {
+    "boat": "Minimal icon, single black sailboat symbol centered on a pure white background, lots of white empty space. Flat black filled pictogram, two solid triangular sails and one solid hull, crisp bold isolated silhouette, flat vector icon.",
+    "wave": "Minimal icon, a single black curling wave symbol centered on pure white with generous blank white margin. One plain thick curved black crescent crest with a wide low horizontal base, black filled vector pictogram, like a surf sign.",
+    "lighthouse": "Minimal black lighthouse icon, pure white background. Flat vector pictogram of JUST ONE isolated lighthouse tower, the whole tower solid black, simple wide trapezoid body, little polygonal roof, filled black shape, big empty white margin. Information sign."
+  },
+  "seeds": {
+    "key": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "boat": [
+      8131,
+      8132,
+      8133,
+      8134,
+      8135,
+      8136
+    ],
+    "wave": [
+      8141,
+      8142,
+      8143,
+      8144,
+      8145,
+      8146
+    ],
+    "lighthouse": [
+      8151,
+      8152,
+      8153,
+      8154,
+      8155,
+      8156
+    ]
+  }
+}

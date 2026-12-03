@@ -1,0 +1,24 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 29,
+  "guidance_scale": 8.0,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "photograph, gray background, colored background, drawing texture, engraving, shadows, ship detail, rope, stripes, spray particles, waterline, textured silhouettes, borders, halo, checkered square, text, outline only, blur, gradient, three dimensional",
+  "prompts": {
+    "boat": "Black vector icon, international sailing pictogram, one single sailboat. One bold unbroken triangular sail above a smooth semicircular hull. Leave a clear small white gap under the sail. Simple large shapes, no fine detail. Solid black ink on clean pure white background with huge margins.",
+    "wave": "Solid black logo shape of a breaking wave seen exactly in side profile, smooth broad curl shaped like a letter C with a wide white center, tapered hook, a simple low base. One connected thick curved silhouette centered on pure white. Only black and white. Flat modern vector pictogram.",
+    "whale": "Solid black wildlife pictogram of one curved breaching humpback whale, no spray, no water. At the upper left a rounded smooth big nose and small single flipper, body bends down right, distinct broad clean two-lobed tail. A lone silhouette on white with broad blank margins. Bold black flat vector shape."
+  },
+  "seeds": {
+    "key": [0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],
+    "boat": [15701,15702,15703,15704,15705,15706,15707,15708,15709,15710,15711,15712,15713,15714,15715,15716],
+    "wave": [15731,15732,15733,15734,15735,15736,15737,15738,15739,15740,15741,15742,15743,15744,15745,15746],
+    "whale": [15761,15762,15763,15764,15765,15766,15767,15768,15769,15770,15771,15772,15773,15774,15775,15776]
+  }
+}

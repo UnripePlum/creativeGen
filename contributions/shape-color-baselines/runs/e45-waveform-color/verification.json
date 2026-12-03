@@ -1,0 +1,30 @@
+{
+  "source": "runs\\se5\\local-replay\\signal-12.png",
+  "source_sha256": "c89939b12414d1fa5fbdcf08eafe20a83e1808929fe172ac76199804beb7f2ba",
+  "results": {
+    "edge": {
+      "same_neutral_pixels": 298359,
+      "peak_linear_luma_error": 0.0013709563601125851,
+      "neutral_pixel_rgb_sha256": "39d43786115eb9ca6af0b4c370cc10bd59271eacf000e159b778face4c2f78d7",
+      "row_band_rgb_totals_equal": false
+    },
+    "band": {
+      "same_neutral_pixels": 298359,
+      "peak_linear_luma_error": 0.0014523711734993755,
+      "neutral_pixel_rgb_sha256": "39d43786115eb9ca6af0b4c370cc10bd59271eacf000e159b778face4c2f78d7",
+      "row_band_rgb_totals_equal": false
+    },
+    "wide": {
+      "same_neutral_pixels": 298359,
+      "peak_linear_luma_error": 0.001866403806037864,
+      "neutral_pixel_rgb_sha256": "39d43786115eb9ca6af0b4c370cc10bd59271eacf000e159b778face4c2f78d7",
+      "row_band_rgb_totals_equal": false
+    },
+    "balanced": {
+      "same_neutral_pixels": 298359,
+      "peak_linear_luma_error": 0.0002530394210143866,
+      "neutral_pixel_rgb_sha256": "39d43786115eb9ca6af0b4c370cc10bd59271eacf000e159b778face4c2f78d7",
+      "row_band_rgb_totals_equal": true
+    }
+  }
+}

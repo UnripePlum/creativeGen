@@ -1,0 +1,93 @@
+{
+  "model_id": "stabilityai/stable-diffusion-xl-base-1.0",
+  "revision": "462165984030d82259a11f4367a4eed129e94a7b",
+  "width": 1024,
+  "height": 1024,
+  "num_inference_steps": 24,
+  "guidance_scale": 7,
+  "scheduler": "DDIMScheduler",
+  "eta": 0,
+  "variant": "fp16",
+  "dtype": "float16",
+  "negative_prompt": "repeated pattern, collage, textured, hatching, printing errors, fine lines, extra object, several symbols, drawing paper, smartphone, 3D, shadows, text, lettering, backdrop, frame, gradient",
+  "prompts": {
+    "mushroom": "Single mushroom silhouette, black flat pictogram on pure white. One solid connected simple shape, broad round cap and short thick stem with smooth contour, centered with empty white margins. Black paper cutout icon.",
+    "umbrella": "Single open umbrella, heavy black silhouette, side-on, domed canopy, centered, short curved handle, no internal detail, clean fully filled black shape on plain white. No gray.",
+    "jellyfish": "One jellyfish black silhouette icon. Broad domed body, with four short thick tentacles descending. Solid black silhouette centered in a blank white square. Flat vector pictogram, wide white margin.",
+    "octopus": "A single octopus, simple black filled silhouette centered against pure white, flattened rounded head, broad curled arms, like a simple ocean icon. One connected shape, no eyes, no detail, generous white margin.",
+    "bat": "Black icon of one bat from the front, two widely spread scalloped wings, two small ears, compact symmetrical connected shadow silhouette. Isolated centered on white.",
+    "butterfly": "Single butterfly black stencil icon with widely spread wings and very small central body, flat vector silhouetted moth shape, only one contiguous solid black figure centered on a completely white background."
+  },
+  "seeds": {
+    "key": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "mushroom": [
+      8201,
+      8202,
+      8203,
+      8204,
+      8205,
+      8206,
+      8207,
+      8208
+    ],
+    "umbrella": [
+      8211,
+      8212,
+      8213,
+      8214,
+      8215,
+      8216,
+      8217,
+      8218
+    ],
+    "jellyfish": [
+      8221,
+      8222,
+      8223,
+      8224,
+      8225,
+      8226,
+      8227,
+      8228
+    ],
+    "octopus": [
+      8231,
+      8232,
+      8233,
+      8234,
+      8235,
+      8236,
+      8237,
+      8238
+    ],
+    "bat": [
+      8241,
+      8242,
+      8243,
+      8244,
+      8245,
+      8246,
+      8247,
+      8248
+    ],
+    "butterfly": [
+      8251,
+      8252,
+      8253,
+      8254,
+      8255,
+      8256,
+      8257,
+      8258
+    ]
+  }
+}

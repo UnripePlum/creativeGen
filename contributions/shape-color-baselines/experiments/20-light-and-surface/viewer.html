@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 천, 다른 빛</title>
+<style>
+:root{color-scheme:dark;--surface:#1d1d1d;--muted:#c4c1bd;--paper:#efede6;--line:#565553}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--surface);color:var(--paper);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1180px,100% - 38px);margin:30px auto}
+header{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin:0 0 17px}
+h1{font-size:clamp(2rem,5.6vw,3.7rem);letter-spacing:-.085em;font-weight:550;margin:0;line-height:1.1}
+button,select{background:#292929;color:inherit;border:1px solid var(--line);font:inherit;padding:8px 13px;min-height:40px}
+button{cursor:pointer}button:disabled{opacity:.48;cursor:default}
+button[aria-pressed=true],button.main{background:var(--paper);border-color:var(--paper);color:#252525}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--paper);outline-offset:3px}
+nav{display:flex;gap:7px;flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+figure{margin:0;min-width:0}
+canvas,img{display:block;width:100%;height:auto;aspect-ratio:28/19;background:#777}
+figcaption{color:var(--muted);margin-top:6px;font-size:.89rem}
+#read{margin:12px 0;color:var(--paper)}
+details{border-top:1px solid var(--line);margin-top:16px;padding-top:9px;color:var(--muted)}
+summary{cursor:pointer}details p{margin:8px 0}
+.trace{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:670px){main{width:calc(100% - 20px);margin-top:15px}header{align-items:center}.pair{gap:5px}}
+</style>
+<main>
+<header><h1>같은 천, 다른 빛</h1>
+<nav>
+<button id="context" aria-pressed="false" disabled>오른쪽 장면 바꾸기</button>
+<button id="isolate" class="main" aria-pressed="false" disabled>천만 보기</button>
+<button id="white" aria-pressed="false" disabled>둘 다 흰빛으로 보기</button>
+</nav></header>
+<div class="pair">
+<figure><canvas id="left" width="896" height="608" role="img" aria-label="왼쪽의 천과 종이"></canvas><figcaption>A</figcaption></figure>
+<figure><canvas id="right" width="896" height="608" role="img" aria-label="오른쪽의 천과 종이"></canvas><figcaption id="rightLabel">B</figcaption></figure>
+</div>
+<p id="read" aria-live="polite">두 장면에서 왼쪽 천 조각이 각각 무슨 색으로 보여?</p>
+<details>
+<summary>조명과 천의 설정</summary>
+<p>A에서는 두 표면에 같은 흰빛이 닿아. B에서는 두 표면에 같은 청록빛이 닿아. C에서는 뒤쪽 배경만 청록빛이고, 탁자 위 두 표면은 흰빛을 받아.</p>
+<p id="measured"></p>
+</details>
+<details id="probe">
+<summary>SDXL의 중간 복원 보기</summary>
+<div class="trace">
+<label>노이즈 단계 <select id="step"></select></label>
+<p id="modelNote" aria-live="polite"></p>
+</div>
+<div class="pair">
+<figure><img id="modelA" width="896" height="608" alt="SDXL이 A에서 추정한 중간 이미지"><figcaption>A · 중간 추정</figcaption></figure>
+<figure><img id="modelB" width="896" height="608" alt="SDXL이 B에서 추정한 중간 이미지"><figcaption>B · 중간 추정</figcaption></figure>
+</div>
+<p>A와 B에 같은 문장과 같은 노이즈를 넣었어. 적녹축 a*는 양수 방향일수록 붉어. 표시는 단계별 5회 평균이야.</p>
+</details>
+</main>
+<script id="input" type="application/json">__DATA__</script>
+<script>
+'use strict';
+const data=JSON.parse(document.getElementById('input').textContent);
+const $=id=>document.getElementById(id);
+const left=$('left').getContext('2d',{willReadFrequently:true});
+const right=$('right').getContext('2d',{willReadFrequently:true});
+const photos={};
+let isolated=false,bg=false,white=false;
+function load(url){
+    return new Promise((resolve,reject)=>{
+        const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=url;
+    });
+}
+function draw(){
+    const key=white?'relit-neutral':bg?'background':'cyan';
+    left.drawImage(photos.neutral,0,0);
+    right.drawImage(photos[key],0,0);
+    if(isolated){
+        left.drawImage(photos.overlay,0,0);
+        right.drawImage(photos.overlay,0,0);
+    }
+    $('isolate').setAttribute('aria-pressed',String(isolated));
+    $('context').setAttribute('aria-pressed',String(bg));
+    $('white').setAttribute('aria-pressed',String(white));
+    $('isolate').textContent=isolated?'장면 다시 보기':'천만 보기';
+    $('context').textContent=bg?'오른쪽 B로':'오른쪽 C로';
+    $('white').textContent=white?'원래 조명으로':'둘 다 흰빛으로 보기';
+    $('rightLabel').textContent=white?'B · 흰빛으로 재조명':bg?'C':'B';
+    $('read').textContent=isolated
+        ? '천 '+data.pixels.toLocaleString('ko-KR')+'픽셀이 두 사진에서 같아.'
+        : white ? '각 천의 반사율을 유지한 채 두 장면에 같은 흰빛을 비췄어.'
+        : '두 장면에서 왼쪽 천 조각이 각각 무슨 색으로 보여?';
+}
+$('context').onclick=()=>{bg=!bg;white=false;draw();};
+$('isolate').onclick=()=>{if(white){white=false;isolated=true;}else isolated=!isolated;draw();};
+$('white').onclick=()=>{white=!white;bg=false;isolated=false;draw();};
+const stats=data.measured;
+$('measured').textContent='천 중앙의 평균 RGB는 A·B·C 모두 ' +stats.cloth.join(' · ')+
+    '이야. 종이의 평균 RGB는 A에서 '+stats.paper.neutral.join(' · ')+
+    ', B에서 '+stats.paper.cyan.join(' · ')+'였어.';
+function updateProbe(){
+    const row=data.probe[$('step').value];
+    $('modelA').src=row.images[0];
+    $('modelB').src=row.images[1];
+    const a=row.a;
+    $('modelNote').textContent='천 중앙의 B − A 평균 a* '+(a>=0?'+':'')+a.toFixed(2);
+}
+for(const key of Object.keys(data.probe)){
+    const option=document.createElement('option');option.value=key;option.textContent=key;$('step').append(option);
+}
+$('step').value='330';
+$('step').onchange=updateProbe;
+$('probe').ontoggle=()=>{if($('probe').open)updateProbe();};
+Promise.all(Object.entries(data.images).map(async ([key,url])=>{photos[key]=await load(url);}))
+    .then(()=>{draw();for(const id of ['context','isolate','white'])$(id).disabled=false;})
+    .catch(()=>{$('read').textContent='사진을 불러올 수 없어.';});
+</script>
+</html>
