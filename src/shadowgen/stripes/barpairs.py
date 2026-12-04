@@ -12,11 +12,14 @@ is the photo after ``stripes.faces.prepared_colour`` (mirrored half of the time)
 ``colour_bar_layout``. Item ``n`` depends only on ``(seed, n)``; nothing is stored.
 ``pair(path, size, tone, style, mirror=False, box=None) -> (condition, target)`` as float32 arrays (3, S, S).
 ``style`` is a ``BarLayoutSpec`` (target = ``colour_bar_layout``) or a ``wavebands.WaveSpec`` (condition = the
-photo made red-free, target = ``wave_bands``). ``style_from(experiment) -> style`` reads ``layout`` or
+photo made free of one channel, target = ``wave_bands``). ``style_from(experiment) -> style`` reads ``layout`` or
 ``waveform`` from the experiment settings. ``box`` crops the file first (left, top, right, bottom px).
-``cast`` = (colour (3,), amount): the photo is mixed that much toward the colour first (coloured light).
-``CastSpec(prob, amount, green, blue)``: how the dataset draws a cast: with ``prob`` a red-free colour with
-green and blue from the given ranges, mixed in by an amount from ``amount``. Without it no cast is used.
+``cast`` = (colour (3,), amount, family id): the photo is mixed that much toward the colour first (coloured
+light) and, for a ``WaveSpec``, drawn in that stroke family of ``stripes.wavebands`` (red-free without a cast).
+``CastSpec(prob, amount, strong, weak)``: how the dataset draws a cast: with ``prob`` a random family and a
+light that fits it (absent channel 0 and the other two from ``strong``; or dominant channel 1 and the other
+two from ``weak``), mixed in by an amount from ``amount``.
+Dataset items also carry ``"family"`` (int), so the trainer can name the stroke colours in the prompt.
 """
 from __future__ import annotations
 
@@ -30,7 +33,7 @@ from torch.utils.data import Dataset
 
 from shadowgen.stripes.bars import BarLayoutSpec, colour_bar_layout
 from shadowgen.stripes.faces import prepared_colour
-from shadowgen.stripes.wavebands import WaveSpec, red_free, wave_bands
+from shadowgen.stripes.wavebands import FAMILIES, RED_FREE, WaveSpec, constrain, wave_bands
 
 IMAGE_SUFFIXES = (".png", ".jpg", ".jpeg")
 
@@ -49,30 +52,34 @@ def style_from(experiment: Mapping):
 class CastSpec:
     prob: float
     amount: tuple[float, float]
-    green: tuple[float, float]
-    blue: tuple[float, float]
+    strong: tuple[float, float]
+    weak: tuple[float, float]
 
     @classmethod
     def from_mapping(cls, m: Mapping) -> "CastSpec":
-        return cls(float(m["prob"]), tuple(m["amount"]), tuple(m["green"]), tuple(m["blue"]))
+        return cls(float(m["prob"]), tuple(m["amount"]), tuple(m["strong"]), tuple(m["weak"]))
 
     def draw(self, rng: np.random.Generator):
         """Always consumes the same random numbers, so item ``n`` stays a function of ``(seed, n)``."""
-        u, amount, g, b = rng.random(), rng.uniform(*self.amount), rng.uniform(*self.green), rng.uniform(*self.blue)
-        return (np.array([0.0, g, b], dtype=np.float32), float(amount)) if u < self.prob else None
+        u, amount, family = rng.random(), rng.uniform(*self.amount), int(rng.integers(len(FAMILIES)))
+        strong, weak = rng.uniform(*self.strong, size=3), rng.uniform(*self.weak, size=3)
+        fam = FAMILIES[family]
+        colour = strong.copy() if fam.kind == "absent" else weak.copy()
+        colour[fam.channel] = 0.0 if fam.kind == "absent" else 1.0
+        return (colour.astype(np.float32), float(amount), family) if u < self.prob else None
 
 
 def pair(path: Path, size: int, tone: Mapping, style, mirror: bool = False, box=None,
          cast=None) -> tuple[np.ndarray, np.ndarray]:
     condition = prepared_colour(path, size, tone, box)
     if cast is not None:
-        colour, amount = cast
-        condition = (1 - amount) * condition + amount * colour[:, None, None]
+        condition = (1 - cast[1]) * condition + cast[1] * cast[0][:, None, None]
     if mirror:
         condition = np.ascontiguousarray(condition[:, :, ::-1])
     if isinstance(style, WaveSpec):
-        condition = red_free(condition)
-        return condition, wave_bands(condition, style)
+        family = RED_FREE if cast is None else int(cast[2])
+        condition = constrain(condition, family, style.pure)
+        return condition, wave_bands(condition, style, family)
     return condition.astype(np.float32), colour_bar_layout(condition, style).astype(np.float32)
 
 
@@ -92,4 +99,5 @@ class BarPairDataset(Dataset):
         mirror = bool(rng.integers(2))
         cast = None if self.cast is None else self.cast.draw(rng)
         condition, target = pair(path, self.size, self.tone, self.layout, mirror, cast=cast)
-        return {"condition": torch.from_numpy(condition), "target": torch.from_numpy(target), "prompt": self.prompt}
+        return {"condition": torch.from_numpy(condition), "target": torch.from_numpy(target), "prompt": self.prompt,
+                "family": RED_FREE if cast is None else int(cast[2])}

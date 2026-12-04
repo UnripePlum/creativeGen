@@ -1,0 +1,29 @@
+# Single-colour fruits (user 2026-12-04: single-colour fruits first). Prompt only (SDXL base), no photo as input
+# or reference. Sources for configs/stripes/wavepix.yaml: each fruit must be drawn without its own colour.
+# Fruits and prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_fruits_r1
+  output_subdir: stripes/fruits_r1
+  seeds: [0, 1]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "blurry, deformed, text, watermark, frame, border, collage, many fruits, leaves, cut open"
+  faces:
+    red_apple:
+      prompt: "photo of one whole red apple, centred, filling the frame, plain light grey background, studio lighting, highly detailed"
+    cherry:
+      prompt: "photo of one whole red cherry, centred, filling the frame, plain light grey background, studio lighting, highly detailed"
+    orange:
+      prompt: "photo of one whole orange fruit, centred, filling the frame, plain light grey background, studio lighting, highly detailed"
+    lemon:
+      prompt: "photo of one whole yellow lemon, centred, filling the frame, plain light grey background, studio lighting, highly detailed"
+    lime:
+      prompt: "photo of one whole green lime, centred, filling the frame, plain light grey background, studio lighting, highly detailed"
+    green_apple:
+      prompt: "photo of one whole green apple, centred, filling the frame, plain light grey background, studio lighting, highly detailed"
+    blueberry:
+      prompt: "macro photo of one whole blueberry, centred, filling the frame, plain light grey background, studio lighting, highly detailed"
+    plum:
+      prompt: "photo of one whole purple plum, centred, filling the frame, plain light grey background, studio lighting, highly detailed"
+  view_px: 256

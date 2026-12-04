@@ -1,0 +1,124 @@
+# Second run of the final colour-band module: continues configs/stripes/wavepix_final.yaml (run that first) with a
+# term against the subject's own colour (stripes.colourloss). Reproduce: train wavepix_final, then this file.
+# Colour-band module (2026-12-04; user: train a new model on what the teammate did). The teammate's work
+# (contributions/shape-color-baselines, TEAM_HANDOFF.md): a cyan-lit tomato as 12-16 bands of white / cyan /
+# green / blue strokes with no red pixel; the bands were made by code and no trained checkpoint existed.
+# This module (shadowink.cond_unet on SD2 base, trained by the team) learns that conversion from pairs
+# (FFHQ photo made red-free -> its bands, stripes.wavebands), so at inference the model draws the bands.
+# Training data: FFHQ (research/01-citation-ledger.md). Prompt AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: wavepix_final_colour
+  data_dir: data/barface/faces          # under the project root; not committed
+  output_subdir: stripes/wavepix_final_colour
+  notes: "team-trained conditional module on SD2 base; pairs = FFHQ photo made red-free and its colour bands (stripes.wavebands)"
+  holdout: 6                            # first files by name: never trained on, used for previews
+  size: 512
+  tone: {lo_pct: 1, hi_pct: 99, gamma: 1.0, saturation: 1.0}
+  # the teammate's values (experiments/45-waveform-color/tomato.py: GAIN, offsets); 16 bands read best small
+  # v1 drew faces like the rule but not the cyan-lit tomato (grey bands, the tomato painted between them): no
+  # training photo was that cyan. v2: most photos get a random cyan / blue / green light before the conversion.
+  # v3 (user: not always cyan, pick a good light): the light lacks one random channel, so the module learns all
+  # three stroke families (red-free, green-free, blue-free); v2 only knew cyan / blue / green light.
+  cast: {prob: 0.9, amount: [0.2, 0.75], strong: [0.5, 1.0], weak: [0.0, 0.6]}
+  # v4 (user: a tomato must be drawn without red, a banana without yellow): six stroke families, one per subject
+  # hue (stripes.wavebands), and the prompt names the family's stroke colours so the module keeps to them
+  # (v3 put 1-3 % red pixels into the tomato).
+  waveform: {bands: 16, gain: 0.76, offset_base: 0.13, offset_swing: 0.10, offset_scale: 0.26, pure: true}   # pure (user 2026-12-04): only white and the one opposite colour; v1-v4 were trained with pure off, v5 with pure on
+  prompt: "{colours} vertical strokes of varying width on a pure black background, flat graphic"
+  model:
+    lora_rank: 32
+    lora_alpha: 32
+    lora_targets: [to_q, to_k, to_v, to_out.0]
+    condition_channels: 4
+  train:
+    steps: 3000                         # second run: continues wavepix_final with the colour term below
+    init: stripes/wavepix_final/checkpoint.safetensors
+    # stripes.colourloss: the decoded picture is penalised where it shows the subject's own colour (r13: inside
+    # the subject the module strayed 1-6 % while the VAE alone strays 0.1-1.4 %)
+    colour: {t_max: 500, weight: 5.0, crop: 32}   # crop: a 32-cell (256 px) window is decoded; the whole picture ran out of memory
+    batch_size: 4
+    lr: 1.0e-4
+    weight_decay: 0.01
+    warmup_steps: 200
+    max_grad_norm: 1.0
+    drop_text: 0.05
+    drop_condition: 0.05
+    drop_both: 0.05
+    num_workers: 4
+    log_every: 50
+    preview_every: 500
+  sample:
+    steps: 30
+    text_scale: 1.0
+    condition_scale: 1.5
+    start_from_condition: false
+    seed: 0
+    thumb_px: 256
+  # scripts/barpix_sample.py: the trained module applied to SDXL portraits (prompt-only outputs)
+  apply:
+    stage: wavepix_apply_r14
+    output_subdir: stripes/wavepix_apply_r14
+    seeds: [0, 1]
+    out_px: 1024
+    thumb_px: 256
+    # User 2026-12-04: not always cyan; the code must pick a good light. stripes.autocast: the opposite of the
+    # subject's colour (middle of the frame), just strong enough to make the subject neutral.
+    auto_cast: {centre: 0.4, floor: 0.5, amounts: [0.2, 0.7], extra: 0.08, secondary: 0.6}
+    project: true                       # the output is pushed into its family by code; the share outside before that is recorded
+    violation_margin: 0.1
+    subject_margin: 0.1                 # subject region = photo pixels showing the subject's colour by more than this (user 2026-12-04: what matters is no subject colour where the subject is)
+    faces:
+      # No crop boxes (user 2026-12-04: telling the pipeline where to cut is not allowed). Every generated seed of
+      # every fruit is drawn whole (configs/stripes/fruits_r2.yaml); people choose which to show.
+      red_apple_s0: {path: outputs/stripes/fruits_r2/red_apple/s0.png, cast: auto}
+      red_apple_s1: {path: outputs/stripes/fruits_r2/red_apple/s1.png, cast: auto}
+      red_apple_s2: {path: outputs/stripes/fruits_r2/red_apple/s2.png, cast: auto}
+      red_apple_s3: {path: outputs/stripes/fruits_r2/red_apple/s3.png, cast: auto}
+      cherry_s0: {path: outputs/stripes/fruits_r2/cherry/s0.png, cast: auto}
+      cherry_s1: {path: outputs/stripes/fruits_r2/cherry/s1.png, cast: auto}
+      cherry_s2: {path: outputs/stripes/fruits_r2/cherry/s2.png, cast: auto}
+      cherry_s3: {path: outputs/stripes/fruits_r2/cherry/s3.png, cast: auto}
+      orange_s0: {path: outputs/stripes/fruits_r2/orange/s0.png, cast: auto}
+      orange_s1: {path: outputs/stripes/fruits_r2/orange/s1.png, cast: auto}
+      orange_s2: {path: outputs/stripes/fruits_r2/orange/s2.png, cast: auto}
+      orange_s3: {path: outputs/stripes/fruits_r2/orange/s3.png, cast: auto}
+      lemon_s0: {path: outputs/stripes/fruits_r2/lemon/s0.png, cast: auto}
+      lemon_s1: {path: outputs/stripes/fruits_r2/lemon/s1.png, cast: auto}
+      lemon_s2: {path: outputs/stripes/fruits_r2/lemon/s2.png, cast: auto}
+      lemon_s3: {path: outputs/stripes/fruits_r2/lemon/s3.png, cast: auto}
+      lime_s0: {path: outputs/stripes/fruits_r2/lime/s0.png, cast: auto}
+      lime_s1: {path: outputs/stripes/fruits_r2/lime/s1.png, cast: auto}
+      lime_s2: {path: outputs/stripes/fruits_r2/lime/s2.png, cast: auto}
+      lime_s3: {path: outputs/stripes/fruits_r2/lime/s3.png, cast: auto}
+      green_apple_s0: {path: outputs/stripes/fruits_r2/green_apple/s0.png, cast: auto}
+      green_apple_s1: {path: outputs/stripes/fruits_r2/green_apple/s1.png, cast: auto}
+      green_apple_s2: {path: outputs/stripes/fruits_r2/green_apple/s2.png, cast: auto}
+      green_apple_s3: {path: outputs/stripes/fruits_r2/green_apple/s3.png, cast: auto}
+      blueberry_s0: {path: outputs/stripes/fruits_r2/blueberry/s0.png, cast: auto}
+      blueberry_s1: {path: outputs/stripes/fruits_r2/blueberry/s1.png, cast: auto}
+      blueberry_s2: {path: outputs/stripes/fruits_r2/blueberry/s2.png, cast: auto}
+      blueberry_s3: {path: outputs/stripes/fruits_r2/blueberry/s3.png, cast: auto}
+      plum_s0: {path: outputs/stripes/fruits_r2/plum/s0.png, cast: auto}
+      plum_s1: {path: outputs/stripes/fruits_r2/plum/s1.png, cast: auto}
+      plum_s2: {path: outputs/stripes/fruits_r2/plum/s2.png, cast: auto}
+      plum_s3: {path: outputs/stripes/fruits_r2/plum/s3.png, cast: auto}
+      # the teammate's SDXL tomato before their cyan guidance (red tomato), whole picture, lit by our code
+      tomato: {path: contributions/shape-color-baselines/runs/e17-memory-color/final/tomato-113-baseline.png, cast: auto}
+      trump: {path: outputs/stripes/faces_r1/trump/s1.png, cast: auto}
+      einstein: {path: outputs/stripes/faces_famous_r1/einstein/s0.png, cast: auto}
+      obama: {path: outputs/stripes/faces_famous_r1/obama/s0.png, cast: auto}
+      monroe: {path: outputs/stripes/faces_famous_r1/monroe/s0.png, cast: auto}
+      # other subject colours, so the light is not cyan: green copper, yellow fruit, blue turban
+      liberty: {path: outputs/stripes/faces_famous_r1/liberty/s0.png, cast: auto}
+      banana: {path: outputs/stripes/faces_famous_r1/banana/s0.png, cast: auto}
+      pearl_earring: {path: outputs/stripes/faces_famous_r1/pearl_earring/s0.png, cast: auto}
+      mona_lisa: {path: outputs/stripes/faces_famous_r1/mona_lisa/s0.png, cast: auto}
+  # held-out preview scores and scripts/barpix_score.py (definitions in stripes.barscore)
+  score:
+    size: 512
+    tone_sizes: [16, 24, 32, 48]
+    sizes: [24, 32, 48, 64, 96, 128, 256, 512]
+    small_sizes: [32, 48, 64]
+    clip: {model: ViT-L-14-quickgelu, pretrained: openai}

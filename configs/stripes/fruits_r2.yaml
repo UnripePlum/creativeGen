@@ -1,0 +1,31 @@
+# Single-colour fruits (user 2026-12-04: single-colour fruits first). Prompt only (SDXL base), no photo as input
+# or reference. Sources for configs/stripes/wavepix.yaml: each fruit must be drawn without its own colour.
+# r2: one whole fruit, large and centred, so no crop box is needed (a box picked by an AI would be spatial content
+# made by an LLM, which the course rules forbid). Four seeds; people choose.
+# Fruits and prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_fruits_r2
+  output_subdir: stripes/fruits_r2
+  seeds: [0, 1, 2, 3]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "blurry, deformed, text, watermark, frame, border, collage, many fruits, two fruits, pile, leaves, slice, half, cut open, pattern"
+  faces:
+    red_apple:
+      prompt: "close-up photo of a single whole red apple, alone in the centre, large in the frame, plain light grey background, studio lighting, highly detailed"
+    cherry:
+      prompt: "close-up photo of a single whole red cherry, alone in the centre, large in the frame, plain light grey background, studio lighting, highly detailed"
+    orange:
+      prompt: "close-up photo of a single whole orange fruit, alone in the centre, large in the frame, plain light grey background, studio lighting, highly detailed"
+    lemon:
+      prompt: "close-up photo of a single whole yellow lemon, alone in the centre, large in the frame, plain light grey background, studio lighting, highly detailed"
+    lime:
+      prompt: "close-up photo of a single whole green lime, alone in the centre, large in the frame, plain light grey background, studio lighting, highly detailed"
+    green_apple:
+      prompt: "close-up photo of a single whole green apple, alone in the centre, large in the frame, plain light grey background, studio lighting, highly detailed"
+    blueberry:
+      prompt: "macro close-up photo of a single whole blueberry, alone in the centre, large in the frame, plain light grey background, studio lighting, highly detailed"
+    plum:
+      prompt: "close-up photo of a single whole purple plum, alone in the centre, large in the frame, plain light grey background, studio lighting, highly detailed"
+  view_px: 256

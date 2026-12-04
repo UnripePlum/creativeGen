@@ -21,7 +21,8 @@ from shadowgen.config import add_config_arguments, config_to_dict, load_config_f
 from shadowgen.manifest import RunRecord, append_record
 from shadowgen.models.registry import load_sd2
 from shadowgen.shadowink import cond_unet, diffusion
-from shadowgen.stripes import barloss, barscore
+from shadowgen.stripes import barloss, barscore, colourloss
+from shadowgen.stripes.wavebands import FAMILIES
 from shadowgen.stripes.barpairs import BarPairDataset, CastSpec, face_files, pair, style_from
 
 
@@ -53,11 +54,15 @@ def main() -> None:
     if tr.get("init"):                      # continue from an earlier run of this script
         cond_unet.load(unet, cfg.paths.outputs / tr["init"])
     image_spec = barloss.ImageLossSpec.from_mapping(tr["image"]) if tr.get("image") else None
+    colour_spec = colourloss.ColourLossSpec.from_mapping(tr["colour"]) if tr.get("colour") else None
     bundle.vae.requires_grad_(False)
     unet.enable_gradient_checkpointing()
     schedule = diffusion.Schedule(bundle.scheduler_config, cfg.device)
     null_text = diffusion.encode_text(bundle, [""])
-    text = diffusion.encode_text(bundle, [prompt])
+    # one prompt per stroke family when the prompt names the colours ({colours}); else one prompt for all
+    prompts = [prompt.format(colours=f.colours) for f in FAMILIES] if "{colours}" in prompt else [prompt]
+    texts = diffusion.encode_text(bundle, prompts)
+    text = texts[:1]                           # previews: held-out photos without a cast = the first family
     drops = diffusion.Drops(float(tr["drop_text"]), float(tr["drop_condition"]), float(tr["drop_both"]))
     optimizer = torch.optim.AdamW(trainable, lr=float(tr["lr"]), weight_decay=float(tr["weight_decay"]))
     warmup = int(tr["warmup_steps"])
@@ -94,13 +99,15 @@ def main() -> None:
     for batch in loader:
         target = diffusion.encode_image(bundle.vae, batch["target"].to(cfg.device))
         condition = diffusion.encode_image(bundle.vae, batch["condition"].to(cfg.device))
-        if image_spec is None:
-            loss = diffusion.training_loss(unet, schedule, target, condition, text.expand(batch_size, -1, -1),
-                                           null_text, drops, generator)
+        batch_text = texts[batch["family"].to(cfg.device) % len(prompts)]
+        if colour_spec is not None:           # noise loss + the subject's own colour in the decoded picture
+            loss, parts = colourloss.colour_loss(unet, bundle.vae, schedule, target, condition, batch_text, null_text,
+                                                 batch["family"].to(cfg.device), drops, colour_spec, generator)
+        elif image_spec is None:
+            loss = diffusion.training_loss(unet, schedule, target, condition, batch_text, null_text, drops, generator)
         else:
             loss, parts = barloss.image_loss(unet, bundle.vae, schedule, target, condition,
-                                             batch["condition"].to(cfg.device), text.expand(batch_size, -1, -1),
-                                             image_spec, generator)
+                                             batch["condition"].to(cfg.device), batch_text, image_spec, generator)
         optimizer.zero_grad(set_to_none=True)
         scaler.scale(loss).backward()
         scaler.unscale_(optimizer)
@@ -112,7 +119,7 @@ def main() -> None:
         running += float(loss.detach())
         if step % int(tr["log_every"]) == 0:
             record = {"step": step, "loss": running / int(tr["log_every"]), "elapsed_s": round(time.time() - started, 1)}
-            if image_spec is not None:
+            if image_spec is not None or colour_spec is not None:
                 record.update({k: round(v, 4) for k, v in parts.items()})
             running = 0.0
             with open(out / "train_log.jsonl", "a") as handle:

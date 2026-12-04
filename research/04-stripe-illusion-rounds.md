@@ -159,3 +159,48 @@ SDXL이 모든 픽셀을 그리고, 매 단계 "흔들거나 끄덕일 때 보�
 목표 그림 후보 비교(같은 토마토, Mac에서 규칙으로 제작): 줄 없이 청록만 덧씌운 그림은 토마토가 또렷하고 붉은 기가 느껴짐(AI 판단). 16·32줄(검은 틈, 청록 틈)은 토마토가 거의 안 보임. 팀원 기록도 12줄에서 줄이 먼저 읽힌다고 적음. "물체가 보이고 붉게 보인다"는 사람 확인이 아직 없음.
 
 | wavepix v2 + 초상 청록 조명 | 사용자(2026-12-04): 트럼프 얼굴이 녹색으로 나옴, 배경색으로 백인 피부색이 떠올라야 함. → 초상에 청록 조명(섞는 양 0.25 / 0.40 / 0.55)을 코드로 먼저 입힌 뒤 같은 모델(v2)로 변환. 재학습 없음 | 녹색이 사라지고 배경은 청록 줄, 얼굴은 흰 줄로 나옴(`outputs/stripes/wavepix_apply_r3`). 피부색으로 보이는지는 사람 확인 대기 |
+| wavepix v2 + 자동 조명 | 사용자: 청색으로만 하면 안 됨, 알아서 좋은 조명. `stripes.autocast`: 화면 가운데 대표색의 반대색, 대상이 무채색이 될 만큼의 세기 | 토마토·초상 모두 붉은 계열이라 전부 청록 근처(세기 0.28~0.34)로 선택됨. 색 다양성 없음 |
+| wavepix v3 | 줄 규칙을 세 계열로 확장(`wave_bands(..., absent)`: 빨강 없음 / 초록 없음 / 파랑 없음). 학습 조명은 무작위로 한 채널이 빠진 색. v2에서 이어 4,000단계. 유명 인물·대상 9종을 SDXL로 생성(`faces_famous.yaml`) | 자유의 여신상은 자홍 조명(자홍·흰 줄), 바나나는 파랑 조명(파랑·흰·초록 줄), 나머지(토마토, 인물, 회화)는 청록 조명. 미리보기 톤 0.868(규칙 0.868), 구조 0.215(규칙 0.128). 토마토의 모델 그림 일부에 빨강·노랑 줄이 섞여 "빨강 없음" 조건이 깨짐(`outputs/stripes/wavepix_apply_r5`). 사람 확인 대기 |
+| wavepix v4 | 사용자: 토마토에 빨강, 바나나에 노랑을 쓰면 안 됨. 줄 규칙을 대상 색 여섯 계열로 확장(`stripes.wavebands.FAMILIES`), 프롬프트에 줄 색 이름을 넣어 계열을 알려 줌. v3에서 이어 4,000단계. 적용 때 `pure: true`(흰색 + 정반대 색 하나)와 코드 투영(`project: true`) | 미리보기 톤 0.871(규칙 0.868), 구조 0.222(규칙 0.128). 투영 전 계열 밖 픽셀(여유 0.1) 1~7%: 토마토 2.2~4.1%, 트럼프 4.9~5.9%, 바나나 2.9~3.3%, 자유의 여신상 1.0~1.9%. 프롬프트만으로는 금지색이 사라지지 않았고, 최종 그림의 금지색 0은 코드 투영이 만든 것(`outputs/stripes/wavepix_apply_r6`). 모델은 pure 규칙으로 학습하지 않음. 사람 확인 대기 |
+| wavepix v4 적용 수정 | 최종 PNG에서 금지색 픽셀이 2~3% 남음(초과량 최대 23/255). 원인: 투영 뒤의 512→1024 확대(LANCZOS)가 가장자리에서 색을 되살림. 투영을 확대 뒤로 옮김(`scripts/barpix_sample.py`) | 다시 뽑은 10종 × seed 2개 모두 금지색 픽셀 0.000%(여유 0). 토마토·인물 8종은 빨강, 바나나는 노랑, 자유의 여신상은 초록 기준 |
+| 단색 과일 (wavepix v4, r7) | 사용자: 단색 과일 우선. SDXL로 8종 생성(`configs/stripes/fruits.yaml`, 프롬프트 팀 승인 대기), seed와 자르는 범위는 AI가 "과일 하나가 화면에 크게"로 고름 | 자동 판정: 빨간 사과·체리·오렌지 = 빨강(청록 줄), 레몬·라임·풋사과 = 노랑(파랑 줄), 블루베리 = 파랑(노랑 줄), 자두 = 자홍(초록 줄). 최종 그림 16장 금지색 픽셀 0%. 오렌지·레몬·라임 seed 0은 과일이 여러 개라 seed 1을 씀. 사람 확인 대기 |
+| wavepix v5 (r8) | 흰색 + 정반대 색 하나(`pure: true`) 규칙으로 v4에서 이어 4,000단계 | 미리보기 톤 0.857(규칙 0.863), 구조 0.223(규칙 0.131). 투영 전 계열 밖 픽셀(여유 0.1): 토마토 0.6%(v4 2.2~4.1%), 빨간 사과·체리·오렌지 0.5~0.9%, 블루베리 0.3~0.5%, 자두 0.0%, 레몬·라임·풋사과 2.1~4.0%. 최종 그림은 투영으로 0%. 사람 확인 대기 |
+| r9 (v5, 미리보기 수정) | 사용자: 레몬에 노란색을 쓴 것 같다. 측정: 최종 `lemon/s0.png`, `s1.png`는 노랑 쪽 픽셀 0(주요 색 흰 45%, 검정 33%, 파랑 10%). 다만 `sheet.png`의 축소 미리보기는 7.3%, `rule.png`는 0.3%가 노랑 쪽으로 최대 14/255 치우침(축소·확대의 가장자리 번짐). 미리보기와 규칙 그림도 크기 조정 뒤에 계열로 맞추도록 수정(`kept`) | 시트의 레몬 줄, `rule.png`, `s0.png`, `s1.png` 모두 노랑 쪽 픽셀 0. 흰 줄이 파랑 옆에서 노랗게 보이는 것은 의도한 착시일 수 있음. 사람 확인 대기 |
+| r10 (v5, 자르기 없음) | 과제 규정 대조: AI가 고른 crop 좌표는 "LLM이 공간 콘텐츠를 만들지 않는다"에 걸릴 수 있음. 사용자: 잘라 쓰라고 하면 안 됨. 설정에서 `box`를 전부 제거. 과일을 다시 생성(`configs/stripes/fruits_r2.yaml`, 과일 하나가 가운데 크게, seed 4개)하고 모든 seed를 통째로 그림. AI는 seed를 고르지 않음 | 8종 × seed 4개 × 모델 seed 2개. 과일이 작게 나온 seed(체리 s2, 오렌지 s2 등)는 줄 그림에서도 작음. 받침대·자른 단면이 나온 seed도 있음. 어느 것을 쓸지는 사람이 고름. r6~r9의 체리·오렌지·레몬·라임·토마토는 crop 좌표를 쓴 것이라 제출물에 넣지 않음 |
+
+### r11 (2026-12-04): one-run model for reproduction
+
+`configs/stripes/wavepix_final.yaml`: same settings as v5 but no init checkpoint, 12000 steps from SD2 base
+(v5 was reached through v1-v4, whose configs were overwritten). Same 41 inputs, no crop, seeds [0, 1].
+Final pictures: 123 files, 0 pixels outside the family (after the code correction). Share outside the family
+before the correction (margin 0.1, mean over seeds), v5 r10 -> one-run r11: red apple 0.4 -> 0.7 %, cherry
+0.2 -> 0.5, orange 0.2 -> 0.5, blueberry 0.4 -> 0.5, plum 0.5 -> 0.9, lemon 3.7 -> 4.9, lime 2.5 -> 3.7,
+green apple 2.8 -> 3.8, tomato 2.3 -> 4.2, trump 1.5 -> 4.5, obama 1.3 -> 3.6, mona lisa 3.8 -> 4.6.
+The one-run model strays a little more than v5. Not judged by a person yet.
+
+### r12 (2026-12-04): where the stray colour comes from (VAE floor)
+
+User: colour outside the family before the correction is still a problem. `scripts/barpix_sample.py` now also
+records the rule picture and the rule picture encoded and decoded by the SD2 VAE alone (no UNet), same margin 0.1.
+The rule picture itself: 0. One-run model, seed 0, mean per subject, VAE alone -> model:
+red apple 0.09 -> 0.63 %, cherry 0.05 -> 0.28, orange 0.02 -> 0.44, blueberry 0.24 -> 0.44, plum 0.10 -> 0.64,
+lemon 3.32 -> 5.02, lime 1.83 -> 3.38, green apple 2.74 -> 3.82, banana 2.17 -> 3.33, tomato 0.62 -> 2.14,
+trump 0.50 -> 5.50, einstein 1.09 -> 2.85, obama 0.22 -> 3.90, monroe 1.13 -> 2.90, liberty 0.64 -> 1.03,
+pearl earring 1.21 -> 2.02, mona lisa 0.77 -> 5.05.
+Reading: for the yellow family (white + blue strokes) most of the stray colour is made by the VAE decoder, which
+no UNet training removes; for faces the UNet adds most of it. Exactly 0 without a code step is not reachable
+with this VAE.
+
+### r13 (2026-12-04): the subject's colour inside the subject
+
+User: what matters is that the subject's own colour does not appear where the subject is. Subject region =
+photo pixels that show the subject's colour by more than `apply.subject_margin` (`wavebands.violation_map` on the
+photo, code only). One-run model, mean over inputs and two seeds, share of the region showing the subject's colour
+before the correction, VAE alone -> model: red apple 0.13 -> 1.38 %, cherry 0.23 -> 0.85, orange 0.06 -> 1.97,
+lemon 0.78 -> 6.45, lime 0.63 -> 3.43, green apple 1.05 -> 2.47, blueberry 0.51 -> 1.16, plum 0.22 -> 1.13,
+tomato 0.93 -> 4.36, trump 0.76 -> 4.02, einstein 1.40 -> 4.08, obama 0.35 -> 2.44, monroe 1.35 -> 2.08,
+liberty 0.27 -> 1.05, banana 0.98 -> 1.82, pearl earring 1.22 -> 2.42, mona lisa 0.74 -> 3.76.
+Inside the subject the VAE adds little and the module adds most, so training can lower it.
+Next: `configs/stripes/wavepix_final_colour.yaml` continues the one-run model for 3000 steps with
+`stripes.colourloss` (decoded picture penalised where it leaves its family; a 256 px window is decoded because the
+whole picture with gradients ran out of the 20 GB).

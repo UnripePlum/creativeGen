@@ -1,0 +1,32 @@
+# Famous people and famous things (user 2026-12-04: the subject must be famous). Prompt only (SDXL base), no
+# photo as input or reference. Sources for configs/stripes/wavepix.yaml. The things are chosen with different
+# main colours (green copper, yellow, blue) so the automatic light is not always cyan.
+# Subjects and prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_faces_famous_r1
+  output_subdir: stripes/faces_famous_r1
+  seeds: [0, 1]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "blurry, deformed, text, watermark, frame, border, collage"
+  faces:
+    einstein:
+      prompt: "portrait photo of Albert Einstein, front view, looking at the camera, wild white hair, moustache, head and shoulders, plain grey background, studio lighting, highly detailed"
+    obama:
+      prompt: "portrait photo of Barack Obama, front view, looking at the camera, smiling, dark suit, head and shoulders, plain grey background, studio lighting, highly detailed"
+    monroe:
+      prompt: "portrait photo of Marilyn Monroe, front view, looking at the camera, blonde curls, red lipstick, head and shoulders, plain grey background, studio lighting, highly detailed"
+    jobs:
+      prompt: "portrait photo of Steve Jobs, front view, looking at the camera, round glasses, grey beard, black turtleneck, head and shoulders, plain light grey background, studio lighting, highly detailed"
+    lincoln:
+      prompt: "portrait photo of Abraham Lincoln, front view, looking at the camera, chin beard, dark coat, head and shoulders, plain grey background, studio lighting, highly detailed"
+    mona_lisa:
+      prompt: "the Mona Lisa painting by Leonardo da Vinci, close-up of her face and shoulders, front view, soft smile, oil painting, highly detailed"
+    pearl_earring:
+      prompt: "Girl with a Pearl Earring painting by Johannes Vermeer, close-up of her face, blue and yellow turban, pearl earring, dark background, oil painting, highly detailed"
+    liberty:
+      prompt: "close-up photo of the head of the Statue of Liberty, front view, crown with seven rays, green copper, plain light grey sky, highly detailed"
+    banana:
+      prompt: "photo of one ripe yellow banana, centred, filling the frame, plain light grey background, studio lighting, highly detailed"
+  view_px: 256
