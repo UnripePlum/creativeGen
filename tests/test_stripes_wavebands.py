@@ -73,3 +73,32 @@ def test_violations_inside_a_region_only():
     drawn[0, 0, 0] = 1.0
     assert violations(drawn, RED_FREE, 0.1, where=region) == 1.0
     assert violations(drawn, RED_FREE, 0.1, where=np.zeros((2, 2), dtype=bool)) == 0.0
+
+
+def test_dataset_with_a_placed_auto_lit_source(tmp_path):
+    from PIL import Image
+    from shadowgen.stripes.autocast import AutoCastSpec
+    from shadowgen.stripes.barpairs import BarPairDataset, Source
+    from shadowgen.stripes.faces import placed_colour
+    wide = np.full((40, 120, 3), 255, dtype=np.uint8)
+    wide[5:35, 10:110] = (220, 30, 30)                     # a red object cut tight, three times wider than tall
+    Image.fromarray(wide).save(tmp_path / "red.png")
+    tone = {"lo_pct": 0, "hi_pct": 100, "gamma": 1.0}
+    photo = placed_colour(tmp_path / "red.png", 64, tone, 0.5, 0.5, 0.5)
+    red = (photo[0] > 0.5) & (photo[1] < 0.5)
+    ys, xs = np.nonzero(red)
+    assert 2.5 < (xs.max() - xs.min() + 1) / (ys.max() - ys.min() + 1) < 4.5        # proportions kept
+    assert photo[:, 0, 0].min() > 0.99                                              # plain white around it
+    spec = WaveSpec(16, 0.76, 0.13, 0.10, 0.26, True)
+    auto = AutoCastSpec(0.4, 0.5, (0.2, 0.7), 0.08, 0.6)
+    data = BarPairDataset([], 64, tone, spec, "p", 0, 8, None,
+                          [Source((tmp_path / "red.png",), 1.0, (0.6, 0.9), 1.0)], auto)
+    for n in range(4):
+        item = data[n]
+        assert FAMILIES[item["family"]].subject == "red"                           # chosen from the photo
+        assert violations(item["target"].numpy(), item["family"], 1e-5) == 0
+        assert torch_equal_shape(item)
+
+
+def torch_equal_shape(item) -> bool:
+    return tuple(item["condition"].shape) == tuple(item["target"].shape) == (3, 64, 64)

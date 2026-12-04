@@ -23,12 +23,30 @@ def prepared_face(path: Path, size: int, tone_cfg: Mapping, align_cfg: Mapping) 
     return tone(g, tone_cfg["lo_pct"], tone_cfg["hi_pct"], tone_cfg["gamma"])
 
 
-def prepared_colour(path: Path, size: int, tone_cfg: Mapping, box=None) -> np.ndarray:
-    """``box`` = (left, top, right, bottom) px cropped from the file before the resize (crop and resize only)."""
-    im = Image.open(path).convert("RGB")
-    im = im if box is None else im.crop(tuple(int(v) for v in box))
-    c = np.asarray(im.resize((size, size), Image.LANCZOS), dtype=np.float32) / 255.0
+def _toned(c: np.ndarray, tone_cfg: Mapping) -> np.ndarray:
     lo, hi = np.percentile(c, [tone_cfg["lo_pct"], tone_cfg["hi_pct"]])
     c = np.clip((c - lo) / max(hi - lo, 1e-6), 0.0, 1.0) ** tone_cfg["gamma"]
     grey = c.mean(2, keepdims=True)
     return np.clip(grey + float(tone_cfg.get("saturation", 1.0)) * (c - grey), 0.0, 1.0).transpose(2, 0, 1)
+
+
+def prepared_colour(path: Path, size: int, tone_cfg: Mapping, box=None) -> np.ndarray:
+    """``box`` = (left, top, right, bottom) px cropped from the file before the resize (crop and resize only)."""
+    im = Image.open(path).convert("RGB")
+    im = im if box is None else im.crop(tuple(int(v) for v in box))
+    return _toned(np.asarray(im.resize((size, size), Image.LANCZOS), dtype=np.float32) / 255.0, tone_cfg)
+
+
+def placed_colour(path: Path, size: int, tone_cfg: Mapping, scale: float, x: float, y: float,
+                  backdrop: float = 1.0) -> np.ndarray:
+    """The photo with its proportions kept, its longer side ``scale`` of the frame, on a plain ``backdrop`` grey.
+
+    ``x``, ``y`` in [0, 1] place it in the room left over (0.5 = centred). For training photos that are cut tight
+    around the object (the object must not always fill the frame). Same tone step as ``prepared_colour``.
+    """
+    im = Image.open(path).convert("RGB")
+    k = scale * size / max(im.size)
+    w, h = max(1, round(im.width * k)), max(1, round(im.height * k))
+    canvas = Image.new("RGB", (size, size), (round(255 * backdrop),) * 3)
+    canvas.paste(im.resize((w, h), Image.LANCZOS), (round(x * (size - w)), round(y * (size - h))))
+    return _toned(np.asarray(canvas, dtype=np.float32) / 255.0, tone_cfg)

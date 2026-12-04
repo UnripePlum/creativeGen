@@ -204,3 +204,43 @@ Inside the subject the VAE adds little and the module adds most, so training can
 Next: `configs/stripes/wavepix_final_colour.yaml` continues the one-run model for 3000 steps with
 `stripes.colourloss` (decoded picture penalised where it leaves its family; a 256 px window is decoded because the
 whole picture with gradients ran out of the 20 GB).
+
+### r14 (2026-12-04): colour term, faces only
+
+`wavepix_final_colour` (3000 steps from the one-run model, colour term t < 500, weight 5). Subject colour inside
+the subject before the correction, r13 -> r14: trump 4.02 -> 0.01 %, einstein 4.08 -> 0.05, obama 2.44 -> 0.06,
+mona lisa 3.76 -> 0.41, tomato 4.36 -> 1.36, blueberry 1.16 -> 0.07, plum 1.13 -> 0.12, lemon 6.45 -> 5.06,
+lime 3.43 -> 2.84, green apple 2.47 -> 2.47, red apple 1.38 -> 4.79 (max 13.2), orange 1.97 -> 3.78 (max 21.2).
+The uncorrected pictures (`s<seed>_model_only.png`, `model_only_where_subject_colour.png`) show the module painting
+the fruit's own colour inside the fruit: dark red in the apple, red beside the orange strokes, yellow on the lemon.
+Reading (mine): the module had only seen faces. User: fruits come first.
+
+### r15 (2026-12-04): fruit photos in the training data
+
+Fruits-360 original size (CC BY-SA 4.0, real photographs; `configs/stripes/fruits360.yaml`): 49 classes x 60
+photos = 2940. `configs/stripes/wavepix_fruit.yaml`: continues the one-run model for 5000 steps, three fruit
+photos per face photo, each fruit put on white at a random size (`faces.placed_colour`), lit by `stripes.autocast`
+70 % of the time (as at inference), colour term at every timestep with weight 20. A faces-only run with that
+heavier term was stopped at step ~1500 to free the GPU for this one (no result).
+
+Result (`outputs/stripes/wavepix_apply_r15`, 41 subjects x seeds [0, 1] = 82 pictures, none left out). Subject
+colour inside the subject before the correction, mean over the pictures of a subject, r13 -> r14 -> r15:
+red apple 1.38 -> 4.79 -> 0.00 %, orange 1.97 -> 3.78 -> 0.00, cherry 0.85 -> 0.93 -> 0.00, lime 3.43 -> 2.84 ->
+0.00, green apple 2.47 -> 2.47 -> 0.00, blueberry 1.16 -> 0.07 -> 0.00, plum 1.13 -> 0.12 -> 0.00, banana 1.82 ->
+0.85 -> 0.00, tomato 4.36 -> 1.36 -> 0.06, lemon 6.45 -> 5.06 -> 2.04. The lemon mean comes from one of the four
+lemon pictures (`lemon_s1`: 13.5 % at seed 0, 2.8 % at seed 1, yellow edges on the strokes inside the lemon); the
+other six lemon pictures are at 0.02 % or less. Fruits-360 has no lemon class. Faces stay at 0.01 % or less.
+These numbers are below what the VAE alone does to the rule picture (0.06 to 1.4 % inside the subject).
+After the code correction all 82 pictures have no pixel of the subject's colour. Held-out faces at step 5000:
+tone 0.862 (rule 0.863), structure 0.241 (rule 0.131). Whether the fruit reads as a fruit is for people to judge.
+
+Five candidates (user 2026-12-04: choose five results; fruits first). `scripts/barpix_pick.py` with `apply.pick`:
+of the fruit pictures (10 kinds, people left out), the best picture of each kind by the tone score against its
+lit photo, then the five kinds with the highest score. First run: blueberry_s0 seed 1 (0.826), cherry_s1 seed 0
+(0.816), plum_s1 seed 0 (0.812), red_apple_s0 seed 0 (0.801), tomato seed 0 (0.786). User: the third is not a plum
+(SDXL drew a heart-shaped fruit with a tomato-like stem for the plum prompt, `fruits_r2/plum/s1.png`), so
+`pick.exclude: [plum_s1]`. Second run, 66 pictures: blueberry_s0 seed 1, cherry_s1 seed 0, red_apple_s0 seed 0,
+tomato seed 0, lime_s2 seed 0 (0.765). Not chosen: orange 0.763, banana 0.713, lemon 0.703, green apple 0.699,
+plum 0.653. Files and every score: `outputs/stripes/wavepix_apply_r15/picked/`. The score measures light and dark
+only. Seen in the pictures (mine): red_apple_s0 seed 0 has an oval beside the apple that is not in the photo.
+Candidates only: the team accepts or replaces them.

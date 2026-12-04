@@ -23,7 +23,8 @@ from shadowgen.models.registry import load_sd2
 from shadowgen.shadowink import cond_unet, diffusion
 from shadowgen.stripes import barloss, barscore, colourloss
 from shadowgen.stripes.wavebands import FAMILIES
-from shadowgen.stripes.barpairs import BarPairDataset, CastSpec, face_files, pair, style_from
+from shadowgen.stripes.autocast import AutoCastSpec
+from shadowgen.stripes.barpairs import BarPairDataset, CastSpec, Source, face_files, pair, style_from
 
 
 def to_pil(t: torch.Tensor, px: int) -> Image.Image:
@@ -44,8 +45,14 @@ def main() -> None:
     held, train_files = files[: int(ex["holdout"])], files[int(ex["holdout"]):]
     size, layout, prompt = int(ex["size"]), style_from(ex), str(ex["prompt"])
     steps, batch_size = int(tr["steps"]), int(tr["batch_size"])
+    # more photo groups (e.g. fruit photos beside the faces): each {dir, share, place, auto_prob}; see barpairs.Source
+    sources = [Source(tuple(train_files), float(ex.get("share", 1.0)))] + [
+        Source(tuple(face_files(cfg.root / m["dir"])), float(m["share"]),
+               tuple(float(v) for v in m["place"]) if m.get("place") else None, float(m.get("auto_prob", 0.0)))
+        for m in ex.get("more_data", [])]
     loader = DataLoader(BarPairDataset(train_files, size, ex["tone"], layout, prompt, cfg.seed, steps * batch_size,
-                                       CastSpec.from_mapping(ex["cast"]) if ex.get("cast") else None),
+                                       CastSpec.from_mapping(ex["cast"]) if ex.get("cast") else None, sources,
+                                       AutoCastSpec.from_mapping(ex["auto_cast"]) if ex.get("auto_cast") else None),
                         batch_size=batch_size, shuffle=False, num_workers=int(tr["num_workers"]), drop_last=True)
 
     bundle = load_sd2(cfg)
@@ -131,7 +138,7 @@ def main() -> None:
             print(f"saved step {step}", flush=True)
 
     append_record(cfg.paths.manifest, RunRecord(
-        ex["stage"], int(cfg.seed), {"run": config_to_dict(cfg), "train_files": len(train_files)},
+        ex["stage"], int(cfg.seed), {"run": config_to_dict(cfg), "train_files": [len(x.files) for x in sources]},
         [str(out / "checkpoint.safetensors")], {}, runtime_s=time.time() - started, notes=str(ex["notes"])))
     print("done", out, flush=True)
 

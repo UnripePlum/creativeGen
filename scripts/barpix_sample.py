@@ -122,6 +122,8 @@ def main() -> None:
             if project:                         # automatic, in code: no pixel may show the subject's own colour
                 scores = dict(floor, model_outside_before=outside(drawn))
                 print(f"{name} s{seed}: subject colour before projection {scores['model_outside_before']}", flush=True)
+            if project:                         # the module's own output, before the code pushes it into its family
+                to_pil(drawn, out_px).save(out / name / f"s{seed}_model_only.png")
             img = kept(to_pil(drawn, out_px), keep, layout.pure)
             path = out / name / f"s{seed}.png"
             img.save(path)

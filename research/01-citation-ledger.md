@@ -165,6 +165,7 @@ SDXL base UNet 위에 팀이 직접 학습한 LoRA다(`configs/stripes/barface_l
 | 이름 | 저자/출처 | 링크 | 라이선스 | 쓰임 |
 |---|---|---|---|---|
 | Flickr-Faces-HQ (FFHQ) | Karras, Laine, Aila (NVIDIA), CVPR 2019 "A Style-Based Generator Architecture for Generative Adversarial Networks" | https://github.com/NVlabs/ffhq-dataset | 데이터셋 CC BY-NC-SA 4.0, 개별 사진 CC BY 2.0 / CC BY-NC 2.0 / Public Domain / U.S. Government Works | 미세조정 학습 데이터. 256px 사본 5,000장 묶음(Hugging Face 미러 `pravsels/FFHQ_256`의 `shard_1_of_14.zip`) 중 이름순 800장을 선 하프톤(`stripes.bars`)으로 바꿔 막대 그림을 만들고(변경 사항), 그 막대 그림만 학습에 씀. 쓴 파일 목록은 `data/barface/manifest.jsonl`. 추론 입력으로는 쓰지 않음 |
+| Fruits-360 (original size) | Mihai Oltean, "Fruits-360 dataset", 2017- | https://github.com/fruits-360/fruits-360-original-size (revision d08d3d5b1abfdace697870b0f6aeee0a4edb74b4) | CC BY-SA 4.0 | 미세조정 학습 데이터. 흰 바탕에서 찍은 실제 과일 사진. Training 폴더의 49개 종류에서 종류마다 고르게 60장씩 2,940장(`configs/stripes/fruits360.yaml`, `scripts/fruits360_fetch.py`). 사진을 흰 바탕 위에 크기를 바꿔 놓고 색 조명을 섞은 뒤 색 띠 그림(`stripes.wavebands`)으로 바꿔 학습 쌍으로 씀(변경 사항). 쓴 파일 목록은 `data/fruits360/manifest.jsonl`. 추론 입력으로는 쓰지 않음 |
 
 ## 막대 그림 변환 모듈과 평가 지표 (2026-12-04)
 
