@@ -18,5 +18,5 @@ __pycache__/
 .omc/
 .DS_Store
 
-# training data (downloaded by scripts/shadowink_fetch.py)
+# training data (downloaded by scripts/ffhq_fetch.py and scripts/fruits360_fetch.py)
 data/

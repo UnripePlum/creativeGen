@@ -96,7 +96,7 @@ experiment:
     # heart-shaped fruit with a tomato-like stem).
     pick:
       count: 5
-      groups: [red_apple, cherry, orange, lemon, lime, green_apple, blueberry, plum, tomato, banana, grape, pear, watermelon]
+      groups: [red_apple, cherry, orange, lemon, lime, green_apple, blueberry, plum, banana, pear]
       # banana_s0, banana_s1 (user 2026-12-05: the banana must be one bunch; s0 is a heap, s1 is two bananas).
       exclude: [plum_s1, banana_s0, banana_s1]
       small_px: 160                     # user 2026-12-05: show each picture large and small together, without the photo
@@ -138,33 +138,12 @@ experiment:
       plum_s1: {path: outputs/stripes/fruits_r2/plum/s1.png, cast: auto}
       plum_s2: {path: outputs/stripes/fruits_r2/plum/s2.png, cast: auto}
       plum_s3: {path: outputs/stripes/fruits_r2/plum/s3.png, cast: auto}
-      # the teammate's SDXL tomato before their cyan guidance (red tomato), whole picture, lit by our code
-      tomato: {path: contributions/shape-color-baselines/runs/e17-memory-color/final/tomato-113-baseline.png, cast: auto}
-      trump: {path: outputs/stripes/faces_r1/trump/s1.png, cast: auto}
-      einstein: {path: outputs/stripes/faces_famous_r1/einstein/s0.png, cast: auto}
-      obama: {path: outputs/stripes/faces_famous_r1/obama/s0.png, cast: auto}
-      monroe: {path: outputs/stripes/faces_famous_r1/monroe/s0.png, cast: auto}
-      # other subject colours, so the light is not cyan: green copper, yellow fruit, blue turban
-      liberty: {path: outputs/stripes/faces_famous_r1/liberty/s0.png, cast: auto}
       # user 2026-12-05: the single-banana photo was poor; one bunch instead (configs/stripes/fruits_r3.yaml)
       banana_s0: {path: outputs/stripes/fruits_r3/banana/s0.png, cast: auto}
       banana_s1: {path: outputs/stripes/fruits_r3/banana/s1.png, cast: auto}
       banana_s2: {path: outputs/stripes/fruits_r3/banana/s2.png, cast: auto}
       banana_s3: {path: outputs/stripes/fruits_r3/banana/s3.png, cast: auto}
-      # user 2026-12-05: a teammate's SDXL banana (one banana, blue light), received as a 230x228 chat copy.
-      # The original file, its prompt and seed are still to be added for reproduction.
-      # The image is already lit blue, so `cast: auto` read the subject as blue and drew yellow strokes (r20).
-      # User 2026-12-05: it must be blue. No more light (amount 0) and the family that forbids yellow (5).
-      banana_one: {path: outputs/stripes/teammate/banana_single_kakao.png, cast: {colour: [0.0, 0.0, 1.0], amount: 0.0, family: 5}}
-      # user 2026-12-05: grapes (configs/stripes/fruits_r4.yaml)
-      # r22 (`cast: auto`) read the grapes as magenta or red and chose a pale green or cyan light; the pictures were
-      # nearly black and white. User 2026-12-05: yellow, and easy to see. Fixed yellow light (the one the code chose
-      # for a blue subject in r20) and the family that forbids blue (2).
-      grape_s0: {path: outputs/stripes/fruits_r4/grape/s0.png, cast: {colour: [1.0, 0.82, 0.0], amount: 0.4, family: 2}}
-      grape_s1: {path: outputs/stripes/fruits_r4/grape/s1.png, cast: {colour: [1.0, 0.82, 0.0], amount: 0.4, family: 2}}
-      grape_s2: {path: outputs/stripes/fruits_r4/grape/s2.png, cast: {colour: [1.0, 0.82, 0.0], amount: 0.4, family: 2}}
-      grape_s3: {path: outputs/stripes/fruits_r4/grape/s3.png, cast: {colour: [1.0, 0.82, 0.0], amount: 0.4, family: 2}}
-      # user 2026-12-05: a fruit that can take the yellow light. The plum photos with the grapes' fixed yellow light
+      # user 2026-12-05: a fruit that can take the yellow light. The plum photos with a fixed yellow light
       # (`cast: auto` gives them a pale green light, see plum_s*).
       plum_yellow_s0: {path: outputs/stripes/fruits_r2/plum/s0.png, cast: {colour: [1.0, 0.82, 0.0], amount: 0.4, family: 2}}
       plum_yellow_s2: {path: outputs/stripes/fruits_r2/plum/s2.png, cast: {colour: [1.0, 0.82, 0.0], amount: 0.4, family: 2}}
@@ -174,50 +153,12 @@ experiment:
       pear_s1: {path: outputs/stripes/fruits_r5/pear/s1.png, cast: auto}
       pear_s2: {path: outputs/stripes/fruits_r5/pear/s2.png, cast: auto}
       pear_s3: {path: outputs/stripes/fruits_r5/pear/s3.png, cast: auto}
-      # user 2026-12-05: watermelon (configs/stripes/fruits_r6.yaml)
-      watermelon_s0: {path: outputs/stripes/fruits_r6/watermelon/s0.png, cast: auto}
-      watermelon_s1: {path: outputs/stripes/fruits_r6/watermelon/s1.png, cast: auto}
-      watermelon_s2: {path: outputs/stripes/fruits_r6/watermelon/s2.png, cast: auto}
-      watermelon_s3: {path: outputs/stripes/fruits_r6/watermelon/s3.png, cast: auto}
-      # r26: `cast: auto` read the green pears as yellow and chose a blue-violet light. User 2026-12-05: neither cyan
-      # nor blue. Fixed magenta light (the one the code chose for lime_s2, a green subject) and the family that
-      # forbids green (1), for the pears and the watermelons.
+      # r26: `cast: auto` read the green pears as yellow and chose a blue-violet light. Fixed magenta light and
+      # the family that forbids green (1).
       pear_magenta_s0: {path: outputs/stripes/fruits_r5/pear/s0.png, cast: {colour: [0.85, 0.0, 1.0], amount: 0.28, family: 1}}
       pear_magenta_s1: {path: outputs/stripes/fruits_r5/pear/s1.png, cast: {colour: [0.85, 0.0, 1.0], amount: 0.28, family: 1}}
       pear_magenta_s2: {path: outputs/stripes/fruits_r5/pear/s2.png, cast: {colour: [0.85, 0.0, 1.0], amount: 0.28, family: 1}}
       pear_magenta_s3: {path: outputs/stripes/fruits_r5/pear/s3.png, cast: {colour: [0.85, 0.0, 1.0], amount: 0.28, family: 1}}
-      watermelon_magenta_s0: {path: outputs/stripes/fruits_r6/watermelon/s0.png, cast: {colour: [0.85, 0.0, 1.0], amount: 0.28, family: 1}}
-      watermelon_magenta_s1: {path: outputs/stripes/fruits_r6/watermelon/s1.png, cast: {colour: [0.85, 0.0, 1.0], amount: 0.28, family: 1}}
-      watermelon_magenta_s2: {path: outputs/stripes/fruits_r6/watermelon/s2.png, cast: {colour: [0.85, 0.0, 1.0], amount: 0.28, family: 1}}
-      watermelon_magenta_s3: {path: outputs/stripes/fruits_r6/watermelon/s3.png, cast: {colour: [0.85, 0.0, 1.0], amount: 0.28, family: 1}}
-      # user 2026-12-05: the light comes from the SDXL prompt (configs/stripes/fruits_lit_r1.yaml); the code adds none
-      # (amount 0) and only names the stroke family for the fruit's colour.
-      lit_banana_s0: {path: outputs/stripes/fruits_lit_r1/banana/s0.png, cast: {colour: [0.0, 0.0, 1.0], amount: 0.0, family: 5}}
-      lit_banana_s1: {path: outputs/stripes/fruits_lit_r1/banana/s1.png, cast: {colour: [0.0, 0.0, 1.0], amount: 0.0, family: 5}}
-      lit_banana_s2: {path: outputs/stripes/fruits_lit_r1/banana/s2.png, cast: {colour: [0.0, 0.0, 1.0], amount: 0.0, family: 5}}
-      lit_banana_s3: {path: outputs/stripes/fruits_lit_r1/banana/s3.png, cast: {colour: [0.0, 0.0, 1.0], amount: 0.0, family: 5}}
-      lit_tomato_s0: {path: outputs/stripes/fruits_lit_r1/tomato/s0.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_tomato_s1: {path: outputs/stripes/fruits_lit_r1/tomato/s1.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_tomato_s2: {path: outputs/stripes/fruits_lit_r1/tomato/s2.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_tomato_s3: {path: outputs/stripes/fruits_lit_r1/tomato/s3.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_red_apple_s0: {path: outputs/stripes/fruits_lit_r1/red_apple/s0.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_red_apple_s1: {path: outputs/stripes/fruits_lit_r1/red_apple/s1.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_red_apple_s2: {path: outputs/stripes/fruits_lit_r1/red_apple/s2.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_red_apple_s3: {path: outputs/stripes/fruits_lit_r1/red_apple/s3.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_cherry_s0: {path: outputs/stripes/fruits_lit_r1/cherry/s0.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_cherry_s1: {path: outputs/stripes/fruits_lit_r1/cherry/s1.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_cherry_s2: {path: outputs/stripes/fruits_lit_r1/cherry/s2.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_cherry_s3: {path: outputs/stripes/fruits_lit_r1/cherry/s3.png, cast: {colour: [0.0, 1.0, 1.0], amount: 0.0, family: 0}}
-      lit_blueberry_s0: {path: outputs/stripes/fruits_lit_r1/blueberry/s0.png, cast: {colour: [1.0, 1.0, 0.0], amount: 0.0, family: 2}}
-      lit_blueberry_s1: {path: outputs/stripes/fruits_lit_r1/blueberry/s1.png, cast: {colour: [1.0, 1.0, 0.0], amount: 0.0, family: 2}}
-      lit_blueberry_s2: {path: outputs/stripes/fruits_lit_r1/blueberry/s2.png, cast: {colour: [1.0, 1.0, 0.0], amount: 0.0, family: 2}}
-      lit_blueberry_s3: {path: outputs/stripes/fruits_lit_r1/blueberry/s3.png, cast: {colour: [1.0, 1.0, 0.0], amount: 0.0, family: 2}}
-      lit_pear_s0: {path: outputs/stripes/fruits_lit_r1/pear/s0.png, cast: {colour: [1.0, 0.0, 1.0], amount: 0.0, family: 1}}
-      lit_pear_s1: {path: outputs/stripes/fruits_lit_r1/pear/s1.png, cast: {colour: [1.0, 0.0, 1.0], amount: 0.0, family: 1}}
-      lit_pear_s2: {path: outputs/stripes/fruits_lit_r1/pear/s2.png, cast: {colour: [1.0, 0.0, 1.0], amount: 0.0, family: 1}}
-      lit_pear_s3: {path: outputs/stripes/fruits_lit_r1/pear/s3.png, cast: {colour: [1.0, 0.0, 1.0], amount: 0.0, family: 1}}
-      pearl_earring: {path: outputs/stripes/faces_famous_r1/pearl_earring/s0.png, cast: auto}
-      mona_lisa: {path: outputs/stripes/faces_famous_r1/mona_lisa/s0.png, cast: auto}
   # held-out preview scores and scripts/barpix_score.py (definitions in stripes.barscore)
   score:
     size: 512

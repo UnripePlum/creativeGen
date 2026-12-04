@@ -100,17 +100,6 @@ experiment:
       plum_s1: {path: outputs/stripes/fruits_r2/plum/s1.png, cast: auto}
       plum_s2: {path: outputs/stripes/fruits_r2/plum/s2.png, cast: auto}
       plum_s3: {path: outputs/stripes/fruits_r2/plum/s3.png, cast: auto}
-      # the teammate's SDXL tomato before their cyan guidance (red tomato), whole picture, lit by our code
-      tomato: {path: contributions/shape-color-baselines/runs/e17-memory-color/final/tomato-113-baseline.png, cast: auto}
-      trump: {path: outputs/stripes/faces_r1/trump/s1.png, cast: auto}
-      einstein: {path: outputs/stripes/faces_famous_r1/einstein/s0.png, cast: auto}
-      obama: {path: outputs/stripes/faces_famous_r1/obama/s0.png, cast: auto}
-      monroe: {path: outputs/stripes/faces_famous_r1/monroe/s0.png, cast: auto}
-      # other subject colours, so the light is not cyan: green copper, yellow fruit, blue turban
-      liberty: {path: outputs/stripes/faces_famous_r1/liberty/s0.png, cast: auto}
-      banana: {path: outputs/stripes/faces_famous_r1/banana/s0.png, cast: auto}
-      pearl_earring: {path: outputs/stripes/faces_famous_r1/pearl_earring/s0.png, cast: auto}
-      mona_lisa: {path: outputs/stripes/faces_famous_r1/mona_lisa/s0.png, cast: auto}
   # held-out preview scores and scripts/barpix_score.py (definitions in stripes.barscore)
   score:
     size: 512
