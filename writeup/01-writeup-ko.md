@@ -41,16 +41,15 @@
 ### 2.3 모듈
 
 학습 데이터는 우리가 직접 만들었다. 실제 사진에 반대색을 섞고, 그 사진을 2.2의 줄 그림으로 바꿨다.
-학습 쌍은 색을 섞은 사진과 그 사진의 줄 그림으로 구성된다. 사진에서 짝을 계산해 조건부 모듈을 학습하는
-방식은 ControlNet[5]과 같다.
+학습 쌍은 색을 섞은 사진과 그 사진의 줄 그림으로 구성된다.
 
 모듈은 SD2 base의 UNet에 입력 채널 4개와 LoRA(rank 32)를 더한 것이다. 조건 사진을 VAE로 압축해 UNet 입력에
 이어 붙인다. 이 방식은 InstructPix2Pix[4]를 따랐다. 새 입력 채널과 LoRA만 학습했다. 프롬프트에는 줄 색 이름을 넣는다.
 
 학습은 두 번 했다.
 
-- 1단계: SD2 base에서 시작해 얼굴 사진(FFHQ[6], 2,000장)으로 12,000단계.
-- 2단계: 과일 사진(Fruits-360[7], 2,940장) 3 : 얼굴 사진 1로 5,000단계.
+- 1단계: SD2 base에서 시작해 얼굴 사진(FFHQ[5], 2,000장)으로 12,000단계.
+- 2단계: 과일 사진(Fruits-360[6], 2,940장) 3 : 얼굴 사진 1로 5,000단계.
 
 얼굴 사진에서는 성능이 제대로 나오지 않아서, 단색 느낌이 강한 과일에 집중했다.
 
@@ -91,7 +90,7 @@ VAE로 복원하고, 금지한 색이 나온 만큼 벌점을 준다. 빨간 과
 뇌에서 만들어지는 그림에 초점을 맞추기 위해 그림의 구성 요소를 분석했다. 사람이 과일을 알아볼 때 쓰는 것은
 색과 형태다. 우리는 이 두 가지를 그림에서 빼고, 사람이 그것을 채워 넣는지 보려고 했다.
 
-색은 기억색 효과[9]를 이용했다. 회색 바나나가 노랗게 보이는 효과로, 사람은 과일의 색을 기억에서 가져온다.
+색은 기억색 효과[8]를 이용했다. 회색 바나나가 노랗게 보이는 효과로, 사람은 과일의 색을 기억에서 가져온다.
 그래서 그림에서 그 과일의 색을 뺐다. 색은 흰색과 반대색 하나만 썼다. 사과는 청록, 서양 배는 자홍, 바나나는
 파랑이다. `[확인 필요: 참고한 작품과 그림의 출처]`
 
@@ -123,8 +122,11 @@ python scripts/stripe_faces.py --exp configs/stripes/fruits_r3.yaml
 python scripts/stripe_faces.py --exp configs/stripes/fruits_r5.yaml
 
 # 5. 줄 그림 생성 (사과, 바나나, 서양 배)
+A=red_apple_s0,red_apple_s1,red_apple_s2,red_apple_s3
+B=banana_s0,banana_s1,banana_s2,banana_s3
+C=pear_magenta_s0,pear_magenta_s1,pear_magenta_s2,pear_magenta_s3
 python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml \
-  'experiment.apply.only=[red_apple_s0,red_apple_s1,red_apple_s2,red_apple_s3,banana_s0,banana_s1,banana_s2,banana_s3,pear_magenta_s0,pear_magenta_s1,pear_magenta_s2,pear_magenta_s3]'
+  "experiment.apply.only=[$A,$B,$C]"
 ```
 
 과일 사진의 프롬프트와 seed는 `configs/stripes/fruits_r2.yaml`, `fruits_r3.yaml`, `fruits_r5.yaml`에 있다. 모듈의
@@ -144,10 +146,8 @@ python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml \
 2. Rombach et al., "High-Resolution Image Synthesis with Latent Diffusion Models", CVPR 2022. https://arxiv.org/abs/2112.10752 (모델: `Manojb/stable-diffusion-2-base`)
 3. Hu et al., "LoRA: Low-Rank Adaptation of Large Language Models", ICLR 2022. https://arxiv.org/abs/2106.09685
 4. Brooks, Holynski, Efros, "InstructPix2Pix: Learning to Follow Image Editing Instructions", CVPR 2023. https://arxiv.org/abs/2211.09800
-5. Zhang, Rao, Agrawala, "Adding Conditional Control to Text-to-Image Diffusion Models", ICCV 2023. https://arxiv.org/abs/2302.05543 `[확인 필요: 인용 원장에 추가]`
-6. Karras, Laine, Aila, "A Style-Based Generator Architecture for Generative Adversarial Networks" (FFHQ 데이터셋), CVPR 2019. https://github.com/NVlabs/ffhq-dataset (CC BY-NC-SA 4.0, 256px 사본: Hugging Face `pravsels/FFHQ_256`)
-7. Oltean, "Fruits-360 dataset" (original size). https://github.com/fruits-360/fruits-360-original-size (CC BY-SA 4.0)
-8. Pang et al., "Structure-Aware Halftoning", SIGGRAPH 2008; Wang et al., "Image Quality Assessment: From Error Visibility to Structural Similarity", IEEE TIP 2004. https://doi.org/10.1109/TIP.2003.819861
-9. Hansen, Olkkonen, Walter, Gegenfurtner, "Memory modulates color appearance", Nature Neuroscience 2006. `[확인 필요: 실제로 참고했는지 팀 확인 후 원장에 추가]`
-10. 라이브러리: PyTorch, diffusers, transformers, accelerate, huggingface_hub, safetensors, NumPy, Pillow, OmegaConf 등. 버전과 라이선스는 `research/01-citation-ledger.md`. `[확인 필요: 최종본에 전체 목록 옮기기]`
-11. AI 도구: Claude(코드 작성 보조, 프롬프트 브레인스토밍).
+5. Karras, Laine, Aila, "A Style-Based Generator Architecture for Generative Adversarial Networks" (FFHQ 데이터셋), CVPR 2019. https://github.com/NVlabs/ffhq-dataset (CC BY-NC-SA 4.0, 256px 사본: Hugging Face `pravsels/FFHQ_256`)
+6. Oltean, "Fruits-360 dataset" (original size). https://github.com/fruits-360/fruits-360-original-size (CC BY-SA 4.0)
+7. Pang et al., "Structure-Aware Halftoning", SIGGRAPH 2008; Wang et al., "Image Quality Assessment: From Error Visibility to Structural Similarity", IEEE TIP 2004. https://doi.org/10.1109/TIP.2003.819861
+8. Hansen, Olkkonen, Walter, Gegenfurtner, "Memory modulates color appearance", Nature Neuroscience 2006. `[확인 필요: 실제로 참고했는지 팀 확인 후 원장에 추가]`
+9. 라이브러리: PyTorch, diffusers, transformers, accelerate, huggingface_hub, safetensors, NumPy, Pillow, OmegaConf 등. 버전과 라이선스는 `research/01-citation-ledger.md`. `[확인 필요: 최종본에 전체 목록 옮기기]`
