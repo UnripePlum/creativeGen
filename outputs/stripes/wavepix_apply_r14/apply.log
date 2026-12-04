@@ -1,0 +1,249 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+red_apple_s0: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.97] amount 0.31
+red_apple_s0: subject region 0.311 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.001125335693359375, 'subject': 0.001314141141214905}
+red_apple_s0 s0: subject colour before projection {'picture': 0.005069732666015625, 'subject': 0.015978482474024218}
+red_apple_s0 s0
+red_apple_s0 s1: subject colour before projection {'picture': 0.010471343994140625, 'subject': 0.026958315934268378}
+red_apple_s0 s1
+red_apple_s1: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.95] amount 0.36
+red_apple_s1: subject region 0.218 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.00122833251953125, 'subject': 0.0005780448072308151}
+red_apple_s1 s0: subject colour before projection {'picture': 8.392333984375e-05, 'subject': 3.50330186200494e-05}
+red_apple_s1 s0
+red_apple_s1 s1: subject colour before projection {'picture': 0.03014373779296875, 'subject': 0.13167160048345566}
+red_apple_s1 s1
+red_apple_s2: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.94] amount 0.28
+red_apple_s2: subject region 0.047 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.000244140625, 'subject': 0.0009003110165329841}
+red_apple_s2 s0: subject colour before projection {'picture': 0.0, 'subject': 0.0}
+red_apple_s2 s0
+red_apple_s2 s1: subject colour before projection {'picture': 0.005924224853515625, 'subject': 0.08094614503192012}
+red_apple_s2 s1
+red_apple_s3: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.97] amount 0.28
+red_apple_s3: subject region 0.104 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.001026153564453125, 'subject': 0.002453763047060978}
+red_apple_s3 s0: subject colour before projection {'picture': 8.392333984375e-05, 'subject': 0.0004394799487273393}
+red_apple_s3 s0
+red_apple_s3 s1: subject colour before projection {'picture': 0.01329803466796875, 'subject': 0.1271561984984435}
+red_apple_s3 s1
+cherry_s0: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.96] amount 0.28
+cherry_s0: subject region 0.082 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.000446319580078125, 'subject': 0.0024220969770366576}
+cherry_s0 s0: subject colour before projection {'picture': 0.00028228759765625, 'subject': 0.0}
+cherry_s0 s0
+cherry_s0 s1: subject colour before projection {'picture': 0.0012664794921875, 'subject': 0.010154175788345987}
+cherry_s0 s1
+cherry_s1: subject red, strokes white, cyan, green and blue, light [0.0, 0.96, 1.0] amount 0.28
+cherry_s1: subject region 0.139 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.001346588134765625, 'subject': 0.003981547586358394}
+cherry_s1 s0: subject colour before projection {'picture': 0.000316619873046875, 'subject': 8.23768466143116e-05}
+cherry_s1 s0
+cherry_s1 s1: subject colour before projection {'picture': 0.00177001953125, 'subject': 0.0016200779834147948}
+cherry_s1 s1
+cherry_s2: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.94] amount 0.28
+cherry_s2: subject region 0.028 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.0002288818359375, 'subject': 0.0022130013831258644}
+cherry_s2 s0: subject colour before projection {'picture': 0.0, 'subject': 0.0}
+cherry_s2 s0
+cherry_s2 s1: subject colour before projection {'picture': 8.7738037109375e-05, 'subject': 0.0}
+cherry_s2 s1
+cherry_s3: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.93] amount 0.28
+cherry_s3: subject region 0.053 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.000164031982421875, 'subject': 0.0006489760599942314}
+cherry_s3 s0: subject colour before projection {'picture': 0.003631591796875, 'subject': 0.06266224401499856}
+cherry_s3 s0
+cherry_s3 s1: subject colour before projection {'picture': 0.0, 'subject': 0.0}
+cherry_s3 s1
+orange_s0: subject red, strokes white, cyan, green and blue, light [0.0, 0.84, 1.0] amount 0.28
+orange_s0: subject region 0.139 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.000102996826171875, 'subject': 0.00030127906658267373}
+orange_s0 s0: subject colour before projection {'picture': 0.000118255615234375, 'subject': 0.0}
+orange_s0 s0
+orange_s0 s1: subject colour before projection {'picture': 0.00019073486328125, 'subject': 0.00030127906658267373}
+orange_s0 s1
+orange_s1: subject red, strokes white, cyan, green and blue, light [0.0, 0.6, 1.0] amount 0.42
+orange_s1: subject region 0.117 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.00022125244140625, 'subject': 0.0005217504728363661}
+orange_s1 s0: subject colour before projection {'picture': 3.4332275390625e-05, 'subject': 0.00016304702276136437}
+orange_s1 s0
+orange_s1 s1: subject colour before projection {'picture': 0.000152587890625, 'subject': 3.260940455227288e-05}
+orange_s1 s1
+orange_s2: subject red, strokes white, cyan, green and blue, light [0.0, 0.74, 1.0] amount 0.28
+orange_s2: subject region 0.038 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.0001068115234375, 'subject': 0.0}
+orange_s2 s0: subject colour before projection {'picture': 0.0, 'subject': 0.0}
+orange_s2 s0
+orange_s2 s1: subject colour before projection {'picture': 0.008556365966796875, 'subject': 0.21156186612576064}
+orange_s2 s1
+orange_s3: subject red, strokes white, cyan, green and blue, light [0.0, 0.91, 1.0] amount 0.28
+orange_s3: subject region 0.065 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.000457763671875, 'subject': 0.0016911593188710054}
+orange_s3 s0: subject colour before projection {'picture': 0.000278472900390625, 'subject': 0.0}
+orange_s3 s0
+orange_s3 s1: subject colour before projection {'picture': 0.006221771240234375, 'subject': 0.09068112899463494}
+orange_s3 s1
+lemon_s0: subject yellow, strokes white, magenta, cyan and blue, light [0.61, 0.7, 1.0] amount 0.43
+lemon_s0: subject region 0.068 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.031436920166015625, 'subject': 0.0009011546043368065}
+lemon_s0 s0: subject colour before projection {'picture': 0.01902008056640625, 'subject': 0.05795550549141087}
+lemon_s0 s0
+lemon_s0 s1: subject colour before projection {'picture': 0.0064849853515625, 'subject': 0.002309208673613067}
+lemon_s0 s1
+lemon_s1: subject yellow, strokes white, magenta, cyan and blue, light [0.48, 0.6, 1.0] amount 0.46
+lemon_s1: subject region 0.093 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.034122467041015625, 'subject': 0.008185594998148986}
+lemon_s1 s0: subject colour before projection {'picture': 0.021514892578125, 'subject': 0.15359302373411213}
+lemon_s1 s0
+lemon_s1 s1: subject colour before projection {'picture': 0.020854949951171875, 'subject': 0.10530212660935379}
+lemon_s1 s1
+lemon_s2: subject yellow, strokes white, magenta, cyan and blue, light [0.55, 0.65, 1.0] amount 0.41
+lemon_s2: subject region 0.055 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.039348602294921875, 'subject': 0.0029140359397765905}
+lemon_s2 s0: subject colour before projection {'picture': 0.01053619384765625, 'subject': 0.08214806077846389}
+lemon_s2 s0
+lemon_s2 s1: subject colour before projection {'picture': 0.0126495361328125, 'subject': 0.0009713453132588635}
+lemon_s2 s1
+lemon_s3: subject yellow, strokes white, magenta, cyan and blue, light [0.43, 0.61, 1.0] amount 0.43
+lemon_s3: subject region 0.339 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.02814483642578125, 'subject': 0.019110935827370557}
+lemon_s3 s0: subject colour before projection {'picture': 0.000919342041015625, 'subject': 0.0004732660994985633}
+lemon_s3 s0
+lemon_s3 s1: subject colour before projection {'picture': 0.001529693603515625, 'subject': 0.001994478562172517}
+lemon_s3 s1
+lime_s0: subject yellow, strokes white, magenta, cyan and blue, light [0.81, 0.69, 1.0] amount 0.52
+lime_s0: subject region 0.356 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.022006988525390625, 'subject': 0.002860601904925164}
+lime_s0 s0: subject colour before projection {'picture': 0.02411651611328125, 'subject': 0.005539068108038613}
+lime_s0 s0
+lime_s0 s1: subject colour before projection {'picture': 0.030361175537109375, 'subject': 0.003546289252922207}
+lime_s0 s1
+lime_s1: subject yellow, strokes white, magenta, cyan and blue, light [0.69, 0.65, 1.0] amount 0.46
+lime_s1: subject region 0.149 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.023937225341796875, 'subject': 0.0042777735085427395}
+lime_s1 s0: subject colour before projection {'picture': 0.0245208740234375, 'subject': 0.02379671610440841}
+lime_s1 s0
+lime_s1 s1: subject colour before projection {'picture': 0.0318450927734375, 'subject': 0.032301032301032304}
+lime_s1 s1
+lime_s2: subject green, strokes white, magenta, red and blue, light [0.85, 0.0, 1.0] amount 0.28
+lime_s2: subject region 0.071 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.001674652099609375, 'subject': 0.0013435803729779116}
+lime_s2 s0: subject colour before projection {'picture': 0.00511932373046875, 'subject': 0.07045735475896168}
+lime_s2 s0
+lime_s2 s1: subject colour before projection {'picture': 0.0060272216796875, 'subject': 0.08233460525608642}
+lime_s2 s1
+lime_s3: subject yellow, strokes white, magenta, cyan and blue, light [0.5, 0.51, 1.0] amount 0.42
+lime_s3: subject region 0.358 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.025531768798828125, 'subject': 0.0167965257376421}
+lime_s3 s0: subject colour before projection {'picture': 0.023731231689453125, 'subject': 0.005407246561927875}
+lime_s3 s0
+lime_s3 s1: subject colour before projection {'picture': 0.01604461669921875, 'subject': 0.0035125814280240132}
+lime_s3 s1
+green_apple_s0: subject yellow, strokes white, magenta, cyan and blue, light [0.69, 0.57, 1.0] amount 0.52
+green_apple_s0: subject region 0.254 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.029186248779296875, 'subject': 0.011029356445327194}
+green_apple_s0 s0: subject colour before projection {'picture': 0.016513824462890625, 'subject': 0.007102123113498548}
+green_apple_s0 s0
+green_apple_s0 s1: subject colour before projection {'picture': 0.023670196533203125, 'subject': 0.00541687356114296}
+green_apple_s0 s1
+green_apple_s1: subject yellow, strokes white, magenta, cyan and blue, light [0.61, 0.49, 1.0] amount 0.48
+green_apple_s1: subject region 0.319 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.025524139404296875, 'subject': 0.014266393785980156}
+green_apple_s1 s0: subject colour before projection {'picture': 0.008991241455078125, 'subject': 0.0016277093581319642}
+green_apple_s1 s0
+green_apple_s1 s1: subject colour before projection {'picture': 0.0190582275390625, 'subject': 0.005062654841836918}
+green_apple_s1 s1
+green_apple_s2: subject yellow, strokes white, magenta, cyan and blue, light [0.71, 0.59, 1.0] amount 0.43
+green_apple_s2: subject region 0.110 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.028087615966796875, 'subject': 0.005109438652212939}
+green_apple_s2 s0: subject colour before projection {'picture': 0.019901275634765625, 'subject': 0.03838983635987019}
+green_apple_s2 s0
+green_apple_s2 s1: subject colour before projection {'picture': 0.025783538818359375, 'subject': 0.06058827590968722}
+green_apple_s2 s1
+green_apple_s3: subject yellow, strokes white, magenta, cyan and blue, light [0.67, 0.53, 1.0] amount 0.51
+green_apple_s3: subject region 0.303 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.027004241943359375, 'subject': 0.011546500793271047}
+green_apple_s3 s0: subject colour before projection {'picture': 0.0270233154296875, 'subject': 0.043642499181545745}
+green_apple_s3 s0
+green_apple_s3 s1: subject colour before projection {'picture': 0.0257720947265625, 'subject': 0.035457956634516105}
+green_apple_s3 s1
+blueberry_s0: subject blue, strokes white, yellow, red and green, light [1.0, 0.94, 0.0] amount 0.28
+blueberry_s0: subject region 0.350 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.0069580078125, 'subject': 0.010487259235008458}
+blueberry_s0 s0: subject colour before projection {'picture': 0.000957489013671875, 'subject': 0.0008948545861297539}
+blueberry_s0 s0
+blueberry_s0 s1: subject colour before projection {'picture': 0.0012969970703125, 'subject': 0.0016478419817755224}
+blueberry_s0 s1
+blueberry_s1: subject blue, strokes white, yellow, red and green, light [1.0, 0.95, 0.0] amount 0.28
+blueberry_s1: subject region 0.250 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.00220489501953125, 'subject': 0.004983160878377349}
+blueberry_s1 s0: subject colour before projection {'picture': 3.814697265625e-06, 'subject': 1.5239024092897092e-05}
+blueberry_s1 s0
+blueberry_s1 s1: subject colour before projection {'picture': 0.000274658203125, 'subject': 0.00083814632510934}
+blueberry_s1 s1
+blueberry_s2: subject blue, strokes white, yellow, red and green, light [1.0, 0.91, 0.0] amount 0.28
+blueberry_s2: subject region 0.033 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.00025177001953125, 'subject': 0.004639832966013223}
+blueberry_s2 s0: subject colour before projection {'picture': 1.1444091796875e-05, 'subject': 0.00023199164830066117}
+blueberry_s2 s0
+blueberry_s2 s1: subject colour before projection {'picture': 3.4332275390625e-05, 'subject': 0.0006959749449019835}
+blueberry_s2 s1
+blueberry_s3: subject blue, strokes white, yellow, red and green, light [1.0, 0.96, 0.0] amount 0.28
+blueberry_s3: subject region 0.077 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 3.814697265625e-05, 'subject': 0.00019917343026440272}
+blueberry_s3 s0: subject colour before projection {'picture': 0.000217437744140625, 'subject': 0.0008464870786237116}
+blueberry_s3 s0
+blueberry_s3 s1: subject colour before projection {'picture': 0.000171661376953125, 'subject': 0.0007469003634915102}
+blueberry_s3 s1
+plum_s0: subject magenta, strokes white, yellow, cyan and green, light [0.92, 1.0, 0.91] amount 0.53
+plum_s0: subject region 0.124 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.0, 'subject': 0.0}
+plum_s0 s0: subject colour before projection {'picture': 7.62939453125e-06, 'subject': 0.0}
+plum_s0 s0
+plum_s0 s1: subject colour before projection {'picture': 0.0, 'subject': 0.0}
+plum_s0 s1
+plum_s1: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.94] amount 0.28
+plum_s1: subject region 0.153 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.003978729248046875, 'subject': 0.008997300809757074}
+plum_s1 s0: subject colour before projection {'picture': 0.00041961669921875, 'subject': 0.0002749175247425772}
+plum_s1 s0
+plum_s1 s1: subject colour before projection {'picture': 0.004573822021484375, 'subject': 0.009197240827751675}
+plum_s1 s1
+plum_s2: subject magenta, strokes white, yellow, cyan and green, light [0.9, 1.0, 0.87] amount 0.37
+plum_s2: subject region 0.042 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.0, 'subject': 0.0}
+plum_s2 s0: subject colour before projection {'picture': 0.0, 'subject': 0.0}
+plum_s2 s0
+plum_s2 s1: subject colour before projection {'picture': 0.0, 'subject': 0.0}
+plum_s2 s1
+plum_s3: subject magenta, strokes white, yellow, cyan and green, light [0.93, 1.0, 0.91] amount 0.49
+plum_s3: subject region 0.042 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.0, 'subject': 0.0}
+plum_s3 s0: subject colour before projection {'picture': 0.0, 'subject': 0.0}
+plum_s3 s0
+plum_s3 s1: subject colour before projection {'picture': 0.0, 'subject': 0.0}
+plum_s3 s1
+tomato: subject red, strokes white, cyan, green and blue, light [0.0, 0.96, 1.0] amount 0.28
+tomato: subject region 0.226 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.006195068359375, 'subject': 0.00929006975997838}
+tomato s0: subject colour before projection {'picture': 0.003997802734375, 'subject': 0.015945137915308345}
+tomato s0
+tomato s1: subject colour before projection {'picture': 0.011928558349609375, 'subject': 0.011181865783828522}
+tomato s1
+trump: subject red, strokes white, cyan, green and blue, light [0.0, 0.93, 1.0] amount 0.28
+trump: subject region 0.291 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.0050201416015625, 'subject': 0.007551268796377485}
+trump s0: subject colour before projection {'picture': 0.000255584716796875, 'subject': 5.234848385703629e-05}
+trump s0
+trump s1: subject colour before projection {'picture': 0.00043487548828125, 'subject': 6.543560482129537e-05}
+trump s1
+einstein: subject red, strokes white, cyan, green and blue, light [0.0, 0.94, 1.0] amount 0.28
+einstein: subject region 0.270 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.01094818115234375, 'subject': 0.013990061550623977}
+einstein s0: subject colour before projection {'picture': 0.00017547607421875, 'subject': 2.8234231181884916e-05}
+einstein s0
+einstein s1: subject colour before projection {'picture': 0.00201416015625, 'subject': 0.0009458467445931447}
+einstein s1
+obama: subject red, strokes white, cyan, green and blue, light [0.0, 0.89, 1.0] amount 0.28
+obama: subject region 0.327 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.002197265625, 'subject': 0.0034559656271526814}
+obama s0: subject colour before projection {'picture': 0.000335693359375, 'subject': 1.1675559551191491e-05}
+obama s0
+obama s1: subject colour before projection {'picture': 0.00055694580078125, 'subject': 0.0011675559551191492}
+obama s1
+monroe: subject red, strokes white, cyan, green and blue, light [0.0, 0.89, 1.0] amount 0.28
+monroe: subject region 0.574 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.0113067626953125, 'subject': 0.013538829469208796}
+monroe s0: subject colour before projection {'picture': 3.0517578125e-05, 'subject': 1.99295821430944e-05}
+monroe s0
+monroe s1: subject colour before projection {'picture': 0.000820159912109375, 'subject': 0.00018600943333554773}
+monroe s1
+liberty: subject green, strokes white, magenta, red and blue, light [1.0, 0.0, 0.98] amount 0.28
+liberty: subject region 0.147 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.006404876708984375, 'subject': 0.0026657694497644806}
+liberty s0: subject colour before projection {'picture': 0.000797271728515625, 'subject': 0.000284693824732129}
+liberty s0
+liberty s1: subject colour before projection {'picture': 0.00052642822265625, 'subject': 7.764377038148972e-05}
+liberty s1
+banana: subject yellow, strokes white, magenta, cyan and blue, light [0.4, 0.59, 1.0] amount 0.41
+banana: subject region 0.460 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.021686553955078125, 'subject': 0.009808721629807891}
+banana s0: subject colour before projection {'picture': 0.01692962646484375, 'subject': 0.010547280195842496}
+banana s0
+banana s1: subject colour before projection {'picture': 0.015308380126953125, 'subject': 0.006514252520642297}
+banana s1
+pearl_earring: subject red, strokes white, cyan, green and blue, light [0.0, 0.88, 1.0] amount 0.28
+pearl_earring: subject region 0.669 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.012119293212890625, 'subject': 0.012159771754636233}
+pearl_earring s0: subject colour before projection {'picture': 0.000125885009765625, 'subject': 5.706134094151213e-06}
+pearl_earring s0
+pearl_earring s1: subject colour before projection {'picture': 0.005313873291015625, 'subject': 0.005831669044222539}
+pearl_earring s1
+mona_lisa: subject red, strokes white, cyan, green and blue, light [0.0, 0.87, 1.0] amount 0.28
+mona_lisa: subject region 0.616 of the picture; subject colour in rule {'picture': 0.0, 'subject': 0.0}, rule through the VAE alone {'picture': 0.007724761962890625, 'subject': 0.00742391876412495}
+mona_lisa s0: subject colour before projection {'picture': 0.004474639892578125, 'subject': 0.004006067923593697}
+mona_lisa s0
+mona_lisa s1: subject colour before projection {'picture': 0.00704193115234375, 'subject': 0.004266121791894987}
+mona_lisa s1
+sheet: /root/creativeGen/outputs/stripes/wavepix_apply_r14/sheet.png
+[exit 0]
