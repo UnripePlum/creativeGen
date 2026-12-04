@@ -1,0 +1,432 @@
+{
+ "chosen": [
+  {
+   "group": "blueberry",
+   "name": "blueberry_s0",
+   "seed": 1,
+   "tone": 0.8262
+  },
+  {
+   "group": "cherry",
+   "name": "cherry_s1",
+   "seed": 0,
+   "tone": 0.8156
+  },
+  {
+   "group": "red_apple",
+   "name": "red_apple_s0",
+   "seed": 0,
+   "tone": 0.8011
+  },
+  {
+   "group": "tomato",
+   "name": "tomato",
+   "seed": 0,
+   "tone": 0.7859
+  },
+  {
+   "group": "lime",
+   "name": "lime_s2",
+   "seed": 0,
+   "tone": 0.7648
+  }
+ ],
+ "all": [
+  {
+   "group": "blueberry",
+   "name": "blueberry_s0",
+   "seed": 1,
+   "tone": 0.8262
+  },
+  {
+   "group": "blueberry",
+   "name": "blueberry_s1",
+   "seed": 1,
+   "tone": 0.8257
+  },
+  {
+   "group": "blueberry",
+   "name": "blueberry_s1",
+   "seed": 0,
+   "tone": 0.82
+  },
+  {
+   "group": "cherry",
+   "name": "cherry_s1",
+   "seed": 0,
+   "tone": 0.8156
+  },
+  {
+   "group": "blueberry",
+   "name": "blueberry_s3",
+   "seed": 1,
+   "tone": 0.8135
+  },
+  {
+   "group": "cherry",
+   "name": "cherry_s1",
+   "seed": 1,
+   "tone": 0.8134
+  },
+  {
+   "group": "blueberry",
+   "name": "blueberry_s0",
+   "seed": 0,
+   "tone": 0.8121
+  },
+  {
+   "group": "red_apple",
+   "name": "red_apple_s0",
+   "seed": 0,
+   "tone": 0.8011
+  },
+  {
+   "group": "blueberry",
+   "name": "blueberry_s3",
+   "seed": 0,
+   "tone": 0.7945
+  },
+  {
+   "group": "tomato",
+   "name": "tomato",
+   "seed": 0,
+   "tone": 0.7859
+  },
+  {
+   "group": "tomato",
+   "name": "tomato",
+   "seed": 1,
+   "tone": 0.7781
+  },
+  {
+   "group": "red_apple",
+   "name": "red_apple_s0",
+   "seed": 1,
+   "tone": 0.7765
+  },
+  {
+   "group": "cherry",
+   "name": "cherry_s0",
+   "seed": 0,
+   "tone": 0.77
+  },
+  {
+   "group": "red_apple",
+   "name": "red_apple_s1",
+   "seed": 0,
+   "tone": 0.7688
+  },
+  {
+   "group": "red_apple",
+   "name": "red_apple_s3",
+   "seed": 0,
+   "tone": 0.7671
+  },
+  {
+   "group": "lime",
+   "name": "lime_s2",
+   "seed": 0,
+   "tone": 0.7648
+  },
+  {
+   "group": "cherry",
+   "name": "cherry_s0",
+   "seed": 1,
+   "tone": 0.7637
+  },
+  {
+   "group": "orange",
+   "name": "orange_s1",
+   "seed": 0,
+   "tone": 0.7628
+  },
+  {
+   "group": "lime",
+   "name": "lime_s2",
+   "seed": 1,
+   "tone": 0.7628
+  },
+  {
+   "group": "red_apple",
+   "name": "red_apple_s1",
+   "seed": 1,
+   "tone": 0.7427
+  },
+  {
+   "group": "blueberry",
+   "name": "blueberry_s2",
+   "seed": 1,
+   "tone": 0.7407
+  },
+  {
+   "group": "orange",
+   "name": "orange_s0",
+   "seed": 0,
+   "tone": 0.7329
+  },
+  {
+   "group": "red_apple",
+   "name": "red_apple_s3",
+   "seed": 1,
+   "tone": 0.7312
+  },
+  {
+   "group": "orange",
+   "name": "orange_s0",
+   "seed": 1,
+   "tone": 0.7308
+  },
+  {
+   "group": "red_apple",
+   "name": "red_apple_s2",
+   "seed": 0,
+   "tone": 0.7298
+  },
+  {
+   "group": "orange",
+   "name": "orange_s3",
+   "seed": 0,
+   "tone": 0.7278
+  },
+  {
+   "group": "orange",
+   "name": "orange_s2",
+   "seed": 1,
+   "tone": 0.7247
+  },
+  {
+   "group": "red_apple",
+   "name": "red_apple_s2",
+   "seed": 1,
+   "tone": 0.7209
+  },
+  {
+   "group": "lime",
+   "name": "lime_s3",
+   "seed": 0,
+   "tone": 0.719
+  },
+  {
+   "group": "banana",
+   "name": "banana",
+   "seed": 0,
+   "tone": 0.7131
+  },
+  {
+   "group": "orange",
+   "name": "orange_s2",
+   "seed": 0,
+   "tone": 0.7127
+  },
+  {
+   "group": "lime",
+   "name": "lime_s1",
+   "seed": 0,
+   "tone": 0.7105
+  },
+  {
+   "group": "blueberry",
+   "name": "blueberry_s2",
+   "seed": 0,
+   "tone": 0.7088
+  },
+  {
+   "group": "orange",
+   "name": "orange_s1",
+   "seed": 1,
+   "tone": 0.7052
+  },
+  {
+   "group": "lemon",
+   "name": "lemon_s1",
+   "seed": 0,
+   "tone": 0.7031
+  },
+  {
+   "group": "lemon",
+   "name": "lemon_s3",
+   "seed": 0,
+   "tone": 0.7029
+  },
+  {
+   "group": "banana",
+   "name": "banana",
+   "seed": 1,
+   "tone": 0.7002
+  },
+  {
+   "group": "cherry",
+   "name": "cherry_s3",
+   "seed": 0,
+   "tone": 0.6998
+  },
+  {
+   "group": "green_apple",
+   "name": "green_apple_s1",
+   "seed": 0,
+   "tone": 0.6989
+  },
+  {
+   "group": "green_apple",
+   "name": "green_apple_s3",
+   "seed": 0,
+   "tone": 0.696
+  },
+  {
+   "group": "cherry",
+   "name": "cherry_s3",
+   "seed": 1,
+   "tone": 0.6913
+  },
+  {
+   "group": "green_apple",
+   "name": "green_apple_s0",
+   "seed": 0,
+   "tone": 0.6884
+  },
+  {
+   "group": "green_apple",
+   "name": "green_apple_s2",
+   "seed": 0,
+   "tone": 0.6846
+  },
+  {
+   "group": "lime",
+   "name": "lime_s1",
+   "seed": 1,
+   "tone": 0.6803
+  },
+  {
+   "group": "lemon",
+   "name": "lemon_s1",
+   "seed": 1,
+   "tone": 0.6759
+  },
+  {
+   "group": "cherry",
+   "name": "cherry_s2",
+   "seed": 1,
+   "tone": 0.6747
+  },
+  {
+   "group": "lemon",
+   "name": "lemon_s0",
+   "seed": 0,
+   "tone": 0.6711
+  },
+  {
+   "group": "orange",
+   "name": "orange_s3",
+   "seed": 1,
+   "tone": 0.6696
+  },
+  {
+   "group": "cherry",
+   "name": "cherry_s2",
+   "seed": 0,
+   "tone": 0.6688
+  },
+  {
+   "group": "green_apple",
+   "name": "green_apple_s2",
+   "seed": 1,
+   "tone": 0.668
+  },
+  {
+   "group": "green_apple",
+   "name": "green_apple_s1",
+   "seed": 1,
+   "tone": 0.6679
+  },
+  {
+   "group": "green_apple",
+   "name": "green_apple_s3",
+   "seed": 1,
+   "tone": 0.664
+  },
+  {
+   "group": "lime",
+   "name": "lime_s3",
+   "seed": 1,
+   "tone": 0.66
+  },
+  {
+   "group": "lemon",
+   "name": "lemon_s3",
+   "seed": 1,
+   "tone": 0.6589
+  },
+  {
+   "group": "green_apple",
+   "name": "green_apple_s0",
+   "seed": 1,
+   "tone": 0.6586
+  },
+  {
+   "group": "lemon",
+   "name": "lemon_s2",
+   "seed": 1,
+   "tone": 0.6528
+  },
+  {
+   "group": "plum",
+   "name": "plum_s2",
+   "seed": 0,
+   "tone": 0.6527
+  },
+  {
+   "group": "lime",
+   "name": "lime_s0",
+   "seed": 1,
+   "tone": 0.6485
+  },
+  {
+   "group": "plum",
+   "name": "plum_s2",
+   "seed": 1,
+   "tone": 0.6455
+  },
+  {
+   "group": "lemon",
+   "name": "lemon_s2",
+   "seed": 0,
+   "tone": 0.6433
+  },
+  {
+   "group": "lemon",
+   "name": "lemon_s0",
+   "seed": 1,
+   "tone": 0.6202
+  },
+  {
+   "group": "lime",
+   "name": "lime_s0",
+   "seed": 0,
+   "tone": 0.6113
+  },
+  {
+   "group": "plum",
+   "name": "plum_s3",
+   "seed": 0,
+   "tone": 0.6108
+  },
+  {
+   "group": "plum",
+   "name": "plum_s3",
+   "seed": 1,
+   "tone": 0.6025
+  },
+  {
+   "group": "plum",
+   "name": "plum_s0",
+   "seed": 0,
+   "tone": 0.5898
+  },
+  {
+   "group": "plum",
+   "name": "plum_s0",
+   "seed": 1,
+   "tone": 0.5878
+  }
+ ]
+}

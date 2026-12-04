@@ -1,0 +1,208 @@
+`torch_dtype` is deprecated! Use `dtype` instead!
+red_apple_s0: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.97] amount 0.31
+red_apple_s0 s0: outside its family before projection 0.0095
+red_apple_s0 s0
+red_apple_s0 s1: outside its family before projection 0.0124
+red_apple_s0 s1
+red_apple_s1: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.95] amount 0.36
+red_apple_s1 s0: outside its family before projection 0.0042
+red_apple_s1 s0
+red_apple_s1 s1: outside its family before projection 0.0055
+red_apple_s1 s1
+red_apple_s2: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.94] amount 0.28
+red_apple_s2 s0: outside its family before projection 0.0061
+red_apple_s2 s0
+red_apple_s2 s1: outside its family before projection 0.0108
+red_apple_s2 s1
+red_apple_s3: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.97] amount 0.28
+red_apple_s3 s0: outside its family before projection 0.0053
+red_apple_s3 s0
+red_apple_s3 s1: outside its family before projection 0.0056
+red_apple_s3 s1
+cherry_s0: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.96] amount 0.28
+cherry_s0 s0: outside its family before projection 0.0012
+cherry_s0 s0
+cherry_s0 s1: outside its family before projection 0.0097
+cherry_s0 s1
+cherry_s1: subject red, strokes white, cyan, green and blue, light [0.0, 0.96, 1.0] amount 0.28
+cherry_s1 s0: outside its family before projection 0.0073
+cherry_s1 s0
+cherry_s1 s1: outside its family before projection 0.0186
+cherry_s1 s1
+cherry_s2: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.94] amount 0.28
+cherry_s2 s0: outside its family before projection 0.0008
+cherry_s2 s0
+cherry_s2 s1: outside its family before projection 0.0028
+cherry_s2 s1
+cherry_s3: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.93] amount 0.28
+cherry_s3 s0: outside its family before projection 0.0018
+cherry_s3 s0
+cherry_s3 s1: outside its family before projection 0.0017
+cherry_s3 s1
+orange_s0: subject red, strokes white, cyan, green and blue, light [0.0, 0.84, 1.0] amount 0.28
+orange_s0 s0: outside its family before projection 0.0032
+orange_s0 s0
+orange_s0 s1: outside its family before projection 0.0020
+orange_s0 s1
+orange_s1: subject red, strokes white, cyan, green and blue, light [0.0, 0.6, 1.0] amount 0.42
+orange_s1 s0: outside its family before projection 0.0035
+orange_s1 s0
+orange_s1 s1: outside its family before projection 0.0032
+orange_s1 s1
+orange_s2: subject red, strokes white, cyan, green and blue, light [0.0, 0.74, 1.0] amount 0.28
+orange_s2 s0: outside its family before projection 0.0039
+orange_s2 s0
+orange_s2 s1: outside its family before projection 0.0103
+orange_s2 s1
+orange_s3: subject red, strokes white, cyan, green and blue, light [0.0, 0.91, 1.0] amount 0.28
+orange_s3 s0: outside its family before projection 0.0069
+orange_s3 s0
+orange_s3 s1: outside its family before projection 0.0052
+orange_s3 s1
+lemon_s0: subject yellow, strokes white, magenta, cyan and blue, light [0.61, 0.7, 1.0] amount 0.43
+lemon_s0 s0: outside its family before projection 0.0533
+lemon_s0 s0
+lemon_s0 s1: outside its family before projection 0.0355
+lemon_s0 s1
+lemon_s1: subject yellow, strokes white, magenta, cyan and blue, light [0.48, 0.6, 1.0] amount 0.46
+lemon_s1 s0: outside its family before projection 0.0500
+lemon_s1 s0
+lemon_s1 s1: outside its family before projection 0.0455
+lemon_s1 s1
+lemon_s2: subject yellow, strokes white, magenta, cyan and blue, light [0.55, 0.65, 1.0] amount 0.41
+lemon_s2 s0: outside its family before projection 0.0499
+lemon_s2 s0
+lemon_s2 s1: outside its family before projection 0.0560
+lemon_s2 s1
+lemon_s3: subject yellow, strokes white, magenta, cyan and blue, light [0.43, 0.61, 1.0] amount 0.43
+lemon_s3 s0: outside its family before projection 0.0475
+lemon_s3 s0
+lemon_s3 s1: outside its family before projection 0.0570
+lemon_s3 s1
+lime_s0: subject yellow, strokes white, magenta, cyan and blue, light [0.81, 0.69, 1.0] amount 0.52
+lime_s0 s0: outside its family before projection 0.0458
+lime_s0 s0
+lime_s0 s1: outside its family before projection 0.0476
+lime_s0 s1
+lime_s1: subject yellow, strokes white, magenta, cyan and blue, light [0.69, 0.65, 1.0] amount 0.46
+lime_s1 s0: outside its family before projection 0.0444
+lime_s1 s0
+lime_s1 s1: outside its family before projection 0.0560
+lime_s1 s1
+lime_s2: subject green, strokes white, magenta, red and blue, light [0.85, 0.0, 1.0] amount 0.28
+lime_s2 s0: outside its family before projection 0.0044
+lime_s2 s0
+lime_s2 s1: outside its family before projection 0.0051
+lime_s2 s1
+lime_s3: subject yellow, strokes white, magenta, cyan and blue, light [0.5, 0.51, 1.0] amount 0.42
+lime_s3 s0: outside its family before projection 0.0407
+lime_s3 s0
+lime_s3 s1: outside its family before projection 0.0509
+lime_s3 s1
+green_apple_s0: subject yellow, strokes white, magenta, cyan and blue, light [0.69, 0.57, 1.0] amount 0.52
+green_apple_s0 s0: outside its family before projection 0.0407
+green_apple_s0 s0
+green_apple_s0 s1: outside its family before projection 0.0356
+green_apple_s0 s1
+green_apple_s1: subject yellow, strokes white, magenta, cyan and blue, light [0.61, 0.49, 1.0] amount 0.48
+green_apple_s1 s0: outside its family before projection 0.0355
+green_apple_s1 s0
+green_apple_s1 s1: outside its family before projection 0.0415
+green_apple_s1 s1
+green_apple_s2: subject yellow, strokes white, magenta, cyan and blue, light [0.71, 0.59, 1.0] amount 0.43
+green_apple_s2 s0: outside its family before projection 0.0374
+green_apple_s2 s0
+green_apple_s2 s1: outside its family before projection 0.0436
+green_apple_s2 s1
+green_apple_s3: subject yellow, strokes white, magenta, cyan and blue, light [0.67, 0.53, 1.0] amount 0.51
+green_apple_s3 s0: outside its family before projection 0.0392
+green_apple_s3 s0
+green_apple_s3 s1: outside its family before projection 0.0295
+green_apple_s3 s1
+blueberry_s0: subject blue, strokes white, yellow, red and green, light [1.0, 0.94, 0.0] amount 0.28
+blueberry_s0 s0: outside its family before projection 0.0128
+blueberry_s0 s0
+blueberry_s0 s1: outside its family before projection 0.0125
+blueberry_s0 s1
+blueberry_s1: subject blue, strokes white, yellow, red and green, light [1.0, 0.95, 0.0] amount 0.28
+blueberry_s1 s0: outside its family before projection 0.0023
+blueberry_s1 s0
+blueberry_s1 s1: outside its family before projection 0.0070
+blueberry_s1 s1
+blueberry_s2: subject blue, strokes white, yellow, red and green, light [1.0, 0.91, 0.0] amount 0.28
+blueberry_s2 s0: outside its family before projection 0.0012
+blueberry_s2 s0
+blueberry_s2 s1: outside its family before projection 0.0006
+blueberry_s2 s1
+blueberry_s3: subject blue, strokes white, yellow, red and green, light [1.0, 0.96, 0.0] amount 0.28
+blueberry_s3 s0: outside its family before projection 0.0012
+blueberry_s3 s0
+blueberry_s3 s1: outside its family before projection 0.0021
+blueberry_s3 s1
+plum_s0: subject magenta, strokes white, yellow, cyan and green, light [0.92, 1.0, 0.91] amount 0.53
+plum_s0 s0: outside its family before projection 0.0000
+plum_s0 s0
+plum_s0 s1: outside its family before projection 0.0001
+plum_s0 s1
+plum_s1: subject red, strokes white, cyan, green and blue, light [0.0, 1.0, 0.94] amount 0.28
+plum_s1 s0: outside its family before projection 0.0254
+plum_s1 s0
+plum_s1 s1: outside its family before projection 0.0497
+plum_s1 s1
+plum_s2: subject magenta, strokes white, yellow, cyan and green, light [0.9, 1.0, 0.87] amount 0.37
+plum_s2 s0: outside its family before projection 0.0000
+plum_s2 s0
+plum_s2 s1: outside its family before projection 0.0000
+plum_s2 s1
+plum_s3: subject magenta, strokes white, yellow, cyan and green, light [0.93, 1.0, 0.91] amount 0.49
+plum_s3 s0: outside its family before projection 0.0000
+plum_s3 s0
+plum_s3 s1: outside its family before projection 0.0000
+plum_s3 s1
+tomato: subject red, strokes white, cyan, green and blue, light [0.0, 0.96, 1.0] amount 0.28
+tomato s0: outside its family before projection 0.0214
+tomato s0
+tomato s1: outside its family before projection 0.0628
+tomato s1
+trump: subject red, strokes white, cyan, green and blue, light [0.0, 0.93, 1.0] amount 0.28
+trump s0: outside its family before projection 0.0550
+trump s0
+trump s1: outside its family before projection 0.0354
+trump s1
+einstein: subject red, strokes white, cyan, green and blue, light [0.0, 0.94, 1.0] amount 0.28
+einstein s0: outside its family before projection 0.0285
+einstein s0
+einstein s1: outside its family before projection 0.0415
+einstein s1
+obama: subject red, strokes white, cyan, green and blue, light [0.0, 0.89, 1.0] amount 0.28
+obama s0: outside its family before projection 0.0390
+obama s0
+obama s1: outside its family before projection 0.0328
+obama s1
+monroe: subject red, strokes white, cyan, green and blue, light [0.0, 0.89, 1.0] amount 0.28
+monroe s0: outside its family before projection 0.0290
+monroe s0
+monroe s1: outside its family before projection 0.0113
+monroe s1
+liberty: subject green, strokes white, magenta, red and blue, light [1.0, 0.0, 0.98] amount 0.28
+liberty s0: outside its family before projection 0.0103
+liberty s0
+liberty s1: outside its family before projection 0.0154
+liberty s1
+banana: subject yellow, strokes white, magenta, cyan and blue, light [0.4, 0.59, 1.0] amount 0.41
+banana s0: outside its family before projection 0.0333
+banana s0
+banana s1: outside its family before projection 0.0254
+banana s1
+pearl_earring: subject red, strokes white, cyan, green and blue, light [0.0, 0.88, 1.0] amount 0.28
+pearl_earring s0: outside its family before projection 0.0202
+pearl_earring s0
+pearl_earring s1: outside its family before projection 0.0301
+pearl_earring s1
+mona_lisa: subject red, strokes white, cyan, green and blue, light [0.0, 0.87, 1.0] amount 0.28
+mona_lisa s0: outside its family before projection 0.0505
+mona_lisa s0
+mona_lisa s1: outside its family before projection 0.0413
+mona_lisa s1
+sheet: /root/creativeGen/outputs/stripes/wavepix_apply_r11/sheet.png
+[exit 0]
