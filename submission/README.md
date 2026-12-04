@@ -29,6 +29,10 @@ uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fr
   'experiment.apply.only=[red_apple_s0,red_apple_s1,red_apple_s2,red_apple_s3,banana_s0,banana_s1,banana_s2,banana_s3,pear_magenta_s0,pear_magenta_s1,pear_magenta_s2,pear_magenta_s3]'
 ```
 
+The two trained checkpoints are included (`outputs/stripes/wavepix_final/checkpoint.safetensors`, stage 1;
+`outputs/stripes/wavepix_fruit/checkpoint.safetensors`, stage 2). With them, steps 2 and 3 can be skipped: steps 4
+and 5 make the pictures. Running step 3 overwrites them.
+
 Pictures are written to `outputs/stripes/wavepix_apply_*/<name>/s<seed>.png`; every run is recorded in
 `outputs/manifest.jsonl`. Tests: `uv run --frozen python -m pytest tests`.
 Datasets, models, papers and libraries: `research/01-citation-ledger.md`.
