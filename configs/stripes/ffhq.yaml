@@ -1,0 +1,16 @@
+# Face photos for training the colour-band module (stage 1, and one in four photos of stage 2).
+# FFHQ: real photographs, dataset licence CC BY-NC-SA 4.0 (free; credit, licence and changes stated in the
+# write-up). Course rule: fine-tuning data must be free, properly licensed and not made by a model.
+# Training data only, never an inference input. One shard of the 256 px copy is downloaded; the first `count`
+# photos by file name are kept (checked 2026-12-05: byte-identical to the 2,000 photos the modules were trained on).
+dataset:
+  source_name: "Flickr-Faces-HQ (FFHQ), 256 px copy"
+  source_url: "https://github.com/NVlabs/ffhq-dataset"
+  source_licence: "CC BY-NC-SA 4.0 (dataset); photos CC BY 2.0 / CC BY-NC 2.0 / Public Domain"
+  mirror_repo: pravsels/FFHQ_256        # Hugging Face dataset repository holding the 256 px copy
+  mirror_revision: fcb28f9e140dfcf914b8b2f129cbe9eebd94cd79
+  mirror_file: shard_1_of_14.zip
+  data_dir: data/barface                # under the project root; not committed
+  photos_subdir: faces                  # read by configs/stripes/wavepix_final.yaml (experiment.data_dir)
+  count: 2000
+  min_free_gb: 2.0                      # stop before downloading if the disk has less

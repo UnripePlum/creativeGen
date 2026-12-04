@@ -1,0 +1,16 @@
+# A bunch of bananas (user 2026-12-05: the banana should be one bunch; the single-banana photo of
+# configs/stripes/faces_famous.yaml was poor). Prompt only (SDXL base), no photo as input or reference.
+# Source for configs/stripes/wavepix_fruit.yaml. Four seeds; people choose.
+# Prompt AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_fruits_r3
+  output_subdir: stripes/fruits_r3
+  seeds: [0, 1, 2, 3]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "blurry, deformed, text, watermark, frame, border, collage, peeled, slice, half, cut open, pattern"
+  faces:
+    banana:
+      prompt: "photo of one bunch of ripe yellow bananas joined at the stem, centred, large in the frame, plain light grey background, studio lighting, highly detailed"
+  view_px: 256

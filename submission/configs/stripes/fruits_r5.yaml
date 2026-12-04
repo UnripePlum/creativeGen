@@ -1,0 +1,16 @@
+# A green pear (user 2026-12-05: a fruit whose light is neither cyan nor blue; a green fruit gets a magenta light).
+# The pear is chosen for its outline. Prompt only (SDXL base), no photo as input or reference.
+# Source for configs/stripes/wavepix_fruit.yaml. Four seeds; people choose.
+# Prompt AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_fruits_r5
+  output_subdir: stripes/fruits_r5
+  seeds: [0, 1, 2, 3]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "blurry, deformed, text, watermark, frame, border, collage, slice, half, cut open, pattern, leaf, leaves, branch, bowl, plate, yellow, red"
+  faces:
+    pear:
+      prompt: "photo of one whole green pear standing upright with a short stem, centred, large in the frame, plain light grey background, studio lighting, highly detailed"
+  view_px: 256

@@ -1,0 +1,70 @@
+# Fruit photos for training the colour-band module (user 2026-12-04: fruits come first; the module had only seen
+# faces and painted a fruit's own colour inside it, r14). Fruits-360, original-size branch: real photographs of
+# single fruits on a white background, CC BY-SA 4.0 (free; credit, licence and changes stated in the write-up).
+# Course rule: fine-tuning data must be free, properly licensed and not made by a model. Training data only,
+# never an inference input. Only the listed class folders are downloaded (the server disk is small).
+# The dataset has no lemon, lime or blueberry class.
+dataset:
+  source_name: "Fruits-360 (original size)"
+  source_url: "https://github.com/fruits-360/fruits-360-original-size"
+  source_licence: "CC BY-SA 4.0, Mihai Oltean"
+  revision: d08d3d5b1abfdace697870b0f6aeee0a4edb74b4
+  split: Training
+  data_dir: data/fruits360              # under the project root; not committed
+  per_class: 60                         # evenly spaced over the class (neighbouring frames are near-duplicates)
+  min_free_gb: 1.5                      # stop before downloading if the disk has less
+  classes:
+    # red
+    - Apple Braeburn 1
+    - apple_red_1
+    - apple_red_2
+    - apple_red_delicios_1
+    - apple_crimson_snow_1
+    - Cherry 3
+    - Cherry Sour 1
+    - Cherry Wax Red 2
+    - Tomato 1
+    - Tomato 5
+    - Tomato Cherry Red 2
+    - Strawberry 2
+    - Raspberry 2
+    - Redcurrant 2
+    - Pepper Red 2
+    # orange
+    - Orange 2
+    - Orange 3
+    - Tomato Cherry Orange 1
+    - Pepper Orange 2
+    - Peach 3
+    - Carrot 1
+    # yellow
+    - Banana 2
+    - Banana 3
+    - Banana 4
+    - apple_golden_1
+    - apple_golden_2
+    - Tomato Cherry Yellow 1
+    - Quince 2
+    - Carambola 2
+    - Cherry Rainier 2
+    # green
+    - apple_granny_smith_1
+    - Avocado Green 1
+    - Pear 1
+    - Pear 3
+    - Cucumber 1
+    - Zucchini Green 1
+    - Cactus fruit green 1
+    - kiwi 2
+    # purple, dark, pink
+    - Plum 4
+    - Plum 5
+    - Blackberry 1
+    - Grape 1
+    - eggplant_long_1
+    - Tomato Maroon 2
+    - Onion Red 2
+    - Cabbage red 1
+    - Grape pink 2
+    - Pitahaya red 2
+    - apple_pink_lady_1

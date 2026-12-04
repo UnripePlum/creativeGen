@@ -49,7 +49,7 @@
 
 학습은 두 번 했다.
 
-- 1단계: SD2 base에서 시작해 얼굴 사진(FFHQ[6])으로 12,000단계. `[확인 필요: 얼굴 사진 수]`
+- 1단계: SD2 base에서 시작해 얼굴 사진(FFHQ[6], 2,000장)으로 12,000단계.
 - 2단계: 과일 사진(Fruits-360[7], 2,940장) 3 : 얼굴 사진 1로 5,000단계.
 
 얼굴 사진에서는 성능이 제대로 나오지 않아서, 단색 느낌이 강한 과일에 집중했다.
@@ -88,57 +88,55 @@ VAE로 복원하고, 금지한 색이 나온 만큼 벌점을 준다. 빨간 과
 
 ## 3. Artistic and Visual Design Considerations
 
-- **출발점.** 가는 세로 줄 속에 얼굴이 숨어 있는 줄무늬 초상 착시와, 회색 바나나가 노랗게 보이는
-  기억색 효과[9]에서 출발했다. `[확인 필요: 참고한 작품과 그림의 출처]`
-- **두 번 읽히는 그림.** 포스터 앞에서는 줄만 보이고, 뒤로 물러나면 과일이 나타나게 했다. 줄 수는 12, 16,
-  32를 비교해 작게 봤을 때 가장 잘 읽힌 16으로 정했다. `[확인 필요: 비교 그림을 사람이 다시 확인]`
-- **색을 빼는 선택.** 과일마다 가장 그 과일다운 색을 금지했다. 색 수를 흰색, 반대색 하나, 검정으로 줄여
-  그림이 평면 그래픽처럼 보이게 했고, 떠오르는 색은 보는 사람의 기억에서 나오게 했다.
-- **과일을 고른 기준.** 색이 하나이고 윤곽이 단순한 과일을 우선했다. 사진은 과일 하나가 화면 가운데에
-  크게 오도록 프롬프트를 썼다.
-- **조명색의 다양성.** 과일 색에 따라 청록, 파랑, 노랑, 자홍 조명이 걸려, 여러 장을 나란히 놓으면
-  색이 겹치지 않는다. `[확인 필요: 포스터 배치]`
+뇌에서 만들어지는 그림에 초점을 맞추기 위해 그림의 구성 요소를 분석했다. 사람이 과일을 알아볼 때 쓰는 것은
+색과 형태다. 우리는 이 두 가지를 그림에서 빼고, 사람이 그것을 채워 넣는지 보려고 했다.
+
+색은 기억색 효과[9]를 이용했다. 회색 바나나가 노랗게 보이는 효과로, 사람은 과일의 색을 기억에서 가져온다.
+그래서 그림에서 그 과일의 색을 뺐다. 색은 흰색과 반대색 하나만 썼다. 사과는 청록, 서양 배는 자홍, 바나나는
+파랑이다. `[확인 필요: 참고한 작품과 그림의 출처]`
+
+형태도 같은 방식이다. 그림에는 과일의 윤곽선이 없고 줄만 있다. 그런데 사람은 줄이 굵어지고 가늘어지는
+자리를 이어서 과일의 형태로 본다. 가까이에서 보면 줄만 보이고, 멀리서 보거나 작게 보면 과일이 보인다.
+
+과일을 고른 이유는 과일마다 색과 형태가 정해져 있기 때문이다. 바나나는 노랑, 사과는 빨강으로 누구나 알고
+있다. 그래서 그림에 그 색이 없어도 사람은 그 색을 떠올린다.
 
 ## 4. How to Reproduce Experiments
 
-환경: Linux x86_64, NVIDIA GPU 20GB 한 개, CUDA 12.4 이상. 필요한 디스크는 약 16GB다.
-모든 명령은 저장소 루트에서 실행한다. GPU 명령은 `python -m shadowgen.gpu_guard --`를 앞에 붙인다.
+환경은 Linux, NVIDIA GPU 20GB 한 개다. 모든 명령은 저장소 루트에서 실행한다.
 
 ```bash
-# 1. 설치와 모델 내려받기 (허용된 두 모델만)
+# 1. 설치와 모델 내려받기 (SDXL base, SD2 base)
 bash scripts/bootstrap.sh && source scripts/env.sh
 
-# 2. 학습 데이터 (FFHQ 256px 사본, Fruits-360)
-python scripts/barface_dataset.py --exp configs/stripes/barface_dataset.yaml
+# 2. 학습 데이터
+python scripts/ffhq_fetch.py --exp configs/stripes/ffhq.yaml
 python scripts/fruits360_fetch.py --exp configs/stripes/fruits360.yaml
 
-# 3. 모듈 학습: 1단계, 2단계
+# 3. 모듈 학습 (1단계 약 2시간 12분, 2단계 약 59분)
 python scripts/barpix_train.py --exp configs/stripes/wavepix_final.yaml
 python scripts/barpix_train.py --exp configs/stripes/wavepix_fruit.yaml
 
-# 4. 과일 사진 생성 (SDXL, 프롬프트와 seed)
+# 4. 과일 사진 생성 (사과, 바나나, 서양 배)
 python scripts/stripe_faces.py --exp configs/stripes/fruits_r2.yaml
 python scripts/stripe_faces.py --exp configs/stripes/fruits_r3.yaml
+python scripts/stripe_faces.py --exp configs/stripes/fruits_r5.yaml
 
-# 5. 줄무늬 그림 생성과 후보 모음
-python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml
-python scripts/barpix_pick.py --exp configs/stripes/wavepix_fruit.yaml
+# 5. 줄 그림 생성 (사과, 바나나, 서양 배)
+python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml \
+  'experiment.apply.only=[red_apple_s0,red_apple_s1,red_apple_s2,red_apple_s3,banana_s0,banana_s1,banana_s2,banana_s3,pear_magenta_s0,pear_magenta_s1,pear_magenta_s2,pear_magenta_s3]'
 ```
 
-`[확인 필요: 2번의 FFHQ 내려받기 절차와 3단계 학습 시간을 실제 명령으로 다시 확인]`
-`[확인 필요: 토마토 사진은 팀원의 스크립트(contributions/.../17-memory-color/generate.py, seed 113)를 먼저
-실행해야 한다. 팀원의 바나나 사진을 실으면 그 원본 파일, 프롬프트, seed도 넣는다]`
+과일 사진의 프롬프트와 seed는 `configs/stripes/fruits_r2.yaml`, `fruits_r3.yaml`, `fruits_r5.yaml`에 있다. 모듈의
+프롬프트와 seed, 과일마다 섞는 색은 `configs/stripes/wavepix_fruit.yaml`에 있다. 사과와 바나나는 섞는 색을
+사진에서 계산하고, 서양 배는 설정에서 정했다.
 
-- **프롬프트와 seed.** 과일 사진의 프롬프트와 seed는 `configs/stripes/fruits_r2.yaml` 등에, 모듈의 프롬프트와
-  seed는 `configs/stripes/wavepix_fruit.yaml`에 있다. 모든 실행은 seed, 설정, 결과 경로를
-  `outputs/manifest.jsonl`에 남긴다.
-- **생성 수와 선택 방법.** 과일 종류마다 사진 seed 4개, 사진마다 모듈 seed 2개로 그림을 만들었다.
-  `[확인 필요: 실은 그림의 총 생성 수, seed, 선택 방법]` 후보는 `barpix_pick.py`가 밝기 일치 점수로
-  종류별 가장 높은 한 장을 모았고, 최종 선택은 팀원이 눈으로 보고 했다.
-- **LLM 사용.** 과일 사진과 모듈의 프롬프트 문장은 LLM(Claude)과 브레인스토밍해 팀이 확정했다. 코드 작성에도
-  AI 코딩 도구를 썼다. LLM이 이미지나 배치, 자르는 위치를 만든 것은 없고, 파이프라인 안에서 LLM을
-  호출하지 않는다.
-- **후처리.** 크기 조정과 포스터 배치만 했다.
+과일마다 사진을 seed 0~3으로 4장 만들고, 사진마다 줄 그림을 seed 0, 1로 2장 만들었다. 과일 하나에 줄 그림이
+8장이다. 이 중에서 팀원이 눈으로 보고 골랐다. `[확인 필요: 실은 그림의 seed]`
+
+프롬프트 문장은 LLM(Claude)과 브레인스토밍해서 정했다. 코드 작성에도 AI 코딩 도구를 썼다.
+
+후처리는 크기 조정만 했다.
 
 ## 5. References
 
