@@ -70,15 +70,25 @@ experiment:
     thumb_px: 256
   # scripts/barpix_sample.py: the trained module applied to SDXL portraits (prompt-only outputs)
   apply:
-    stage: wavepix_apply_r15
-    output_subdir: stripes/wavepix_apply_r15
+    stage: wavepix_apply_r19
+    output_subdir: stripes/wavepix_apply_r19
     seeds: [0, 1]
     out_px: 1024
     thumb_px: 256
     # User 2026-12-04: not always cyan; the code must pick a good light. stripes.autocast: the opposite of the
     # subject's colour (middle of the frame), just strong enough to make the subject neutral.
     auto_cast: {centre: 0.4, floor: 0.5, amounts: [0.2, 0.7], extra: 0.08, secondary: 0.6}
-    project: true                       # the output is pushed into its family by code; the share outside before that is recorded
+    # User 2026-12-05: the fruit must not come out small. stripes.autocrop: entries with `crop: auto` are cut to a
+    # square around the pixels showing the subject's colour (code decides; no box is written by hand). fill = the
+    # subject's longer side as a share of the square, trim = share of stray pixels ignored at each end,
+    # min_side = smallest square as a share of the picture, margin = how coloured a pixel must be to count.
+    # margin 0.1 / trim 0.01 kept the whole picture for dark fruit (cherry, plum, blueberry: faint colour all over
+    # the backdrop) and the tomato (reddish table); 0.3 / 0.05 finds them (tried 0.1, 0.2, 0.3 x 0.01, 0.05).
+    auto_crop: {fill: 0.6, trim: 0.05, min_side: 0.35, margin: 0.3}
+    # r17 used `crop: auto` on the fruit entries. User 2026-12-05 after seeing it: the earlier way (whole picture) is
+    # much better, the strokes in the black areas lost their order. No entry uses it now.
+    project: true                       # record the share of each picture outside its stroke family
+    correct: false                      # user 2026-12-05: no colour correction by code; the saved pictures are the module's own output (r15 had it on)
     violation_margin: 0.1
     # scripts/barpix_pick.py (user 2026-12-04: choose five results; fruits first). Best picture of each kind by the
     # tone score, then the five kinds with the highest score. Candidates only: people accept or replace them.
@@ -86,8 +96,12 @@ experiment:
     # heart-shaped fruit with a tomato-like stem).
     pick:
       count: 5
-      groups: [red_apple, cherry, orange, lemon, lime, green_apple, blueberry, plum, tomato, banana]
-      exclude: [plum_s1]
+      groups: [red_apple, cherry, orange, lemon, lime, green_apple, blueberry, plum, tomato, banana, grape]
+      # banana_s0, banana_s1 (user 2026-12-05: the banana must be one bunch; s0 is a heap, s1 is two bananas).
+      exclude: [plum_s1, banana_s0, banana_s1]
+      small_px: 160                     # user 2026-12-05: show each picture large and small together, without the photo
+      gap_px: 48
+      include: [banana]                 # user 2026-12-05: add the banana (its score, 0.712, is below the five)
     subject_margin: 0.1                # subject region = photo pixels showing the subject's colour by more than this (user 2026-12-04: what matters is no subject colour where the subject is)
     faces:
       # No crop boxes (user 2026-12-04: telling the pipeline where to cut is not allowed). Every generated seed of
@@ -132,7 +146,21 @@ experiment:
       monroe: {path: outputs/stripes/faces_famous_r1/monroe/s0.png, cast: auto}
       # other subject colours, so the light is not cyan: green copper, yellow fruit, blue turban
       liberty: {path: outputs/stripes/faces_famous_r1/liberty/s0.png, cast: auto}
-      banana: {path: outputs/stripes/faces_famous_r1/banana/s0.png, cast: auto}
+      # user 2026-12-05: the single-banana photo was poor; one bunch instead (configs/stripes/fruits_r3.yaml)
+      banana_s0: {path: outputs/stripes/fruits_r3/banana/s0.png, cast: auto}
+      banana_s1: {path: outputs/stripes/fruits_r3/banana/s1.png, cast: auto}
+      banana_s2: {path: outputs/stripes/fruits_r3/banana/s2.png, cast: auto}
+      banana_s3: {path: outputs/stripes/fruits_r3/banana/s3.png, cast: auto}
+      # user 2026-12-05: a teammate's SDXL banana (one banana, blue light), received as a 230x228 chat copy.
+      # The original file, its prompt and seed are still to be added for reproduction.
+      # The image is already lit blue, so `cast: auto` read the subject as blue and drew yellow strokes (r20).
+      # User 2026-12-05: it must be blue. No more light (amount 0) and the family that forbids yellow (5).
+      banana_one: {path: outputs/stripes/teammate/banana_single_kakao.png, cast: {colour: [0.0, 0.0, 1.0], amount: 0.0, family: 5}}
+      # user 2026-12-05: grapes (configs/stripes/fruits_r4.yaml)
+      grape_s0: {path: outputs/stripes/fruits_r4/grape/s0.png, cast: auto}
+      grape_s1: {path: outputs/stripes/fruits_r4/grape/s1.png, cast: auto}
+      grape_s2: {path: outputs/stripes/fruits_r4/grape/s2.png, cast: auto}
+      grape_s3: {path: outputs/stripes/fruits_r4/grape/s3.png, cast: auto}
       pearl_earring: {path: outputs/stripes/faces_famous_r1/pearl_earring/s0.png, cast: auto}
       mona_lisa: {path: outputs/stripes/faces_famous_r1/mona_lisa/s0.png, cast: auto}
   # held-out preview scores and scripts/barpix_score.py (definitions in stripes.barscore)

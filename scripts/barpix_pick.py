@@ -3,11 +3,13 @@
   python scripts/barpix_pick.py --exp configs/stripes/wavepix_fruit.yaml
 
 Reads the pictures ``scripts/barpix_sample.py`` wrote under <outputs>/<apply.output_subdir>/ and ``apply.pick``:
-``{count, groups, exclude}``. ``exclude`` lists ``apply.faces`` names people rejected. A group is a subject kind: every ``apply.faces`` name that is the group name or starts with
+``{count, groups, exclude, include}``. ``include`` lists groups people asked for: their best picture is added
+after the ``count`` chosen by score. ``exclude`` lists ``apply.faces`` names people rejected. A group is a subject kind: every ``apply.faces`` name that is the group name or starts with
 ``<group>_``. Score = ``stripes.barscore.tone`` between the final picture and the lit photo it was drawn from, mean
 over ``score.tone_sizes`` (the held-out score of ``scripts/barpix_train.py``). One picture per group (its best),
 then the ``count`` groups with the highest score. Writes <output>/picked/: the pictures, sheet.png
-(lit photo | picture, one row each), ranking.json (every picture's score) and one manifest record.
+(lit photo | picture, one row each), sizes_<picture>.png and sizes.png (the picture large and, beside it, shrunk
+to ``pick.small_px``; arranging only, no photo), ranking.json (every picture's score) and one manifest record.
 The score measures light and dark only; the candidates are for people to accept or replace.
 """
 from __future__ import annotations
@@ -23,9 +25,8 @@ from PIL import Image
 from shadowgen.config import add_config_arguments, config_to_dict, load_config_from_args
 from shadowgen.manifest import RunRecord, append_record
 from shadowgen.stripes import barscore
-from shadowgen.stripes.autocast import AutoCastSpec, auto_cast
+from shadowgen.stripes.autocrop import view_of
 from shadowgen.stripes.barpairs import pair, style_from
-from shadowgen.stripes.faces import prepared_colour
 
 
 def as_array(img: Image.Image, size: int) -> np.ndarray:
@@ -59,13 +60,9 @@ def main() -> None:
         if group is None or name in excluded:
             continue
         src = {"path": src} if isinstance(src, str) else dict(src)
-        path, cast = cfg.paths.outputs.parent / src["path"], src.get("cast")
-        if cast == "auto":                      # the same light scripts/barpix_sample.py chose
-            cast = auto_cast(prepared_colour(path, size, ex["tone"], src.get("box")),
-                             AutoCastSpec.from_mapping(ap["auto_cast"]))
-        elif cast is not None:
-            cast = (np.array(cast["colour"], dtype=np.float32), float(cast["amount"]), int(cast["family"]))
-        lit[name] = pair(path, size, ex["tone"], layout, box=src.get("box"), cast=cast)[0]
+        path = cfg.paths.outputs.parent / src["path"]
+        view = view_of(path, size, ex["tone"], src, ap)        # the same light and cut scripts/barpix_sample.py chose
+        lit[name] = pair(path, size, ex["tone"], layout, box=view.box, cast=view.cast)[0]
         for seed in ap["seeds"]:
             pic = as_array(Image.open(src_dir / name / f"s{int(seed)}.png"), size)
             score = float(np.mean([barscore.tone(pic, lit[name], size / px / 2.0) for px in tone_sizes]))
@@ -76,6 +73,7 @@ def main() -> None:
     for r in rows:                              # rows are sorted: the first of a group is its best
         best.setdefault(r["group"], r)
     chosen = list(best.values())[:count]
+    chosen += [best[g] for g in pick.get("include", []) if g in best and best[g] not in chosen]  # asked for by people
 
     if out.exists():                            # an earlier choice must not stay beside the new one
         shutil.rmtree(out)
@@ -90,6 +88,18 @@ def main() -> None:
         sheet.paste(as_image(lit[r["name"]], v), (0, i * v))
         sheet.paste(Image.open(final).convert("RGB").resize((v, v), Image.LANCZOS), (v, i * v))
     sheet.save(out / "sheet.png")
+    if "small_px" in pick:                      # the picture large and small side by side, without the photo
+        small, gap = int(pick["small_px"]), int(pick["gap_px"])
+        big = int(ap["out_px"])
+        both = Image.new("RGB", (big + 2 * gap + small, len(chosen) * (big + gap) - gap), "white")
+        for i, f in enumerate(files):
+            im = Image.open(f).convert("RGB")
+            one = Image.new("RGB", (both.width, big), "white")
+            one.paste(im, (0, 0))
+            one.paste(im.resize((small, small), Image.LANCZOS), (big + gap, (big - small) // 2))
+            one.save(out / f"sizes_{f.name}")
+            both.paste(one, (0, i * (big + gap)))
+        both.save(out / "sizes.png")
     (out / "ranking.json").write_text(json.dumps({"chosen": chosen, "all": rows}, indent=1))
     append_record(cfg.paths.manifest, RunRecord(
         f"{ap['stage']}_pick", int(cfg.seed), {"run": config_to_dict(cfg), "considered": len(rows)},

@@ -15,6 +15,13 @@ Pictures and portraits are float arrays (3, H, W) in [0, 1], same size.
 ``tone(pic, face, sigma) -> float``            correlation, all three colour channels together.
 ``structure(pic, face) -> float``              mean SSIM of the luminances, window ``SSIM_SIGMA``.
 ``shrunk(pic, px) -> (3, px, px) tensor``      area-averaged view at ``px`` pixels.
+``broken(pic, rule, level) -> float``          share of the rule picture's strokes that are missing, over all rows.
+                                               A stroke = a run of pixels brighter than ``level`` along a row; the
+                                               rule's strokes run from top to bottom, so a row with fewer strokes
+                                               than the rule's row has broken strokes. 0 = none broken.
+``rough(pic) -> float``                        mean absolute difference between neighbouring rows. Strokes that
+                                               run straight down give 0; breaks, steps and jagged edges raise it.
+                                               Compare a model picture with its rule picture (same photo).
 ``identify(scorer, pics, own, faces, sizes) -> (len(pics), len(sizes)) array``: probability that picture i at
 each size is its own portrait ``faces[own[i]]``; ``scorer`` is ``metrics.clip_score.ClipScorer``.
 """
@@ -50,6 +57,20 @@ def structure(pic: np.ndarray, face: np.ndarray) -> float:
     cov = _blur(x * y, SSIM_SIGMA) - mx * my
     ssim = ((2 * mx * my + SSIM_C1) * (2 * cov + SSIM_C2)) / ((mx * mx + my * my + SSIM_C1) * (vx + vy + SSIM_C2))
     return float(ssim.mean())
+
+
+def _strokes(pic: np.ndarray, level: float) -> np.ndarray:
+    lit = pic.max(0) > level                                    # (H, W): white or coloured, not the black ground
+    return (lit[:, 1:] & ~lit[:, :-1]).sum(1) + lit[:, 0]       # runs per row
+
+
+def broken(pic: np.ndarray, rule: np.ndarray, level: float) -> float:
+    want, got = _strokes(rule, level), _strokes(pic, level)
+    return float(np.maximum(want - got, 0).sum() / max(1, want.sum()))
+
+
+def rough(pic: np.ndarray) -> float:
+    return float(np.abs(np.diff(pic.astype(np.float64), axis=1)).mean())
 
 
 def shrunk(pic: np.ndarray, px: int) -> torch.Tensor:

@@ -244,3 +244,89 @@ tomato seed 0, lime_s2 seed 0 (0.765). Not chosen: orange 0.763, banana 0.713, l
 plum 0.653. Files and every score: `outputs/stripes/wavepix_apply_r15/picked/`. The score measures light and dark
 only. Seen in the pictures (mine): red_apple_s0 seed 0 has an oval beside the apple that is not in the photo.
 Candidates only: the team accepts or replaces them.
+
+### r16 (2026-12-04): no colour correction by code
+
+User, after re-reading the course page ("Only basic operations (e.g., cropping, resizing, ...)"): the pictures
+must not be corrected. Until r15 every saved `s<seed>.png`, the sheets and the five candidates had been pushed
+into their stroke family by code (`apply.project`); only `s<seed>_model_only.png` was the module's own output.
+`scripts/barpix_sample.py` now saves the module's output (resize only) unless `apply.correct` is set;
+`apply.project` only records the share outside the family. `outputs/stripes/wavepix_apply_r16`: same 41 subjects,
+seeds [0, 1], 82 pictures; pixel-identical to r15's `_model_only` files (checked on two). Subject colour over the
+82 pictures: whole picture at most 1.26 %, inside the subject at most 13.45 % (`lemon_s1` seed 0; see r15).
+Candidates by `scripts/barpix_pick.py` (same rule, `plum_s1` excluded): blueberry_s0 seed 1 (0.824), cherry_s1
+seed 0 (0.815), red_apple_s0 seed 0 (0.800), tomato seed 0 (0.785), orange_s1 seed 0 (0.761). Subject colour in
+these five: whole picture 0.03 % or less, inside the subject 0.01 % or less. The earlier corrected candidates
+(r15 `picked/`) are not to be shown. The tomato photo is SDXL base 1.0, prompt and seed 113, made by
+`contributions/shape-color-baselines/experiments/17-memory-color/generate.py` (its `-baseline.png`).
+
+### r17 (2026-12-04): fruit cut large by code
+
+User: the fruit must not come out small. `stripes.autocrop` (`apply.auto_crop`, entries with `crop: auto`: the 32
+fruit photos and the tomato): a square around the pixels showing the subject's colour, the subject's longer side
+0.6 of it; crop and resize only, no box written by hand. Settings tried on the photos before drawing: margin
+0.1 / trim 0.01 kept the whole picture for cherry, plum, blueberry and the tomato; margin 0.3 / trim 0.05 is used.
+Seen in the cut photos (mine): red apple, orange, lemon, lime, green apple, tomato, blueberry fill the frame;
+cherries stay moderate (the stem counts as subject); three of the four plums are cut through the fruit (colour
+found only on the highlights). `outputs/stripes/wavepix_apply_r17`, 41 subjects x seeds [0, 1] = 82 pictures, no
+colour correction. Subject colour inside the subject: at most 0.21 % (`plum_s1`), all others 0.02 % or less
+(the r16 lemon picture at 13.45 % is now 0.02 % or less).
+Candidates (`pick.exclude` now also plum_s0 and plum_s3, cut through the fruit; 64 pictures considered):
+blueberry_s3 seed 1 (0.833), cherry_s1 seed 0 (0.817), red_apple_s2 seed 1 (0.809), tomato seed 1 (0.792),
+orange_s2 seed 0 (0.782). Not chosen: lemon 0.772, lime 0.746, plum 0.737, banana 0.712, green apple 0.702.
+Subject colour in the five: whole picture 0.03 % or less, inside the subject 0.00 %.
+User: add the banana. `pick.include: [banana]` adds its best picture after the five: banana seed 0 (tone 0.712;
+subject colour whole picture 0.04 %, inside the subject 0.00 %). The banana photo is one SDXL picture
+(`faces_famous_r1/banana/s0.png`), drawn whole (no `crop: auto`; it already fills the frame).
+
+### r19 (2026-12-05): whole pictures again, a bunch of bananas
+
+User after r17: the earlier way is much better (in the cut pictures the strokes in the black areas lost their
+order), and the banana should be one bunch. No entry uses `crop: auto` now (`stripes.autocrop` stays in the code).
+`configs/stripes/fruits_r3.yaml`: SDXL base, prompt "photo of one bunch of ripe yellow bananas joined at the
+stem, ...", seeds 0-3 (prompt AI-proposed, PENDING TEAM APPROVAL). Seen in the four photos (mine): seed 3 is a
+bunch joined at the stem, seed 1 two bananas joined, seed 0 a heap that leaves the frame, seed 2 scattered
+bananas. `outputs/stripes/wavepix_apply_r19`: 44 subjects x seeds [0, 1] = 88 pictures, no colour correction, no
+cut. Candidates: blueberry_s0 seed 1, cherry_s1 seed 0, red_apple_s0 seed 0, tomato seed 0, orange_s1 seed 0 (as
+r16) and, by `pick.include`, banana_s1 seed 0 (tone 0.692). `picked/sizes_*.png`: each picture at 1024 px with
+the same picture shrunk to 160 px beside it (`pick.small_px`; arranging only), as the user asked.
+Line quality, measured on r14-r17 (`barscore.rough`, row-to-row difference, model / rule): fruits about 2.5 to
+2.8, faces 1.4 to 2.0, the same before and after the fruit stage; `barscore.broken` (strokes missing against the
+rule) 0.01 %. Three training-free variants (condition scale 2.5, 1.0; 50 steps) were started and stopped before
+any finished (no result).
+
+### r19 banana: one bunch (user 2026-12-05)
+
+The user asked for the banana picture to show one bunch. `pick.exclude` now lists `banana_s0` (a heap of bananas) and
+`banana_s1` (two bananas); the picker then takes `banana_s3` seed 0 (tone 0.685), a single bunch joined at the stem.
+The other five candidates are unchanged. File: `outputs/stripes/wavepix_apply_r19/picked/sizes_6_banana_s3_seed0.png`.
+Not judged here: whether the small copy reads as a banana bunch. The strokes at the banana tips (lower left) are rough.
+
+### r20: a teammate's SDXL banana (user 2026-12-05)
+
+Input: one banana under blue light, made by a teammate with SDXL (user's statement), received as a 230x228 chat copy
+(`outputs/stripes/teammate/banana_single_kakao.png`); the original file, prompt and seed are still to be added.
+Run: `scripts/barpix_sample.py` with `apply.only=[banana_one]` (new option: draw only the named subjects), seeds 0, 1,
+whole picture, no correction. The code read the subject colour as blue (the photo is blue all over), so the strokes
+are white and yellow: the banana is drawn in yellow, its own remembered colour. Seed 0 has stray strokes at the left
+edge and below the banana; seed 1 does not. Files: `outputs/stripes/wavepix_apply_r20/banana_one/sizes_s<seed>.png`
+(arranged by a one-off snippet with the picker's sizes, 160 px and 48 px gap).
+
+### r21: the same banana with blue strokes (user 2026-12-05: "it must be blue")
+
+`banana_one` now has `cast: {colour: [0, 0, 1], amount: 0.0, family: 5}`: no light added (the image is already lit
+blue) and the stroke family that forbids yellow. Seeds 0, 1; yellow share in the pictures 0.0008 % and 0.005 %.
+The banana and its shadow come out as one dark shape; seed 0 has stray marks left of and below the banana.
+Files: `outputs/stripes/wavepix_apply_r21/banana_one/sizes_s<seed>.png`.
+
+### r22: grapes (user 2026-12-05)
+
+Photos: `configs/stripes/fruits_r4.yaml` (SDXL base, one bunch of purple grapes, seeds 0-3; prompt AI-proposed,
+PENDING TEAM APPROVAL; three of four photos show leaves although the negative prompt lists them). Pictures: seeds
+0, 1, whole picture, no correction; subject colour 0.0 % in all eight.
+Light chosen by the code: `grape_s0`, `s2`, `s3` subject magenta -> an almost white light with a little green
+([0.89-0.95, 1.0, 0.90-0.93], amount 0.42-0.51), so the pictures are nearly black and white with thin green edges;
+`grape_s1` subject red -> cyan light ([0, 0.9, 1], amount 0.28). Not yellow.
+Looked at `grape_s0` s0 and `grape_s1` s0: the strokes are jagged (each grape makes its own notch) and the small copy
+does not read as grapes to me; `grape_s1` keeps the outline of a hanging bunch. For people to judge.
+Files: `outputs/stripes/wavepix_apply_r22/grape_s<k>/sizes_s<seed>.png`.

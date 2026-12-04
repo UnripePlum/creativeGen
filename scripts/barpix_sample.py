@@ -6,7 +6,7 @@ Each ``apply.faces`` entry is an SDXL output (prompt only, see configs/stripes/f
 like a training photo (``stripes.faces.prepared_colour``) and the module (``shadowink.cond_unet`` on SD2 base,
 checkpoint of ``scripts/barpix_train.py``) draws the bar picture; no rule draws it. Writes
 <outputs>/<apply.output_subdir>/<name>/s<seed>.png (resized to ``apply.out_px``; resize is the only
-post-processing), rule.png (the line halftone of the same portrait, for comparison only), sheet.png
+post-processing unless ``apply.correct`` is set), rule.png (the line halftone of the same portrait, for comparison only), sheet.png
 (cols = portrait | rule | model seeds) and one manifest record per picture. People judge.
 """
 from __future__ import annotations
@@ -22,10 +22,9 @@ from shadowgen.config import add_config_arguments, config_to_dict, load_config_f
 from shadowgen.manifest import RunRecord, append_record
 from shadowgen.models.registry import load_sd2
 from shadowgen.shadowink import cond_unet, diffusion
-from shadowgen.stripes.autocast import AutoCastSpec, auto_cast
+from shadowgen.stripes.autocrop import view_of
 from shadowgen.stripes.barpairs import pair, style_from
-from shadowgen.stripes.faces import prepared_colour
-from shadowgen.stripes.wavebands import FAMILIES, RED_FREE, constrain, violation_map, violations
+from shadowgen.stripes.wavebands import FAMILIES, RED_FREE, constrain, violations
 
 LABEL_H = 18
 
@@ -64,33 +63,30 @@ def main() -> None:
     prompt = str(ex["prompt"])
     prompts = [prompt.format(colours=f.colours) for f in FAMILIES] if "{colours}" in prompt else [prompt]
     null_text, texts = diffusion.encode_text(bundle, [""]), diffusion.encode_text(bundle, prompts)
-    project = bool(ap.get("project", False)) and "waveform" in ex      # push the output into its stroke family
+    project = bool(ap.get("project", False)) and "waveform" in ex      # measure the share outside the stroke family
+    # apply.correct: also push the saved pictures into their family by code. Off unless asked: the course allows
+    # only basic post-processing (crop, resize), so the pictures we show are the module's own output.
+    correct = project and bool(ap.get("correct", False))
     spec = diffusion.SampleSpec.from_mapping(dict(ex["sample"], **dict(ap.get("sample", {}))))
     snapshot = config_to_dict(cfg)
 
-    names = list(ap["faces"])
+    only = [str(n) for n in ap.get("only", [])]          # apply.only: draw just these apply.faces names
+    names = [n for n in ap["faces"] if not only or n in only]
     sheet = Image.new("RGB", ((2 + len(seeds)) * v, len(names) * (v + LABEL_H)), "white")
     d = ImageDraw.Draw(sheet)
     for r, name in enumerate(names):
-        src = ap["faces"][name]                 # a path, or {path, box: [left, top, right, bottom], cast}
+        src = ap["faces"][name]                 # a path, or {path, box: [left, top, right, bottom], cast, crop}
         src = {"path": src} if isinstance(src, str) else dict(src)
-        cast = src.get("cast")                  # {colour, amount}, or "auto": chosen from the picture by code
-        region = None                           # where the photo shows the subject's own colour (code, from the photo)
-        if cast == "auto":
-            plain = prepared_colour(cfg.paths.outputs.parent / src["path"], size, ex["tone"], src.get("box"))
-            cast = auto_cast(plain, AutoCastSpec.from_mapping(ap["auto_cast"]))
-            if "subject_margin" in ap:
-                region = violation_map(plain, cast[2], float(ap["subject_margin"]))
+        view = view_of(cfg.paths.outputs.parent / src["path"], size, ex["tone"], src, ap)  # light and cut, by code
+        cast, region, box = view.cast, view.region, view.box
+        if src.get("cast") == "auto":
             print(f"{name}: subject {FAMILIES[cast[2]].subject}, strokes {FAMILIES[cast[2]].colours}, "
-                  f"light {[round(float(v), 2) for v in cast[0]]} amount {cast[1]:.2f}", flush=True)
-        elif cast is not None:
-            cast = (np.array(cast["colour"], dtype=np.float32), float(cast["amount"]), int(cast.get("family", RED_FREE)))
+                  f"light {[round(float(v), 2) for v in cast[0]]} amount {cast[1]:.2f}, cut {box}", flush=True)
         family = RED_FREE if cast is None else cast[2]
         text = texts[family % len(prompts)][None]
-        condition, rule = pair(cfg.paths.outputs.parent / src["path"], size, ex["tone"], layout, box=src.get("box"),
-                               cast=cast)
+        condition, rule = pair(cfg.paths.outputs.parent / src["path"], size, ex["tone"], layout, box=box, cast=cast)
         (out / name).mkdir(parents=True, exist_ok=True)
-        keep = family if project else None
+        keep = family if correct else None
         kept(to_pil(rule, out_px), keep, layout.pure).save(out / name / "rule.png")
         cond_lat = diffusion.encode_image(bundle.vae, torch.from_numpy(condition)[None].to(cfg.device))
         margin = float(ap["violation_margin"]) if project else 0.0
@@ -122,7 +118,7 @@ def main() -> None:
             if project:                         # automatic, in code: no pixel may show the subject's own colour
                 scores = dict(floor, model_outside_before=outside(drawn))
                 print(f"{name} s{seed}: subject colour before projection {scores['model_outside_before']}", flush=True)
-            if project:                         # the module's own output, before the code pushes it into its family
+            if correct:                         # the module's own output, before the code pushes it into its family
                 to_pil(drawn, out_px).save(out / name / f"s{seed}_model_only.png")
             img = kept(to_pil(drawn, out_px), keep, layout.pure)
             path = out / name / f"s{seed}.png"

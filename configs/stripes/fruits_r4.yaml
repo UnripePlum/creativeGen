@@ -1,0 +1,15 @@
+# A bunch of grapes (user 2026-12-05: make one with grapes). Prompt only (SDXL base), no photo as input or
+# reference. Source for configs/stripes/wavepix_fruit.yaml. Four seeds; people choose.
+# Prompt AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_fruits_r4
+  output_subdir: stripes/fruits_r4
+  seeds: [0, 1, 2, 3]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "blurry, deformed, text, watermark, frame, border, collage, slice, half, cut open, pattern, leaves, vine, bowl, plate"
+  faces:
+    grape:
+      prompt: "photo of one bunch of ripe purple grapes hanging from its stem, centred, large in the frame, plain light grey background, studio lighting, highly detailed"
+  view_px: 256
