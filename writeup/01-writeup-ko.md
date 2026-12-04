@@ -132,6 +132,11 @@ B=banana_s0,banana_s1,banana_s2,banana_s3
 C=pear_magenta_s0,pear_magenta_s1,pear_magenta_s2,pear_magenta_s3
 uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml \
   "experiment.apply.only=[$A,$B,$C]"
+
+# 6. 그림 3 왼쪽: 같은 서양 배를 1단계 체크포인트로 그림
+uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml \
+  experiment.output_subdir=stripes/wavepix_final experiment.apply.output_subdir=stripes/fig3_stage1 \
+  'experiment.apply.only=[pear_magenta_s2]'
 ```
 
 과일 사진의 프롬프트와 seed는 `configs/stripes/fruits_r2.yaml`, `fruits_r3.yaml`, `fruits_r5.yaml`에 있다. 모듈의

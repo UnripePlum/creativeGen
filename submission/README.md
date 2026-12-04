@@ -27,6 +27,11 @@ uv run --frozen python scripts/stripe_faces.py --exp configs/stripes/fruits_r5.y
 # 5. Stroke pictures, module seeds 0 and 1
 uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml \
   'experiment.apply.only=[red_apple_s0,red_apple_s1,red_apple_s2,red_apple_s3,banana_s0,banana_s1,banana_s2,banana_s3,pear_magenta_s0,pear_magenta_s1,pear_magenta_s2,pear_magenta_s3]'
+
+# 6. Figure 3, left: the same pear drawn with the stage-1 checkpoint
+uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml \
+  experiment.output_subdir=stripes/wavepix_final experiment.apply.output_subdir=stripes/fig3_stage1 \
+  'experiment.apply.only=[pear_magenta_s2]'
 ```
 
 The two trained checkpoints are included (`outputs/stripes/wavepix_final/checkpoint.safetensors`, stage 1;
