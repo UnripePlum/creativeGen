@@ -330,3 +330,70 @@ Light chosen by the code: `grape_s0`, `s2`, `s3` subject magenta -> an almost wh
 Looked at `grape_s0` s0 and `grape_s1` s0: the strokes are jagged (each grape makes its own notch) and the small copy
 does not read as grapes to me; `grape_s1` keeps the outline of a hanging bunch. For people to judge.
 Files: `outputs/stripes/wavepix_apply_r22/grape_s<k>/sizes_s<seed>.png`.
+
+### r23, r24: grapes under a yellow light (user 2026-12-05: "yellow, and easy to see")
+
+r23: the four `grape_s*` entries now have a fixed light, `cast: {colour: [1.0, 0.82, 0.0], amount: 0.4, family: 2}`
+(yellow; the family that forbids blue) instead of `cast: auto`. Strokes are white, yellow and black; blue share at
+most 0.016 % of a picture. The strokes are still jagged, one notch per grape. `grape_s1` (a narrow hanging bunch)
+keeps the outline of the bunch in the small copy; the other three do not read as grapes to me.
+r24 (dropped): new photos of few large grapes filling the frame (SDXL, seeds 0-3, prompt "close-up photo of one
+small compact bunch of a few very large round dark purple grapes, triangular bunch with a short stem on top,
+filling the frame, plain white background, soft even lighting, matte skin, highly detailed"). SDXL drew frames full
+of grapes with no background, so the pictures have no outline at all: worse than r23. Config and entries removed;
+pictures kept locally in `outputs/stripes/wavepix_apply_r24/`.
+Reading: the strokes carry large light and dark shapes. A fruit that is recognised by its outline (banana, apple,
+cherry) survives; grapes are recognised by many small spheres, which the strokes cannot carry at 16 bands.
+
+### r25: plums under the yellow light (user 2026-12-05: a fruit other than grapes that can take yellow)
+
+The code chooses yellow only for a blue subject; of our fruits that is the blueberry (r19, already yellow). Plums
+read as magenta and got a pale green light. Here the plum photos `fruits_r2/plum/s0, s2, s3` are drawn with the
+grapes' fixed light (`plum_yellow_s*`, `cast: {colour: [1.0, 0.82, 0.0], amount: 0.4, family: 2}`), seeds 0, 1.
+Blue share at most 0.0008 % of a picture. `plum_yellow_s0` (one large plum) is a large round dark shape with smooth
+strokes, the clearest of the yellow pictures so far; seed 0 has a stray mark at the bottom, seed 1 does not.
+`plum_yellow_s2` is a small plum on a twig; `s3` shows the metal stand of the photo. For people to judge.
+Files: `outputs/stripes/wavepix_apply_r25/plum_yellow_s<k>/sizes_s<seed>.png`.
+
+### r26-r28: pear and watermelon, a light that is neither cyan nor blue (user 2026-12-05)
+
+Photos: green pear `configs/stripes/fruits_r5.yaml`, whole watermelon `configs/stripes/fruits_r6.yaml` (SDXL base,
+seeds 0-3, prompts AI-proposed, PENDING TEAM APPROVAL). Two of the four watermelon photos show a split fruit with
+pale green flesh although the negative prompt lists cut fruit.
+r26 pear, `cast: auto`: all four read as yellow -> blue-violet light ([0.63-0.82, 0.55-0.73, 1.0]); not wanted.
+r27 watermelon, `cast: auto`: s0 and s3 read as green -> magenta light ([0.85-0.87, 0, 1], amount 0.28); s1 and s2
+read as yellow -> blue-violet. The rind's own stripes notch the strokes; the small copies are round blotches.
+r28, fixed magenta light for both (`*_magenta_s*`, `cast: {colour: [0.85, 0.0, 1.0], amount: 0.28, family: 1}`),
+seeds 0, 1. Green share: 0 in 12 of 16 pictures, up to 1.07 % in `pear_magenta_s1` s1 (also s0 of `pear_magenta_s0`
+0.52 %, s1 0.26 %): the model leaks green at this light on some photos. `pear_magenta_s2` (0 % both seeds) keeps
+the pear outline large and small, with smooth strokes; in the large picture it can also be taken for a bottle.
+Watermelons: outline of an oval only, strokes notched. For people to judge.
+Files: `outputs/stripes/wavepix_apply_r28/<name>/sizes_s<seed>.png`.
+
+### r29: the light from the SDXL prompt, no light added by code (user 2026-12-05)
+
+User: mixing a colour into the SDXL photo by code is processing of a model output; the light should come from the
+prompt. Course page re-read: the post-processing clause names final outputs and manual retouching; the FAQ allows
+"your own method built on the allowed models (e.g., tiled SDEdit with SDXL)", which is generate -> code -> generate
+like ours. No sentence names our case, so the prompt-lit route is the one without interpretation.
+`configs/stripes/fruits_lit_r1.yaml`: six fruits x seeds 0-3, prompt "monochrome <colour> photograph of <fruit>, lit
+only by strong <colour> light, plain <colour> background, the fruit looks grey, ..." (AI-proposed, PENDING TEAM
+APPROVAL). Entries `lit_<fruit>_s<k>`: `cast` amount 0 and the family for the fruit's colour, module seeds 0, 1.
+Forbidden colour in the 48 pictures: 0 in 27, at most 0.06 %.
+Photos: SDXL tints the fruit with the light (cyan tomato, cyan apple, magenta pear) or makes it black, not grey;
+some keep their own colour (dark red cherries in s0 and s1, yellow flesh in blueberry s1 and s2); banana s2 is a
+frame full of bananas. Pictures that keep the outline (mine): banana s0 and s3, tomato s2 and s3, apple s2,
+cherry s3, pear s1 and s2. Blueberries do not read. For people to judge.
+Files: `outputs/stripes/wavepix_apply_r29/lit_<fruit>_s<k>/sizes_s<seed>.png`.
+
+### r30: pear, stage 1 against stage 2 (user 2026-12-05: measure the pear for the write-up table)
+
+`pear_magenta_s0..3` (photos `fruits_r5/pear`, fixed magenta light, family 1 = no green), module seeds 0, 1, drawn
+with the stage 1 checkpoint (`experiment.output_subdir=stripes/wavepix_final`) and the stage 2 checkpoint.
+A fixed light gives no subject region in `barpix_sample`, so the region was computed afterwards with the same
+functions: `violation_map(prepared_colour(photo), 1, subject_margin)` (10 to 21 % of the picture), then
+`violations(saved 1024 px picture, 1, violation_margin, where=region)`. Whole-picture shares from the saved
+pictures equal the run's log. Green inside the region, mean of 8 pictures: stage 1 6.84 % (max 9.73), stage 2
+1.69 % (max 5.54; three pictures at 5.30, 2.61, 5.54, the other five at 0.06 or less).
+Differs from r13/r15 rows: fixed light instead of automatic, measured on the saved 1024 px picture.
+Files: `outputs/stripes/wavepix_apply_r30/stage{1,2}/`.

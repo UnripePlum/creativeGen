@@ -1,0 +1,26 @@
+# Fruit photos already lit by a coloured light, made by SDXL from the prompt (user 2026-12-05: the light must come
+# from the prompt, not from code applied to the photo). No photo as input or reference. Four seeds; people choose.
+# Drawn by configs/stripes/wavepix_fruit.yaml entries `lit_*` with no light added by code (cast amount 0).
+# Prompts AI-proposed, PENDING TEAM APPROVAL.
+seed: 0
+
+experiment:
+  stage: stripe_fruits_lit_r1
+  output_subdir: stripes/fruits_lit_r1
+  seeds: [0, 1, 2, 3]
+  sample: {steps: 40, guidance_scale: 7.5}
+  negative: "blurry, deformed, text, watermark, frame, border, collage, slice, half, cut open, pattern, leaves, bowl, plate, white light, natural colours"
+  faces:
+    banana:
+      prompt: "monochrome blue photograph of one bunch of bananas joined at the stem, lit only by strong blue light, plain blue background, the fruit looks grey, centred, large in the frame, studio, highly detailed"
+    tomato:
+      prompt: "monochrome cyan photograph of one whole tomato with its green stem, lit only by strong cyan light, plain cyan background, the fruit looks grey, centred, large in the frame, studio, highly detailed"
+    red_apple:
+      prompt: "monochrome cyan photograph of one whole apple with a short stem, lit only by strong cyan light, plain cyan background, the fruit looks grey, centred, large in the frame, studio, highly detailed"
+    cherry:
+      prompt: "monochrome cyan photograph of two cherries joined by their stems, lit only by strong cyan light, plain cyan background, the fruit looks grey, centred, large in the frame, studio, highly detailed"
+    blueberry:
+      prompt: "monochrome yellow photograph of one whole blueberry, lit only by strong yellow light, plain yellow background, the fruit looks grey, centred, large in the frame, studio, highly detailed"
+    pear:
+      prompt: "monochrome magenta photograph of one whole pear standing upright with a short stem, lit only by strong magenta light, plain magenta background, the fruit looks grey, centred, large in the frame, studio, highly detailed"
+  view_px: 256
