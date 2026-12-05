@@ -36,6 +36,9 @@ uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fr
 # 7. Table in write-up 2.4: draws apple, pear, banana, orange and lemon (photo seeds 0-3, module seeds 0 and 1)
 #    with both checkpoints, then prints the share of each fruit that shows its own colour
 bash scripts/colour_table.sh
+
+# 8. Figure 3, bottom: the same area (480, 552, 680, 752) of both pears from steps 5 and 6, enlarged 3 times
+uv run --frozen python scripts/fig3_crop.py --exp configs/stripes/wavepix_fruit.yaml
 ```
 
 The two trained checkpoints are included (`outputs/stripes/wavepix_final/checkpoint.safetensors`, stage 1;

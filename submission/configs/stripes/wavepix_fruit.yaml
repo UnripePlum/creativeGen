@@ -171,6 +171,15 @@ experiment:
     stages:
       stage 1: stripes/table_stage1
       stage 2: stripes/table_stage2
+  # scripts/fig3_crop.py: write-up Figure 3, bottom row. The same area inside the pear (photo seed 2, module seed 1)
+  # from the stage-1 picture (README step 6) and the stage-2 picture (step 5), enlarged 3 times. Crop and resize only.
+  fig3:
+    pictures:
+      stage1: stripes/fig3_stage1/pear_magenta_s2/s1.png
+      stage2: stripes/wavepix_apply_r19/pear_magenta_s2/s1.png
+    box: [480, 552, 680, 752]
+    scale: 3
+    output_subdir: stripes/fig3
   # held-out preview scores and scripts/barpix_score.py (definitions in stripes.barscore)
   score:
     size: 512
