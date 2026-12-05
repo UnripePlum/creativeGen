@@ -69,13 +69,13 @@ L_noise는 DDPM[9]의 노이즈 예측 손실이다. 그림 전체를 복원하�
 
 | 과일 내 색 유사도 | 1단계 | 2단계 |
 |---|---|---|
-| 사과 | 1.38% | 0.00% |
+| 사과 | 1.26% | 0.00% |
 | 서양 배 | 6.84% | 1.69% |
-| 바나나 | 1.82% | 0.00% |
-| 오렌지 | 1.97% | 0.00% |
-| 레몬 | 6.45% | 2.04% |
+| 바나나 | 2.89% | 0.02% |
+| 오렌지 | 1.93% | 0.00% |
+| 레몬 | 6.01% | 1.97% |
 
-서양 배는 색을 설정에서 정한 그림으로 쟀고, 여덟 장 중 세 장에 초록이 남았다. 레몬은 사진 네 장 중 한 장에서 노랑이 남았다.
+값은 그림 8장(사진 4장 × seed 2개)의 평균이고, 저장한 그림에서 쟀다(4절 7번). 서양 배는 여덟 장 중 세 장에 초록이 남았다. 레몬은 사진 네 장 중 한 장에서 노랑이 남았다.
 
 ![1단계](figures/pear_stage1.png){width=32%} ![2단계](figures/pear_stage2.png){width=32%}
 
@@ -106,8 +106,9 @@ L_noise는 DDPM[9]의 노이즈 예측 손실이다. 그림 전체를 복원하�
 
 ## 4. How to Reproduce Experiments
 
-환경은 Linux, NVIDIA GPU 20GB 한 개다. 모든 명령은 제출한 코드 폴더에서 실행한다. 학습된 체크포인트 두 개가
-들어 있어서, 2번과 3번을 건너뛰고 4번과 5번만 실행해도 된다.
+환경은 Linux, NVIDIA GPU 20GB 한 개다. 모든 명령은 제출한 코드 폴더에서 실행한다(같은 코드:
+https://github.com/UnripePlum/creativeGen/tree/feature/stripe-colour-bands/submission). 학습된 체크포인트 두 개가
+들어 있어서 2번과 3번은 건너뛰어도 된다. 4~7번이 실은 그림과 표를 모두 만든다.
 
 ```bash
 # 1. 설치와 모델 내려받기 (SDXL base, SD2 base)
@@ -121,7 +122,7 @@ uv run --frozen python scripts/fruits360_fetch.py --exp configs/stripes/fruits36
 uv run --frozen python scripts/barpix_train.py --exp configs/stripes/wavepix_final.yaml
 uv run --frozen python scripts/barpix_train.py --exp configs/stripes/wavepix_fruit.yaml
 
-# 4. 과일 사진 생성 (사과, 바나나, 서양 배)
+# 4. 과일 사진 생성 (사과, 바나나, 서양 배, 7번에 쓰는 오렌지와 레몬)
 uv run --frozen python scripts/stripe_faces.py --exp configs/stripes/fruits_r2.yaml
 uv run --frozen python scripts/stripe_faces.py --exp configs/stripes/fruits_r3.yaml
 uv run --frozen python scripts/stripe_faces.py --exp configs/stripes/fruits_r5.yaml
@@ -137,6 +138,9 @@ uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fr
 uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml \
   experiment.output_subdir=stripes/wavepix_final experiment.apply.output_subdir=stripes/fig3_stage1 \
   'experiment.apply.only=[pear_magenta_s2]'
+
+# 7. 2.4의 표: 과일 다섯 가지를 두 체크포인트로 그린 뒤 잰다
+bash scripts/colour_table.sh
 ```
 
 과일 사진의 프롬프트와 seed는 `configs/stripes/fruits_r2.yaml`, `fruits_r3.yaml`, `fruits_r5.yaml`에 있다. 모듈의
@@ -150,7 +154,7 @@ uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fr
 
 프롬프트 문장은 LLM(Claude)과 브레인스토밍해서 정했다. 코드 작성에도 AI 코딩 도구를 썼다.
 
-후처리는 크기 조정만 했다.
+후처리는 자르기(그림 3의 확대 영역)와 크기 조정만 했다.
 
 ## 5. References
 

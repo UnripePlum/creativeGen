@@ -19,7 +19,7 @@ uv run --frozen python scripts/fruits360_fetch.py --exp configs/stripes/fruits36
 uv run --frozen python scripts/barpix_train.py --exp configs/stripes/wavepix_final.yaml
 uv run --frozen python scripts/barpix_train.py --exp configs/stripes/wavepix_fruit.yaml
 
-# 4. Fruit photos (apple, banana, pear), seeds 0-3
+# 4. Fruit photos (apple, banana, pear; also orange and lemon for step 7), seeds 0-3
 uv run --frozen python scripts/stripe_faces.py --exp configs/stripes/fruits_r2.yaml
 uv run --frozen python scripts/stripe_faces.py --exp configs/stripes/fruits_r3.yaml
 uv run --frozen python scripts/stripe_faces.py --exp configs/stripes/fruits_r5.yaml
@@ -32,6 +32,10 @@ uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fr
 uv run --frozen python scripts/barpix_sample.py --exp configs/stripes/wavepix_fruit.yaml \
   experiment.output_subdir=stripes/wavepix_final experiment.apply.output_subdir=stripes/fig3_stage1 \
   'experiment.apply.only=[pear_magenta_s2]'
+
+# 7. Table in write-up 2.4: draws apple, pear, banana, orange and lemon (photo seeds 0-3, module seeds 0 and 1)
+#    with both checkpoints, then prints the share of each fruit that shows its own colour
+bash scripts/colour_table.sh
 ```
 
 The two trained checkpoints are included (`outputs/stripes/wavepix_final/checkpoint.safetensors`, stage 1;
